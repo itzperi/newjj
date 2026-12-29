@@ -48,6 +48,19 @@ export function validate(raw: Record<string, unknown>): { lead: Lead } | { error
   return { lead: { city: one('city'), work: s('work'), use: one('use'), size: one('size'), crane: s('crane'), start: s('start'), land: s('land'), name: one('name'), mobile: mobile!, note: s('note'), source: tag('source'), page: tag('page') } };
 }
 
+const LAND_TEXT: Record<string, string> = { yes: 'Yes', buying: 'Buying now', no: 'No' };
+/** The filled form as one WhatsApp message to us. The buyer reads it and presses Send. */
+export function whatsappText(l: Lead): string {
+  return [
+    'Hi Hosur Shed Works, I need a quote.', '',
+    `Name: ${l.name}`, `Mobile: ${l.mobile}`, `Town: ${l.city}`, `Work: ${l.work}`, `Use: ${l.use}`, `Size: ${l.size}`,
+    `Crane: ${l.crane}`, `Start: ${l.start}`, `Land: ${LAND_TEXT[l.land]}`,
+    ...(l.note ? [`Note: ${l.note}`] : []), '',
+    'You may contact me about this project. Tell me who the contractor is before you share my details.',
+    `Sent from: ${l.page || '/'}${l.source ? ` (${l.source})` : ''}`,
+  ].join('\n');
+}
+
 export type KV = {
   get(key: string): Promise<string | null>;
   put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;

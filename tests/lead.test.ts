@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanMobile, handleLead, validate, type Env, type KV } from '../src/lib/lead.ts';
+import { cleanMobile, handleLead, validate, whatsappText, type Env, type KV } from '../src/lib/lead.ts';
 
 console.error = () => {};
 const good = { city: 'Hosur', work: 'New factory shed', use: 'CNC machining', size: '80 x 125 ft', crane: 'Not sure yet', start: 'Within 3 months', land: 'yes', name: 'Test Buyer', mobile: '98765 43210', note: '', consent: 'yes', website: '' };
@@ -13,6 +13,13 @@ const keys = { RESEND_API_KEY: 'test', LEAD_TO: 'to@example.test', LEAD_FROM: 'f
 const post = (body: unknown, headers: Record<string, string> = {}) => new Request('https://x.test/api/lead', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '192.0.2.1', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 const leads = (k: ReturnType<typeof kv>) => [...k.m.keys()].filter((x) => x.startsWith('lead:'));
 
+test('the WhatsApp message carries every answer', () => {
+  const v = validate({ ...good, note: 'Near NH 44 & gate #2', page: '/contact/', source: 'google' });
+  assert.ok('lead' in v);
+  const t = whatsappText(v.lead);
+  for (const s of ['Test Buyer', '+919876543210', 'Hosur', 'New factory shed', 'CNC machining', '80 x 125 ft', 'Not sure yet', 'Within 3 months', 'Land: Yes', 'Near NH 44 & gate #2', '/contact/ (google)']) assert.ok(t.includes(s), s);
+  assert.equal(new URL(`https://wa.me/919444420367?text=${encodeURIComponent(t)}`).searchParams.get('text'), t);
+});
 test('Indian mobiles with or without +91', () => {
   for (const v of ['9876543210', '+91 98765 43210', '919876543210', '098765-43210']) assert.equal(cleanMobile(v), '+919876543210');
 });

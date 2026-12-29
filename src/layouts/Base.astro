@@ -95,9 +95,10 @@ const schema = {
       </div>
     </footer>
     <nav class="bar" aria-label="Contact">
-      <a href={site.phoneHref} data-event="call_click">Call</a>
-      <a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
-      <a href={path === '/privacy/' || path === '/terms/' || path === '/404/' ? '/contact/#enquiry' : '#enquiry'}>Get a quote</a>
+      <a href={site.phoneHref} data-event="call_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" /></svg>Call</a>
+      <a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z" /><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.5-2-2-1-1 1a5 5 0 0 1-2-2l1-1-1-2z" /></svg>WhatsApp</a>
+      <a href={site.bookingHref} target="_blank" rel="noopener" aria-label="Calendar: book a 15-minute call" data-event="booking_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4" /></svg>Calendar</a>
+      <a href={path === '/privacy/' || path === '/terms/' || path === '/404/' ? '/contact/#enquiry' : '#enquiry'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8.5 8h7M8.5 12h7M8.5 16h4" /></svg>Get quote</a>
     </nav>
     {site.ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
     {site.ga4Id && <div id="ga" data-id={site.ga4Id} hidden></div>}

@@ -10,6 +10,7 @@ export const site = {
   about: 'Hosur Shed Works takes on factory shed and warehouse projects across Tamil Nadu. A selected contractor from its network builds each shed, and Hosur Shed Works stays the customer\'s point of contact until handover.',
   phoneDisplay: '+91 94444 20367',
   phoneHref: 'tel:+919444420367',
+  whatsappBase: 'https://wa.me/919444420367',
   whatsappHref: `https://wa.me/919444420367?text=${encodeURIComponent(wa)}`,
   bookingHref: 'https://cal.com/tharun-mk-ahqptl/15min',
   street: 'Muneeshwar Nagar, ESI Ring Road',

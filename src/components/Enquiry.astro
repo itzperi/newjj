@@ -12,7 +12,7 @@ const { work = '', city = '' } = Astro.props as { work?: string; city?: string }
       <p>Best for factory and warehouse sheds of 5,000 to 50,000 sq ft. For another size, send it anyway and we'll say if we can take it on.</p>
       <p>We can't help with house roofs, car or terrace sheds, poultry sheds, plots for sale, jobs or student projects.</p>
     </div>
-    <form class="form" id="lead" method="post" action="/api/lead" novalidate>
+    <form class="form" id="lead" novalidate>
       <div><label for="f-city">Town or industrial park</label><input id="f-city" name="city" value={city} list="cities" autocomplete="address-level2" required maxlength="80" aria-describedby="x-city" /><datalist id="cities">{['Hosur', 'Shoolagiri', 'Krishnagiri', 'Bargur', 'Ranipet', 'Perundurai', 'Erode', 'Tiruppur', 'Coimbatore', 'Salem', 'Sriperumbudur', 'Oragadam', 'Chennai', 'Tiruchirappalli', 'Madurai', 'Thoothukudi'].map((c) => <option value={c} />)}</datalist><p class="err" id="x-city"></p></div>
       <div><label for="f-work">Type of work</label><select id="f-work" name="work" required aria-describedby="x-work"><option value="">Choose one</option>{WORK.map((w) => <option selected={w === work}>{w}</option>)}</select><p class="err" id="x-work"></p></div>
       <div class="full"><label for="f-use">What will you make or store there?</label><input id="f-use" name="use" required maxlength="160" aria-describedby="x-use" /><p class="err" id="x-use"></p></div>
@@ -23,22 +23,21 @@ const { work = '', city = '' } = Astro.props as { work?: string; city?: string }
       <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="x-name" /><p class="err" id="x-name"></p></div>
       <div><label for="f-mobile">Mobile number</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="x-mobile" /><p class="err" id="x-mobile"></p></div>
       <div class="full"><label for="f-note">Anything else? (optional)</label><textarea id="f-note" name="note" maxlength="1000"></textarea></div>
-      <div class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></div>
       <div class="full"><label class="check"><input type="checkbox" name="consent" value="yes" required aria-describedby="x-consent" /><span>{CONSENT}</span></label><p class="err" id="x-consent"></p></div>
-      <div class="full"><button class="btn btn-main" type="submit">Send enquiry</button></div>
-      <div class="full" id="lead-msg" role="status" tabindex="-1" data-phone={site.phoneDisplay} data-tel={site.phoneHref} data-wa={site.whatsappHref}></div>
+      <div class="full"><button class="btn btn-main" type="submit" disabled>Send on WhatsApp</button><p class="small" style="margin:.6rem 0 0">WhatsApp opens with your answers filled in. Press Send there to finish.</p><noscript><p>This form needs JavaScript. Please call or WhatsApp us instead.</p></noscript></div>
+      <div class="full" id="lead-msg" role="status" tabindex="-1" data-phone={site.phoneDisplay} data-tel={site.phoneHref} data-wa={site.whatsappBase}></div>
     </form>
   </div>
 </section>
 
 <script>
-  import { cleanMobile } from '../lib/lead';
+  import { cleanMobile, validate, whatsappText } from '../lib/lead';
   import { track } from '../lib/analytics';
   import { firstTouch } from '../lib/source';
   const form = document.querySelector<HTMLFormElement>('#lead')!;
   const msg = document.querySelector<HTMLElement>('#lead-msg')!;
   const size = document.querySelector<HTMLInputElement>('#f-size')!;
-  const button = form.querySelector('button')!;
+  form.querySelector('button')!.disabled = false;
   size.addEventListener('input', () => (size.dataset.edited = '1'));
   const asks: Record<string, string> = {
     city: 'Enter the town or industrial park.', work: 'Choose the type of work.', use: 'Tell us what the shed is for.', size: 'Enter a rough size, such as 80 x 125 ft.', crane: 'Choose a crane size, or "Not sure yet".',
@@ -58,40 +57,26 @@ const { work = '', city = '' } = Astro.props as { work?: string; city?: string }
     const el = e.target as HTMLInputElement;
     if (el.name in asks && el.getAttribute('aria-invalid') === 'true') check(el.name);
   });
-  function say(text: string, bad: boolean) {
-    const p = document.createElement('p');
-    p.append(text);
-    if (bad) {
-      const a = Object.assign(document.createElement('a'), { href: msg.dataset.tel, textContent: msg.dataset.phone });
-      const w = Object.assign(document.createElement('a'), { href: msg.dataset.wa, textContent: 'send a WhatsApp', target: '_blank', rel: 'noopener' });
-      p.append(' Call ', a, ' or ', w, '.');
-    }
-    const box = document.createElement('div');
-    box.className = bad ? 'msg bad' : 'msg';
-    box.append(p);
-    msg.replaceChildren(box);
-    msg.focus();
-  }
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     const bad = Object.keys(asks).filter((k) => !check(k));
     if (bad.length) { field(bad[0]).focus(); return; }
-    button.disabled = true;
-    button.textContent = 'Sending';
-    try {
-      const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: firstTouch(), page: location.pathname }) });
-      const j = await r.json().catch(() => null);
-      if (r.status === 429) { say('You have sent several enquiries in the last hour.', true); return; }
-      if (!r.ok || !j?.ok) throw new Error('not saved');
-      form.reset();
-      delete size.dataset.edited;
-      track('generate_lead');
-      say('We have your enquiry. We will contact you on the number you gave, and tell you who the contractor is before we share your details.', false);
-    } catch {
-      say('Your enquiry did not go through.', true);
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Send enquiry';
-    }
+    const v = validate({ ...Object.fromEntries(new FormData(form)), source: firstTouch(), page: location.pathname });
+    if ('errors' in v) { field(v.errors[0]).focus(); return; }
+    const href = `${msg.dataset.wa}?text=${encodeURIComponent(whatsappText(v.lead))}`;
+    // The answers stay in the form, so nothing is lost if WhatsApp does not open.
+    const again = Object.assign(document.createElement('a'), { href, textContent: 'Open WhatsApp again', target: '_blank', rel: 'noopener' });
+    const call = Object.assign(document.createElement('a'), { href: msg.dataset.tel, textContent: msg.dataset.phone });
+    const p = document.createElement('p');
+    p.append('Press Send in WhatsApp to finish. We only get your enquiry after you do. WhatsApp did not open? ', again, ' or call ', call, '.');
+    const box = document.createElement('div');
+    box.className = 'msg';
+    box.append(p);
+    msg.replaceChildren(box);
+    msg.focus();
+    track('generate_lead');
+    const tab = window.open(href, '_blank');
+    if (tab) tab.opener = null;
+    else location.href = href; // Pop-up blocked: open it in this tab
   });
 </script>

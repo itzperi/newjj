@@ -3,7 +3,7 @@ import { contractors, offered, previewing, site } from './site.ts';
 // The only list of pages. Menus, links and the sitemap read from it.
 // A page with anything in `holds` is not built for the live site at all.
 export type Page = { url: string; name: string; updated: string; holds: string[]; guide?: string; town?: string; kind: 'home' | 'service' | 'guide' | 'town' | 'info' };
-type Row = Omit<Page, 'updated' | 'holds'> & { updated?: string; needs?: ('engineer' | 'roofing')[] };
+type Row = Omit<Page, 'updated' | 'holds'> & { updated?: string; needs?: ('engineer' | 'roofing' | 'remote')[] };
 
 const rows: Row[] = [
   { url: '/', name: 'Home', kind: 'home' },
@@ -21,6 +21,7 @@ const rows: Row[] = [
   { url: '/factory-shed-design-guide/', name: 'Shed design', kind: 'guide', needs: ['engineer'], guide: 'Span, height, bays and four layouts drawn to scale' },
   { url: '/factory-shed-approvals-tamil-nadu/', name: 'Approvals', kind: 'guide', needs: ['engineer'], guide: 'Which approvals a Tamil Nadu factory needs, in order' },
   { url: '/peb-vs-rcc-vs-conventional-shed/', name: 'PEB, RCC or conventional', kind: 'guide', needs: ['engineer'], guide: 'Compared by span, speed, cost and use' },
+  { url: '/build-warehouse-from-abroad/', name: 'Building from abroad', kind: 'guide', needs: ['remote'], guide: 'For NRIs: what to check and agree before building on your land' },
   { url: '/factory-shed-construction-hosur/', name: 'Hosur', kind: 'town', town: 'hosur' },
   { url: '/factory-shed-construction-krishnagiri/', name: 'Krishnagiri', kind: 'town', town: 'krishnagiri' },
   { url: '/factory-shed-construction-shoolagiri/', name: 'Shoolagiri', kind: 'town', town: 'shoolagiri' },
@@ -38,6 +39,7 @@ const rows: Row[] = [
 const holdsFor = (r: Row) => [
   ...(r.needs?.includes('engineer') && !site.engineer ? ['a licensed engineer to check it'] : []),
   ...(r.needs?.includes('roofing') && !offered('roofing') ? ['a contractor who offers roofing'] : []),
+  ...(r.needs?.includes('remote') && !site.remoteProjects ? ['your confirmation of how projects for owners abroad will run'] : []),
   ...(r.town && !contractors[r.town] ? [`a confirmed contractor for ${r.name}`] : []),
 ];
 export const allPages: Page[] = rows.map(({ needs: _, ...r }, i) => ({ ...r, updated: r.updated ?? '2026-12-29', holds: holdsFor(rows[i]) }));

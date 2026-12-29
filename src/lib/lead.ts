@@ -10,9 +10,13 @@ const LIMITS = { city: 80, use: 160, size: 160, name: 80, note: 1000 } as const;
 const MAX_PER_HOUR = 5;
 const YEAR = 365 * 24 * 3600;
 
-/** "+91 98765 43210", "098765-43210" or "9876543210" -> "+919876543210"; null if not an Indian mobile. */
+/** Indian mobiles become +91..., US or Canada numbers written with 1 or +1 become +1...; anything else is null.
+ * A bare 10-digit number is read as Indian, so callers from the US must include the 1. */
 export function cleanMobile(v: string): string | null {
-  const m = v.replace(/[\s().-]/g, '').match(/^(?:\+?91|0)?([6-9]\d{9})$/);
+  const n = v.replace(/[\s().-]/g, '');
+  const us = n.match(/^\+?1([2-9]\d{2}[2-9]\d{6})$/);
+  if (us) return `+1${us[1]}`;
+  const m = n.match(/^(?:\+?91|0)?([6-9]\d{9})$/);
   return m ? `+91${m[1]}` : null;
 }
 

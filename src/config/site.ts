@@ -23,6 +23,8 @@ export const site = {
   // PUBLISH GATE 1. Name and qualification of the licensed engineer who has read
   // the structural and approval pages. Those pages stay unpublished while it is empty.
   engineer: '',
+  // Set to true once the contractor has agreed to site photos, video calls and stage payments for owners abroad.
+  remoteProjects: false,
 };
 
 // PUBLISH GATE 2. A town page goes live only when a contractor is listed here.

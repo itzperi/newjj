@@ -24,7 +24,7 @@ test('Indian mobiles with or without +91', () => {
   for (const v of ['9876543210', '+91 98765 43210', '919876543210', '098765-43210']) assert.equal(cleanMobile(v), '+919876543210');
 });
 test('rejects other numbers', () => {
-  for (const v of ['', '12345', '5876543210', '+1 415 555 0100', '98765432101', 'abc']) assert.equal(cleanMobile(v), null);
+  for (const v of ['', '12345', '5876543210', '+44 20 7946 0958', '+1 123 456 7890', '98765432101', 'abc']) assert.equal(cleanMobile(v), null);
 });
 test('a good enquiry is saved for a year and emailed', async () => {
   const k = kv(), m = mail();
@@ -69,4 +69,9 @@ test('line breaks cannot get into the email subject', async () => {
 test('works without JavaScript', async () => {
   const r = await handleLead(post(new URLSearchParams(good).toString(), { 'content-type': 'application/x-www-form-urlencoded' }), { LEADS: kv() }, mail().f);
   assert.equal(r.status, 200); assert.match(await r.text(), /We have your enquiry/);
+});
+
+test('US numbers are accepted when written with the country code', () => {
+  for (const v of ['+1 415 555 0100', '1-415-555-0100', '+1 (415) 555-0100']) assert.equal(cleanMobile(v), '+14155550100');
+  assert.equal(cleanMobile('6505550100'), '+916505550100'); // bare 10 digits stay Indian
 });

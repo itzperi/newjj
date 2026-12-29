@@ -1,0 +1,48 @@
+---
+import Guide from '../layouts/Guide.astro';
+const agree = [
+  ['Who builds', 'The contractor\'s name, and who signs the contract with you'],
+  ['Who gets the money', 'The account named in the contract, and what each payment is for'],
+  ['Who acts for you here', 'The person you authorise to visit and sign, set up with your lawyer'],
+  ['What you will see', 'How often you get dated photos and video calls, and from whom'],
+  ['Changes', 'No extra work or cost without your written yes'],
+  ['Delays and faults', 'Who you call, how fast they answer and what the warranty covers'],
+];
+---
+<Guide
+  path="/build-warehouse-from-abroad/"
+  title="Build a Warehouse in Tamil Nadu from the US: NRI Guide"
+  description="For NRIs with land in Tamil Nadu: what to check before building a warehouse or factory shed from the US, and what to agree in writing first."
+  h1="Building a warehouse or factory shed in Tamil Nadu from abroad"
+  answer="You can plan a shed from the US if the land, the contract and the person acting for you are settled first. Check what the land may be used for, name the contractor in writing, pay by stage and agree how you will see progress. Have a lawyer check everything before any money moves."
+  related={['/shed-quote-checklist/', '/factory-shed-cost-tamil-nadu/', '/warehouse-construction/', '/how-it-works/']}
+  from={['rbiProperty', 'bis']}
+  questions={[
+    ['Can an NRI build a warehouse in India?', 'RBI\'s FAQ indicates NRIs and OCIs can buy property other than agricultural land, farmhouses and plantations. Whether a warehouse may be built on a particular plot depends on its permitted use and approvals, so have a lawyer check it.'],
+    ['Do I need to travel to India?', 'It depends on what your lawyer can arrange. Ask early which papers need you in person and which an authorised person can sign for you.'],
+    ['What should I send for a first estimate?', 'The town, a map pin, the plot size, the road width, what you will store or make, and when you want to start.'],
+    ['When can we talk?', 'Send your enquiry with a US number starting with +1 and say which time zone you are in, so a call can be set for your evening.'],
+  ]}
+>
+  <section class="body">
+    <h2>What should I check about my land first?</h2>
+    <ul>
+      <li>The title is in your name and the boundaries are measured.</li>
+      <li>The land is not agricultural, or its use has been legally changed.</li>
+      <li>A warehouse or factory is allowed there.</li>
+      <li>A truck can reach the plot.</li>
+      <li>You know where power, water and drainage come from.</li>
+    </ul>
+  </section>
+  <section class="body">
+    <h2>What should be agreed in writing?</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="What to agree in writing"><table class="two">
+      <thead><tr><th scope="col">Point</th><th scope="col">What to write down</th></tr></thead>
+      <tbody>{agree.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+  <section class="body">
+    <h2>Will it earn rent?</h2>
+    <p>We can't promise tenants, rent or returns. Ask local property agents what similar space lets for, and ask a chartered accountant about tax on rent and sending money abroad.</p>
+  </section>
+</Guide>

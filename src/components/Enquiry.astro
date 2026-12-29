@@ -21,7 +21,7 @@ const { work = '', city = '' } = Astro.props as { work?: string; city?: string }
       <div><label for="f-crane">Do you need a crane?</label><select id="f-crane" name="crane" required aria-describedby="x-crane"><option value="">Choose one</option>{CRANE.map((c) => <option>{c}</option>)}</select><p class="err" id="x-crane"></p></div>
       <fieldset class="full" aria-describedby="x-land"><legend>Do you have the land?</legend><div class="opts">{[['yes', 'Yes'], ['buying', 'Buying now'], ['no', 'No']].map(([v, l]) => <label class="check"><input type="radio" name="land" value={v} required />{l}</label>)}</div><p class="err" id="x-land"></p></fieldset>
       <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="x-name" /><p class="err" id="x-name"></p></div>
-      <div><label for="f-mobile">Mobile number</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="x-mobile" /><p class="err" id="x-mobile"></p></div>
+      <div><label for="f-mobile">Mobile number (US: start with +1)</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="x-mobile" /><p class="err" id="x-mobile"></p></div>
       <div class="full"><label for="f-note">Anything else? (optional)</label><textarea id="f-note" name="note" maxlength="1000"></textarea></div>
       <div class="full"><label class="check"><input type="checkbox" name="consent" value="yes" required aria-describedby="x-consent" /><span>{CONSENT}</span></label><p class="err" id="x-consent"></p></div>
       <div class="full"><button class="btn btn-main" type="submit" disabled>Send on WhatsApp</button><p class="small" style="margin:.6rem 0 0">WhatsApp opens with your answers filled in. Press Send there to finish.</p><noscript><p>This form needs JavaScript. Please call or WhatsApp us instead.</p></noscript></div>
@@ -42,7 +42,7 @@ const { work = '', city = '' } = Astro.props as { work?: string; city?: string }
   const asks: Record<string, string> = {
     city: 'Enter the town or industrial park.', work: 'Choose the type of work.', use: 'Tell us what the shed is for.', size: 'Enter a rough size, such as 80 x 125 ft.', crane: 'Choose a crane size, or "Not sure yet".',
     start: 'Choose a start date.', land: 'Tell us whether you have the land.', name: 'Enter your name.',
-    mobile: 'Enter a 10-digit Indian mobile number.', consent: 'Tick this box so we can contact you.',
+    mobile: 'Enter a 10-digit Indian mobile number, or a US number starting with +1.', consent: 'Tick this box so we can contact you.',
   };
   const field = (k: string) => form.querySelector<HTMLElement>(`[name="${k}"]`)!;
   function check(k: string): boolean {

@@ -22,5 +22,6 @@ export const sources = {
   coimbatorePlan: { name: 'District Export Action Plan, Coimbatore (PDF)', url: 'https://www.msmeonline.tn.gov.in/deap/pdf/012.pdf', on: '2026-12-29' },
   bee: { name: 'Bureau of Energy Efficiency, Coimbatore foundry cluster (PDF)', url: 'https://beeindia.gov.in/sites/default/files/Coimbatore_0.pdf', on: '2026-12-29' },
   kanchiPlan: { name: 'District Export Action Plan, Kanchipuram (PDF)', url: 'https://www.msmeonline.tn.gov.in/deap/pdf/003.pdf', on: '2026-12-29' },
+  rbiProperty: { name: 'Reserve Bank of India, FAQ on buying immovable property', url: 'https://rbi.org.in/Scripts/FAQView.aspx?Id=117', on: '2026-12-29' },
 } as const;
 export type SourceKey = keyof typeof sources;

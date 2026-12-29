@@ -15,7 +15,7 @@ const sizes = [5000, 10000, 20000, 50000];
   service="Warehouse construction"
   answer="A 10,000 sq ft warehouse shed costs about ₹90 lakh to ₹1.2 crore at published Chennai rates, for the steel frame, roof and walls. Foundation, floor, docks and yard are extra. Plan it from the inside out: what you store, how high you stack it and how trucks load. Those fix the height, floor and docks."
   work="New warehouse"
-  related={['/factory-shed-cost-tamil-nadu/', '/factory-shed-construction-hosur/', '/shed-quote-checklist/', '/peb-shed-construction/']}
+  related={['/shed-cost-calculator/', '/factory-shed-cost-tamil-nadu/', '/factory-shed-construction-hosur/', '/shed-quote-checklist/', '/peb-shed-construction/']}
   visit="Soil, floor level against the road, truck route, gate width and drainage are checked on your plot."
   drivers={[
     ['Clear height', 'Higher stacking needs taller columns and a stronger floor'],
@@ -34,11 +34,36 @@ const sizes = [5000, 10000, 20000, 50000];
 >
   <section class="body">
     <h2>What does warehouse construction cost per sq ft?</h2>
+    <p>A warehouse steel shed costs about ₹900 to ₹1,350 per sq ft between 5,000 and 10,000 sq ft, at published Chennai rates. A finished building, with foundation and floor, usually costs ₹1,200 to ₹2,500 per sq ft, an all-India figure from Metal Tree.</p>
     <div class="tablewrap"><table class="stack">
       <thead><tr><th scope="col">Warehouse size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th></tr></thead>
       <tbody>{sizes.map((x) => { const r = baseRate(x); return <tr><th scope="row">{num(x)} sq ft</th><td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td><td data-l="Steel shed">{range(r.low * x, r.high * x)}</td></tr>; })}</tbody>
     </table></div>
     <p>These are published Chennai rates for a steel shed. Another guide puts a finished 10,000 sq ft shed, with foundation and floor, at ₹1.2 crore to ₹1.8 crore. That is an all-India figure. Neither includes land, docks, yard or racks.</p>
+  </section>
+  <section class="body">
+    <h2>What is the godown construction cost per sq ft?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">What the price covers</th><th scope="col">Per sq ft</th><th scope="col">Rate from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bare shell: frame, roof and wall sheets</th><td data-l="Per sq ft">₹300 to ₹600, starting price</td><td data-l="Rate from">Metal Tree, all India</td></tr>
+        <tr><th scope="row">Steel godown shed, put up on site</th><td data-l="Per sq ft">₹900 to ₹1,350, for 5,000 to 10,000 sq ft</td><td data-l="Rate from">Deepika Builtech, Chennai</td></tr>
+        <tr><th scope="row">Finished godown with foundation and floor</th><td data-l="Per sq ft">₹1,200 to ₹2,500</td><td data-l="Rate from">Metal Tree, all India</td></tr>
+      </tbody>
+    </table></div>
+    <p>The ranges come from two companies, so they overlap. A very low price per sq ft often means the floor or foundation is left out. To price your own size, use the <a href="/shed-cost-calculator/">shed cost calculator</a>.</p>
+  </section>
+  <section class="body">
+    <h2>How do I choose a warehouse construction company?</h2>
+    <p>Choose the company that puts its whole scope in writing and can show a finished building you can visit. Ask each one:</p>
+    <ul>
+      <li>Who designs the building, who makes the steel and who puts it up?</li>
+      <li>Is the foundation, floor slab and dock work in the price?</li>
+      <li>What floor load and clear height is the design based on?</li>
+      <li>Who gets the approvals, and who pays the fees?</li>
+      <li>How are payments tied to stages of work, and what does the warranty cover?</li>
+    </ul>
+    <p>Our <a href="/shed-quote-checklist/">quote checklist</a> helps you compare the answers line by line.</p>
   </section>
   <section class="body">
     <h2>Warehouse or godown: is there a difference?</h2>

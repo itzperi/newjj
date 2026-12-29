@@ -1,0 +1,47 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Estimator from '../components/Estimator.astro';
+import rates from '../data/rates.json';
+---
+<Guide
+  path="/shed-cost-calculator/"
+  title="Industrial Shed Cost Calculator for PEB and Factory Sheds"
+  description="Free industrial shed cost calculator. Enter width, length, height, crane, roof and floor to get a price range for a factory, PEB or warehouse shed."
+  h1="Industrial shed cost calculator"
+  answer="Enter your shed's width, length and height, then pick the crane, roof and floor finish. The calculator multiplies the floor area by published rates and shows a low and high price. It covers the steel frame, roof and walls put up on site. Foundation and floor slab cost extra. It is a guide, not a quote."
+  related={['/factory-shed-cost-tamil-nadu/', '/warehouse-construction/', '/peb-shed-construction/', '/shed-quote-checklist/']}
+  from={['deepika', 'metaltree', 'aaa', 'aaaShed']}
+  questions={[
+    ['Can I use this for a factory shed or a PEB shed?', 'Yes. The published rates are for a pre-engineered steel shed, which is the usual way to build a factory shed. Add a crane, insulation or a floor finish if you need them.'],
+    ['Can I use it for a warehouse or godown?', 'Yes, for the steel shed itself. Docks, the yard, racks, fire systems and the floor slab are not in the result, so budget for them separately.'],
+    ['Does it work outside Chennai?', 'The base rates are published Chennai rates. We found no reliable town-by-town list. Transport, soil and site access change the price, so treat the result as a starting point elsewhere in India.'],
+    ['Why is the result a range and not one price?', 'The published rates are ranges. Your design, soil, steel and site decide where you fall. A written quote with a drawing gives one price.'],
+    ['Does height change the price?', 'The drawing changes, but the price does not, because the published rates are by floor area. A taller shed uses more steel, so give the builder your height.'],
+  ]}
+>
+  <h2 class="sr-h">Calculator</h2>
+  <Estimator />
+
+  <section class="body">
+    <h2>How does the calculator work out the price?</h2>
+    <p>It multiplies width by length to get the floor area. It takes the published rate for that area, adds the rate for each extra you pick, then multiplies by the area. Rates were checked on {new Date(rates.checked).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.</p>
+    <ol>
+      <li>Width x length gives the floor area in sq ft.</li>
+      <li>The area sets the base rate. Larger sheds cost less per sq ft.</li>
+      <li>A crane, insulation and floor finish each add a rate per sq ft.</li>
+      <li>The total rate times the area gives the low and high price.</li>
+    </ol>
+  </section>
+
+  <section class="body">
+    <h2>What should I add to the result?</h2>
+    <ul>
+      <li>Soil test, foundation and floor slab</li>
+      <li>The crane itself and other machines</li>
+      <li>Electrical work, water and fire systems</li>
+      <li>Approvals, professional fees and possibly GST</li>
+    </ul>
+    <p>Our <a href="/shed-quote-checklist/">quote checklist</a> lists the lines to compare across quotes. The <a href="/factory-shed-cost-tamil-nadu/">cost guide</a> shows rates by shed size.</p>
+  </section>
+</Guide>
+<style>.sr-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }</style>

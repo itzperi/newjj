@@ -8,6 +8,7 @@ type Row = Omit<Page, 'updated' | 'holds'> & { updated?: string; needs?: ('engin
 const rows: Row[] = [
   { url: '/', name: 'Home', kind: 'home' },
   { url: '/factory-shed-cost-tamil-nadu/', name: 'Shed cost', kind: 'service', guide: 'What a shed costs per sq ft, and what pushes the price up' },
+  { url: '/shed-cost-calculator/', name: 'Cost calculator', kind: 'guide', guide: 'Price your own shed by size, crane, roof and floor' },
   { url: '/peb-shed-construction/', name: 'PEB sheds', kind: 'service', guide: 'What a PEB shed includes, how it is built and how to compare suppliers' },
   { url: '/warehouse-construction/', name: 'Warehouses', kind: 'service', guide: 'Cost, clear height, docks, floor load and truck space' },
   { url: '/textile-garment-factory-shed/', name: 'Textile and garment sheds', kind: 'service', guide: 'Light, heat, humidity, layout and room to grow' },

@@ -1,0 +1,72 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Go from '../components/Go.astro';
+import { baseRate, num, range } from '../lib/estimate';
+const sizes = [5000, 10000, 20000, 30000];
+---
+<Guide
+  path="/textile-garment-factory-shed/"
+  title="Textile and Garment Factory Shed: Layout, Heat, Light"
+  description="Plan a textile factory building or garment unit in Tamil Nadu: light, heat, humidity, line layout, exits and room to expand, with guide costs by size."
+  h1="Textile and garment factory shed construction"
+  answer="A garment factory needs even light, moving air and short walking distances. A weaving or knitting shed needs steady humidity and wide bays, and a processing unit needs steam outlets and drains. Decide which of these you are building first, because one standard shed will not suit all three. Then set the bays, height and roof."
+  service="Textile and garment factory shed construction"
+  related={['/factory-shed-cost-tamil-nadu/', '/factory-shed-construction-perundurai/', '/factory-shed-extension/', '/peb-shed-construction/', '/shed-quote-checklist/']}
+  from={['deepika', 'metaltree', 'aaa', 'erodePlan', 'dish']}
+  visit="Drain outlets, power supply, the direction the shed will face, and space for the boiler and generator are checked on your plot."
+  drivers={[
+    ['Bay width', 'Sewing lines and looms need column-free width. Wider bays need heavier rafters'],
+    ['Roof insulation', 'Cuts heat for people and stops humid air dripping on cloth'],
+    ['Roof lights and vents', 'More daylight and airflow, but more joints to keep watertight'],
+    ['Hanging loads', 'Ducts, lights, cable trays and rails add weight to the frame'],
+    ['Wet floors', 'Dyeing and washing need drains, slopes and coated steel'],
+    ['Offices, toilets and canteen', 'A garment unit has many workers, so these take real space and money'],
+  ]}
+  questions={[
+    ['How big a shed do I need for a garment unit?', 'List the lines, cutting tables, checking, ironing, packing and stores, then add walkways and exits. Your machine supplier can give the space for each line. We can turn that list into a rough shed size on a call.'],
+    ['Can a garment factory have two floors?', 'Yes. Stitching often goes upstairs and heavy cutting, washing and stores stay down. Tell the engineer about vibration and storage loads, and plan exits for the full number of workers.'],
+    ['Is natural light enough for stitching?', 'It helps in the day but it is rarely enough alone. Plan good electric light over every machine, and use roof lights to cut the power bill.'],
+    ['Do you build in Tiruppur?', 'You can send an enquiry for Tiruppur. We tell you early whether we have a contractor for it.'],
+  ]}
+>
+  <section class="body">
+    <h2>What does each type of unit need?</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Needs by type of textile unit"><table class="grid3">
+      <thead><tr><th scope="col">Need</th><th scope="col">Garment and stitching</th><th scope="col">Weaving and knitting</th><th scope="col">Dyeing and finishing</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Light</th><td>Even and shadow-free on the needle</td><td>Good at each machine</td><td>Good at checking tables</td></tr>
+        <tr><th scope="row">Heat and air</th><td>Moving air for many people</td><td>Machine heat taken away without drying the yarn</td><td>Steam out through the roof</td></tr>
+        <tr><th scope="row">Humidity</th><td>Comfort level</td><td>Held steady, so the shed must be tight</td><td>Very high, so protect the steel</td></tr>
+        <tr><th scope="row">Floor</th><td>Level and easy to clean</td><td>Vibration checked for looms</td><td>Slopes, channels and chemical resistance</td></tr>
+        <tr><th scope="row">Biggest mistake</th><td>Too few exits and toilets</td><td>Columns that break a loom row</td><td>Cloth stored near steam</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="body">
+    <h2>What does a textile factory building cost?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Shed size</th><th scope="col">Plain steel shed</th><th scope="col">With wool insulation</th></tr></thead>
+      <tbody>{sizes.map((a) => { const r = baseRate(a); return <tr><th scope="row">{num(a)} sq ft</th><td data-l="Plain steel shed">{range(r.low * a, r.high * a)}</td><td data-l="With wool insulation">{range((r.low + 50) * a, (r.high + 100) * a)}</td></tr>; })}</tbody>
+    </table></div>
+    <p>These use published Chennai rates for the frame, roof and walls, plus ₹50 to ₹100 per sq ft for glasswool or rockwool. Foundation, floor, ducts, electrical work and humidifiers are extra. <a href="/factory-shed-cost-tamil-nadu/">Price your own size</a>.</p>
+  </section>
+  <section class="body">
+    <h2>How do I keep the shed cool?</h2>
+    <ol>
+      <li><strong>Face it well.</strong> Long walls to the north and south get less low sun than long walls to the east and west.</li>
+      <li><strong>Insulate the roof.</strong> Most of the day's heat comes through it.</li>
+      <li><strong>Let hot air out high.</strong> Ridge vents work only if cooler air can enter low down.</li>
+      <li><strong>Move air over people.</strong> Fans or wet-pad cooling help stitching halls. Wet pads also add moisture, so check with your yarn and cloth.</li>
+      <li><strong>Keep heat sources apart.</strong> Put ironing, boilers and compressors on the side where the air leaves.</li>
+    </ol>
+  </section>
+  <section class="body">
+    <h2>How should the work flow?</h2>
+    <p>For garments: fabric store, cutting, stitching, checking, ironing, packing and dispatch, in one direction. Keep fabric and finished stock in separate rooms. Leave wide, clear routes to exits, because cloth burns fast and stitching halls are full of people. Your fire consultant decides the number and width of exits.</p>
+    <p>The factory plan you submit to DISH shows machine positions, so settle the line layout before the final drawing.</p>
+  </section>
+  <section class="body">
+    <h2>How do I leave room to expand?</h2>
+    <p>Lines grow in length or in number. If yours grow in number, plan to add bays at one end and keep the panel room, boiler and toilets away from it. Size the main cable route and the drains for the next phase now. They are cheap to upsize before the floor is cast. <Go to="/factory-shed-extension/">See how shed extensions work</Go>.</p>
+  </section>
+</Guide>

@@ -1,0 +1,67 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Go from '../components/Go.astro';
+---
+<Guide
+  path="/factory-shed-approvals-tamil-nadu/"
+  title="Factory Building Approval in Tamil Nadu: Steps in Order"
+  description="The approvals a new factory building usually needs in Tamil Nadu, in order: planning permission, DISH plan approval, TNPCB consent, fire and licence."
+  h1="Factory building approval in Tamil Nadu"
+  answer="Before you build, a factory in Tamil Nadu usually needs planning permission, plan approval from DISH and Consent to Establish from TNPCB. Ask about fire clearance while the building is still being designed. Before you start production, you need final fire clearance, Consent to Operate and a factory licence. Confirm each step with the authority."
+  related={['/shed-on-new-sipcot-plot/', '/factory-shed-design-guide/', '/factory-shed-cost-tamil-nadu/']}
+  from={['dtcp', 'dishPlan', 'dish', 'tnpcb', 'sipcotOrder', 'sipcotCharter', 'osh']}
+  questions={[
+    ['Can I start the foundation while approvals are pending?', 'Do not plan on it. DISH describes Form No. 1 as permission to construct, and TNPCB gives Consent to Establish before construction starts. Ask both offices before any work begins.'],
+    ['Do I need approval to extend my factory?', 'Yes, plan for it. DISH Form No. 1 covers extending a factory as well as building one. Ask the planning authority and TNPCB whether your extension needs their approval too.'],
+    ['Is a SIPCOT plot exempt from planning permission?', 'No. SIPCOT tells plot holders to get building plan approval from DTCP or the local body before construction. The list of papers is shorter than for a private plot.'],
+    ['How long do the approvals take?', 'We do not give a number, because published times differ between official documents. Ask each office for its current time limit, and keep a margin in your plan.'],
+  ]}
+>
+  <section class="body">
+    <h2>What is the order of approvals?</h2>
+    <ol>
+      <li><strong>Planning permission.</strong> From DTCP, or from CMDA if the plot is in the Chennai Metropolitan Area.</li>
+      <li><strong>Factory plan approval.</strong> From DISH, in Form No. 1, before you build, extend or start using the premises as a factory.</li>
+      <li><strong>Consent to Establish.</strong> From TNPCB, before construction starts. It depends on whether the site suits your activity.</li>
+      <li><strong>Fire clearance.</strong> Ask at the design stage. The DTCP checklist for industrial buildings asks for a no-objection certificate from the Fire Service. Get the final clearance before opening.</li>
+      <li><strong>Consent to Operate.</strong> From TNPCB, after you meet the conditions of the first consent and before the unit starts.</li>
+      <li><strong>Factory licence.</strong> From DISH, in Form No. 2, before you run the factory.</li>
+    </ol>
+    <p>Some steps can run at the same time. Your activity, power load, worker count and location change what applies, so confirm each step with the authority or a licensed consultant.</p>
+  </section>
+  <section class="body">
+    <h2>Which papers does DTCP ask for?</h2>
+    <p>The checklist for industrial buildings that are not multi-storeyed depends on where the plot is. This is a summary, not the full list.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Papers by plot type"><table class="grid3">
+      <thead><tr><th scope="col">Paper</th><th scope="col">SIPCOT or SIDCO plot</th><th scope="col">Other plot</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sale or lease deed</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Encumbrance certificate, 13 years</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Structural stability certificate, Forms A, B and C</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Fire Service no-objection certificate</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Approved SIPCOT or SIDCO layout</th><td>Yes</td><td>Not applicable</td></tr>
+        <tr><th scope="row">Patta and land records in the owner's name</th><td>Not listed</td><td>Yes</td></tr>
+        <tr><th scope="row">Approach road details</th><td>Not listed</td><td>Yes</td></tr>
+        <tr><th scope="row">Legal opinion on ownership</th><td>Not listed</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="body">
+    <h2>What does DISH ask for with Form No. 1?</h2>
+    <ul>
+      <li>Topo plan, site plan at 1:400 and detailed plan at 1:100, with machine positions</li>
+      <li>Process flow chart</li>
+      <li>Sale, lease or rental deed</li>
+      <li>Identity and address proof of the occupier</li>
+    </ul>
+    <p>So fix your machine layout before the shed drawing is final. Changing it later can mean a new plan.</p>
+  </section>
+  <section class="body">
+    <h2>Building on a SIPCOT plot? Watch the deadline</h2>
+    <p>You usually have 36 months to build and start the project. SIPCOT's order template from May 2024 counts them from the day the lease deed is registered, while its older charter counts from the allotment order. Your own order is what counts. Our <Go to="/shed-on-new-sipcot-plot/">SIPCOT plot guide</Go> covers the other deadlines and how big a shed can fit.</p>
+  </section>
+  <section class="body">
+    <h2>How many workers make a building a "factory"?</h2>
+    <p>This is not settled in Tamil Nadu. The old Factories Act used 10 workers with power. The new labour code, in force since 21 November 2025, uses 20 workers with power, but it can keep a different number from an earlier state law. If you will have 10 to 19 workers, ask DISH in writing before you build.</p>
+  </section>
+</Guide>

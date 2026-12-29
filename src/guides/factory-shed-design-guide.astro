@@ -1,0 +1,91 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Go from '../components/Go.astro';
+import { planHeight, PLAN_W } from '../lib/plan';
+import { layouts } from '../data/layouts';
+import { estimate, num, range } from '../lib/estimate';
+const rows = layouts.map((i) => { const e = estimate(i.shed); if (e.status !== 'ok') throw new Error(i.id); return { ...i, e }; });
+---
+<Guide
+  path="/factory-shed-design-guide/"
+  title="Factory Shed Design Guide: Span, Height, Bays, Layouts"
+  description="Small factory shed design with four plans drawn to scale, from 40 x 80 to 80 x 125 ft. See the layout, what each one suits and a guide price in Tamil Nadu."
+  h1="Factory shed design guide for owners"
+  answer="Plan a factory shed from the inside out. A good factory shed lets goods come in at one end, move through the work area and leave at the other. Draw the machines and forklift paths first, then set the span, bays, height and crane. Four scale plans below run from 3,200 to 10,000 sq ft."
+  related={['/factory-shed-cost-tamil-nadu/', '/peb-shed-construction/', '/shed-on-new-sipcot-plot/']}
+  from={['deepika', 'metaltree', 'dishPlan', 'bis']}
+  questions={[
+    ['What size shed suits a small factory?', 'Add up machines, walkways, stock, dispatch and office on paper, then leave room for the next order. Our small plans run from 3,200 to 10,000 sq ft, so use the nearest one as a starting point.'],
+    ['Can I use one of these drawings for approval?', 'No. They are planning sketches. DISH asks for a site plan and a detailed plan with machine positions, and your engineer must design the steel and foundation for your site.'],
+    ['Which side should I keep free for an extension?', 'Usually one end wall, because adding bays to the length is the simplest extension. Keep the office, transformer and water tank away from that end.'],
+  ]}
+>
+  <section class="body">
+    <h2>Which layout is closest to yours?</h2>
+    <p>These are sketches we drew to help you plan. They are not photos or drawings of finished projects. Arrows show goods coming in and going out. Dark squares are the columns.</p>
+    <div class="plans">
+      {rows.map((r, n) => (
+        <article id={r.id}>
+          <h3>{r.name}</h3>
+          <img src={`/plans/${r.file}.svg`} width={PLAN_W} height={planHeight(r.plan)} loading={n ? 'lazy' : 'eager'} decoding="async" alt={`Small factory shed design, ${r.plan.width} x ${r.plan.length} ft floor plan with ${r.plan.zones.map((z) => z.label.replace('|', ' ').toLowerCase()).filter((v, i, all) => all.indexOf(v) === i).join(', ')}`} />
+          <p><strong>Suits:</strong> {r.use}.</p>
+          <p>{r.note}</p>
+          <p class="price"><strong>{range(r.e.low, r.e.high)}</strong> for the steel shed, {num(r.e.area)} sq ft</p>
+        </article>
+      ))}
+    </div>
+    <p class="small">Guide prices use published Chennai rates for the steel frame, roof and walls, put up on site. The crane bay price includes the stronger frame, not the crane. Foundation, floor, electrical work and office fit-out are extra. <a href="/factory-shed-cost-tamil-nadu/">Price your own size</a>.</p>
+  </section>
+  <section class="body">
+    <h2>How do I plan my own factory layout?</h2>
+    <ol>
+      <li>List every machine with its length, width, height and weight.</li>
+      <li>Put them in the order the work happens, from raw material to dispatch.</li>
+      <li>Mark the forklift path and the walkways before you fix the walls.</li>
+      <li>Add space for stock, checking, tools, panels and maintenance around each machine.</li>
+      <li>Decide the crane now. It sets the height and the column size.</li>
+      <li>Choose the end wall you will extend, and keep that land clear.</li>
+      <li>Give this sketch to the engineer before anyone quotes for steel.</li>
+    </ol>
+  </section>
+  <section class="body">
+    <h2>How do I set the shed height?</h2>
+    <p>Start with your tallest machine or stack and add the lift you need above it. If you have a crane, add the crane depth and its safety gap. That gives the clear height, measured under the lowest beam. Ask every builder to quote that number, because "20 ft shed" can mean the wall, the ridge or the clear space.</p>
+  </section>
+  <section class="body">
+    <h2>How do I choose the span and bay size?</h2>
+    <ul>
+      <li><strong>Span:</strong> the width between main columns. A wider clear span gives a freer floor but needs heavier rafters.</li>
+      <li><strong>Bay:</strong> the distance between frames along the length. It should suit your doors, machines and docks.</li>
+      <li><strong>Inside columns:</strong> one row can lower the steel cost, if it falls in a walkway and not in a forklift path.</li>
+    </ul>
+  </section>
+  <section class="body">
+    <h2>How should air and light come in?</h2>
+    <p>Hot air leaves at the ridge only if cooler air can enter low on the walls. Put vents above the hottest machines. Roof lights save power in the day, but too many add heat, and each one is another joint to keep watertight. Long walls facing north and south take less low sun.</p>
+  </section>
+  <section class="body">
+    <h2>Which loads does the engineer design for?</h2>
+    <p>The weight of the steel and sheets, people working on the roof, wind, earthquakes and any crane. Then come the ones owners forget to mention: solar panels, ducts, cable trays, sprinkler pipes and hanging hoists. List yours early, because each changes the frame.</p>
+  </section>
+  <section class="body">
+    <h2>What should go to the engineer with the sketch?</h2>
+    <ul>
+      <li>The plot drawing with road, slope and north direction</li>
+      <li>The machine list with weights and vibration</li>
+      <li>Crane capacity and height under the hook</li>
+      <li>Roof loads such as solar panels, ducts or hanging pipes</li>
+      <li>Doors, daylight, fresh air and heat from your process</li>
+    </ul>
+    <p>DISH asks for machine positions in the plan you submit. So settle the layout first, then the drawing for <Go to="/factory-shed-approvals-tamil-nadu/">approval</Go>.</p>
+    <p class="small">This guide is for owners planning a real factory. We can't supply student drawings, project reports or design jobs.</p>
+  </section>
+</Guide>
+<style>
+  .plans { display: grid; gap: 2.75rem; margin-top: 1.75rem; }
+  .plans article > * + * { margin-top: .6rem; }
+  .plans h3 { margin-top: 0; }
+  .plans img { display: block; width: 100%; max-width: 560px; height: auto; }
+  .price strong { font: 600 1.35rem/1.2 var(--head); }
+  @media (min-width: 900px) { .plans { grid-template-columns: 1fr 1fr; gap: 3rem 3.5rem; } }
+</style>

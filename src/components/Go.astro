@@ -1,0 +1,6 @@
+---
+// A link to one of our own pages. Shows plain text while that page is held back.
+import { has } from '../config/pages';
+const { to } = Astro.props as { to: string };
+---
+{has(to.split('#')[0]) ? <a href={to}><slot /></a> : <slot />}

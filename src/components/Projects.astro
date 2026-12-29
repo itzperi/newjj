@@ -1,0 +1,17 @@
+---
+import { projects } from '../data/projects';
+const { path } = Astro.props as { path: string };
+const match = projects.filter((p) => p.pages.includes(path));
+---
+{match.length > 0 && (
+  <section class="body">
+    <h2>A finished shed like this</h2>
+    {match.map((p) => (
+      <article>
+        <h3>{p.use}, {p.town}, {p.year}</h3>
+        <img src={p.photo} alt={p.alt} width="1200" height="800" loading="lazy" decoding="async" style="width:100%;height:auto" />
+        <p>{p.size}. Span {p.span}, clear height {p.height}, crane {p.crane}. Built by {p.contractor} in {p.weeks}.</p>
+      </article>
+    ))}
+  </section>
+)}

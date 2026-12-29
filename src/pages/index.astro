@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Estimator from '../components/Estimator.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Facts from '../components/Facts.astro';
+import { site } from '../config/site';
+import { pages } from '../config/pages';
+import rates from '../data/rates.json';
+import { baseRate, num, range } from '../lib/estimate';
+
+const rows = [2000, 5000, 10000, 20000, 50000].map((area) => {
+  const r = baseRate(area);
+  return { area, ...r, erection: rates.base.points.find((p) => p.area === area)?.erection };
+});
+const five = baseRate(5000);
+const guides = pages.filter((p) => p.guide);
+const towns = pages.filter((p) => p.kind === 'town');
+---
+<Base
+  path="/"
+  title="Factory Shed Construction in Tamil Nadu: Cost and Quote"
+  description="See what a factory shed costs in Tamil Nadu for your size, crane, roof and floor. Then get a written quote that names the contractor."
+>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Factory shed construction in Tamil Nadu</h1>
+      <p>A 5,000 sq ft factory or industrial shed costs about {range(five.low * 5000, five.high * 5000)} at published Chennai rates. That covers the steel frame, roof and walls, put up on site. Foundation and floor are extra. Enter your size for a guide price, then send us your town and start date for a quote.</p>
+      <p>A selected contractor from our network builds your shed, and we stay your point of contact until handover. Your written quote names the contractor before you sign.</p>
+    </div>
+    <h2 class="sr-h">Shed cost estimator</h2>
+    <Estimator />
+
+    <section aria-labelledby="talk" class="talk">
+      <h2 id="talk">Talk to us about your project</h2>
+      <div class="actions">
+        <a class="btn btn-main" href={site.phoneHref} data-event="call_click">Call {site.phoneDisplay}</a>
+        <a class="btn" href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
+        <a class="btn" href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">Book a 15-minute call</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><div><h3>We check the job</h3><p>We ask about size, use, land, crane, start date and town, so the contractor has what they need to price it.</p></div></li>
+        <li><div><h3>You hear who would build it</h3><p>We name the contractor first and share your details only after that. If we have no one for your town, we tell you.</p></div></li>
+        <li><div><h3>You get a written quote</h3><p>The job is priced after a site visit. The call and the quote are free, and you don't have to accept. If you go ahead, you can call us until handover.</p></div></li>
+      </ol>
+      <p style="margin-top:1.25rem"><a href="/how-it-works/">See each step and who does what</a>.</p>
+    </section>
+
+    <section>
+      <h2>Factory shed cost by size</h2>
+      <div class="tablewrap">
+        <table class="stack">
+          <thead><tr><th scope="col">Shed size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th><th scope="col">Published erection time</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{num(r.area)} sq ft</th>
+                <td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td>
+                <td data-l="Steel shed">{range(r.low * r.area, r.high * r.area)}</td>
+                <td data-l="Erection time">{r.erection ?? 'Not published'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="flow after">
+        <p><strong>Budget more for a finished building.</strong> Another published guide puts a finished {num(rates.finished.area)} sq ft shed, with foundation and floor, at {range(rates.finished.low, rates.finished.high)} without a crane. So ask every contractor whether foundation, floor and GST are in the price.</p>
+        <p class="small">Sources: <a href={rates.base.source.url} rel="nofollow">{rates.base.source.name}</a> for the table (the 20,000 sq ft row is worked out between its 10,000 and 50,000 sq ft rates) and <a href={rates.finished.source.url} rel="nofollow">{rates.finished.source.name}</a> for the finished cost, an all-India figure. Checked 28 December 2026.</p>
+      </div>
+    </section>
+
+    <Facts service="Factory sheds, industrial sheds, PEB sheds and warehouses" />
+
+    {towns.length > 0 && <section class="split">
+      <h2>Town pages</h2>
+      <ul class="guides">{towns.map((t) => <li><a href={t.url}>Factory sheds in {t.name}</a></li>)}</ul>
+    </section>}
+
+    <section class="split">
+      <h2>Plan your shed</h2>
+      <ul class="guides">
+        {guides.map((g) => (
+          <li><a href={g.url}>{g.name}</a><p>{g.guide}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="split">
+      <h2>Questions owners ask</h2>
+      <div class="qa">
+        <div><h3>Do you build the shed?</h3><p>A contractor from our network builds it. We choose the contractor, name them in your written quote and stay your point of contact until handover. We are not a manufacturer.</p></div>
+        <div><h3>Will extras be added to the price later?</h3><p>They can be, if the first quote leaves things out. Foundation, floor, crane, electrical work, approvals and GST are the ones to check. Get each one written as included or not included before you pay an advance.</p></div>
+        <div><h3>Which parts of Tamil Nadu do you cover?</h3><p>You can send an enquiry from anywhere in Tamil Nadu. Our contractor for Hosur is confirmed. For other towns, we tell you early whether we have a suitable one.</p></div>
+        <div><h3>What should I have ready before I call?</h3><p>A rough width, length and height, what you will make, the town or industrial park, whether you own the plot, the crane capacity if you need one, and when you want to start. Rough numbers are fine.</p></div>
+      </div>
+    </section>
+  </div>
+  <Enquiry />
+</Base>
+
+<style>
+  .sr-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main .talk, .talk { padding-top: 2.5rem; }
+  .talk .actions { margin-top: 1.1rem; }
+  .after { margin-top: 1.25rem; }
+</style>

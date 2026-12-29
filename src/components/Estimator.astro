@@ -1,0 +1,118 @@
+---
+import rates from '../data/rates.json';
+import { defaultShed as d, estimate, limits, num, range } from '../lib/estimate';
+import { drawShed } from '../lib/draw';
+const e = estimate(d);
+if (e.status !== 'ok') throw new Error('The default shed must have a price');
+const opts = (g: Record<string, { label: string }>) => Object.entries(g);
+---
+<div class="est" id="estimator">
+  <div class="view">
+    <svg id="shed-svg" viewBox="0 0 720 380" role="img" aria-label="Cross-section of the shed, drawn to scale with a person inside" set:html={drawShed(d, 720, 380)} />
+  </div>
+  <div class="result">
+    <p class="total" id="est-total">{range(e.low, e.high)}</p>
+    <p id="est-rate">₹{num(e.rateLow)} to ₹{num(e.rateHigh)} per sq ft, {num(e.area)} sq ft</p>
+    <p class="sr" id="est-live" role="status"></p>
+  </div>
+  <form class="inputs" id="est-form" novalidate>
+    <div class="dims">
+      {(['width', 'length', 'height'] as const).map((k) => (
+        <div><label for={`e-${k}`}>{k[0].toUpperCase() + k.slice(1)}, ft</label>
+          <input id={`e-${k}`} name={k} type="number" inputmode="numeric" min={limits[k][0]} max={limits[k][1]} value={d[k]} aria-describedby="est-note" /></div>
+      ))}
+    </div>
+    <div><label for="e-crane">Crane</label><select id="e-crane" name="crane">{opts(rates.extras.crane).map(([v, o]) => <option value={v}>{o.label}</option>)}</select></div>
+    <div><label for="e-roof">Roof</label><select id="e-roof" name="roof">{opts(rates.extras.roof).map(([v, o]) => <option value={v}>{o.label}</option>)}</select></div>
+    <div><label for="e-floor">Floor finish</label><select id="e-floor" name="floor">{opts(rates.extras.floor).map(([v, o]) => <option value={v}>{o.label}</option>)}</select></div>
+    <p class="note" id="est-note"></p>
+    <a class="btn btn-main" href="#enquiry">Get a quote for this shed</a>
+    <noscript><p>The calculator needs JavaScript. The price table below covers the common sizes.</p></noscript>
+  </form>
+</div>
+<div class="flow scope">
+  <p><strong>What this covers:</strong> the steel frame, roof and wall sheets, put up on site. <strong>What is extra:</strong> foundation, floor slab, land, the crane itself, electrical work, approvals and possibly GST.</p>
+  <p class="small">These are published rates, not an offer. Height changes the drawing but not the price, although a taller shed uses more steel. Sources: <a href={rates.base.source.url} rel="nofollow">{rates.base.source.name}</a> for shed rates in Chennai, <a href={rates.extraSources.crane.url} rel="nofollow">{rates.extraSources.crane.name}</a> for cranes, <a href={rates.extraSources.roof.url} rel="nofollow">{rates.extraSources.roof.name}</a> for insulation and <a href={rates.extraSources.floor.url} rel="nofollow">its shed cost guide</a> for floor finishes. Checked 28 December 2026.</p>
+</div>
+
+<style>
+  .est { display: grid; border: 2px solid var(--deep); }
+  .view { background-color: #F4F7F9; background-image: linear-gradient(var(--steel) 1px, transparent 1px), linear-gradient(90deg, var(--steel) 1px, transparent 1px); background-size: 20px 20px; }
+  #shed-svg { display: block; width: 100%; height: 225px; font: 600 15px var(--body); fill: var(--ink); }
+  .result { background: var(--deep); color: #fff; padding: .7rem 1rem .8rem; position: sticky; top: 0; z-index: 2; }
+  .total { font: 600 clamp(1.6rem, 7.2vw, 2.9rem)/1.1 var(--head); font-variant-numeric: tabular-nums; }
+  .total.msg-only { font-size: 1.35rem; }
+  .inputs { padding: 1.1rem 1rem 1.25rem; display: grid; gap: .9rem; align-content: start; }
+  .inputs label { font-weight: 600; display: block; margin-bottom: .25rem; }
+  .inputs input, .inputs select { scroll-margin-top: 7rem; }
+  .dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .note:empty { display: none; }
+  .note { font-size: .9375rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scope { margin-top: 1.1rem; }
+  @media (min-width: 900px) {
+    .est { grid-template-columns: 1fr 340px; grid-template-rows: 1fr auto; }
+    #shed-svg { height: 350px; font-size: 17px; }
+    .result { position: static; padding: 1.1rem 1.5rem 1.25rem; }
+    .inputs { grid-column: 2; grid-row: 1 / 3; border-left: 2px solid var(--deep); padding: 1.5rem; }
+  }
+</style>
+
+<script>
+  import { describe, estimate, num, range, type Shed } from '../lib/estimate';
+  import { drawShed } from '../lib/draw';
+  import { track } from '../lib/analytics';
+
+  let counted = false;
+  const $ = <T extends Element>(s: string) => document.querySelector(s) as T;
+  const form = $<HTMLFormElement>('#est-form');
+  const svg = $<SVGSVGElement>('#shed-svg');
+  const total = $<HTMLElement>('#est-total');
+  const rate = $<HTMLElement>('#est-rate');
+  const note = $<HTMLElement>('#est-note');
+  const live = $<HTMLElement>('#est-live');
+  let last: Shed | null = null;
+  let timer = 0;
+  let touched = false;
+
+  function read(): Shed {
+    const v = new FormData(form);
+    const n = (k: string) => (v.get(k) === '' ? NaN : Number(v.get(k)));
+    return { width: n('width'), length: n('length'), height: n('height'), crane: v.get('crane'), roof: v.get('roof'), floor: v.get('floor') } as Shed;
+  }
+  function draw() {
+    if (!last) return;
+    const { width: w, height: h } = svg.getBoundingClientRect();
+    if (!w) return;
+    svg.setAttribute('viewBox', `0 0 ${Math.round(w)} ${Math.round(h)}`);
+    svg.innerHTML = drawShed(last, w, h);
+  }
+  function update() {
+    const s = read();
+    const e = estimate(s);
+    note.textContent = e.note;
+    total.classList.toggle('msg-only', e.status !== 'ok');
+    if (e.status === 'ok') {
+      total.textContent = range(e.low, e.high);
+      rate.textContent = `₹${num(e.rateLow)} to ₹${num(e.rateHigh)} per sq ft, ${num(e.area)} sq ft`;
+    } else {
+      total.textContent = e.status === 'incomplete' ? 'Check the size' : 'No guide price for this size';
+      rate.textContent = e.status === 'incomplete' ? e.note : `${num(e.area)} sq ft`;
+    }
+    if (e.status !== 'incomplete') {
+      last = s;
+      draw();
+      const size = $<HTMLInputElement>('#f-size');
+      if (size && !size.dataset.edited) size.value = describe(s);
+      const crane = $<HTMLSelectElement>('#f-crane');
+      if (crane && touched && s.crane !== 'none') crane.value = s.crane === '5-10' ? '5 to 10 tonne' : '10 to 20 tonne';
+    }
+    clearTimeout(timer);
+    if (touched && !counted && e.status === 'ok') { counted = true; track('calculator_complete'); }
+    if (touched) timer = window.setTimeout(() => (live.textContent = `${total.textContent}. ${rate.textContent}`), 900);
+  }
+  form.addEventListener('input', () => { touched = true; update(); });
+  form.addEventListener('submit', (ev) => ev.preventDefault());
+  new ResizeObserver(draw).observe(svg);
+  update();
+</script>

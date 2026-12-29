@@ -1,0 +1,46 @@
+import { contractors, offered, previewing, site } from './site.ts';
+
+// The only list of pages. Menus, links and the sitemap read from it.
+// A page with anything in `holds` is not built for the live site at all.
+export type Page = { url: string; name: string; updated: string; holds: string[]; guide?: string; town?: string; kind: 'home' | 'service' | 'guide' | 'town' | 'info' };
+type Row = Omit<Page, 'updated' | 'holds'> & { updated?: string; needs?: ('engineer' | 'roofing')[] };
+
+const rows: Row[] = [
+  { url: '/', name: 'Home', kind: 'home' },
+  { url: '/factory-shed-cost-tamil-nadu/', name: 'Shed cost', kind: 'service', guide: 'What a shed costs per sq ft, and what pushes the price up' },
+  { url: '/peb-shed-construction/', name: 'PEB sheds', kind: 'service', guide: 'What a PEB shed includes, how it is built and how to compare suppliers' },
+  { url: '/warehouse-construction/', name: 'Warehouses', kind: 'service', guide: 'Cost, clear height, docks, floor load and truck space' },
+  { url: '/textile-garment-factory-shed/', name: 'Textile and garment sheds', kind: 'service', guide: 'Light, heat, humidity, layout and room to grow' },
+  { url: '/factory-shed-with-crane/', name: 'Sheds with a crane', kind: 'service', needs: ['engineer'], guide: 'Capacity, span, hook height, columns and footings' },
+  { url: '/factory-shed-extension/', name: 'Shed extension', kind: 'service', needs: ['engineer'], guide: 'Adding bays while the factory keeps running' },
+  { url: '/foundry-workshop-shed/', name: 'Foundry and workshop sheds', kind: 'service', needs: ['engineer'], guide: 'Heat, dust, ventilation and crane loads' },
+  { url: '/industrial-roofing/', name: 'Industrial roofing', kind: 'service', needs: ['engineer', 'roofing'], guide: 'New roofs, replacement and insulated panels' },
+  { url: '/shed-quote-checklist/', name: 'Choosing a contractor', kind: 'guide', guide: 'How to compare shed contractors and their quotes line by line' },
+  { url: '/shed-on-new-sipcot-plot/', name: 'New SIPCOT plot', kind: 'guide', needs: ['engineer'], guide: 'From plot allotment to a finished shed' },
+  { url: '/factory-shed-design-guide/', name: 'Shed design', kind: 'guide', needs: ['engineer'], guide: 'Span, height, bays and four layouts drawn to scale' },
+  { url: '/factory-shed-approvals-tamil-nadu/', name: 'Approvals', kind: 'guide', needs: ['engineer'], guide: 'Which approvals a Tamil Nadu factory needs, in order' },
+  { url: '/peb-vs-rcc-vs-conventional-shed/', name: 'PEB, RCC or conventional', kind: 'guide', needs: ['engineer'], guide: 'Compared by span, speed, cost and use' },
+  { url: '/factory-shed-construction-hosur/', name: 'Hosur', kind: 'town', town: 'hosur' },
+  { url: '/factory-shed-construction-krishnagiri/', name: 'Krishnagiri', kind: 'town', town: 'krishnagiri' },
+  { url: '/factory-shed-construction-shoolagiri/', name: 'Shoolagiri', kind: 'town', town: 'shoolagiri' },
+  { url: '/factory-shed-construction-ranipet/', name: 'Ranipet', kind: 'town', town: 'ranipet' },
+  { url: '/factory-shed-construction-perundurai/', name: 'Perundurai and Erode', kind: 'town', town: 'perundurai' },
+  { url: '/factory-shed-construction-coimbatore/', name: 'Coimbatore', kind: 'town', town: 'coimbatore' },
+  { url: '/factory-shed-construction-sriperumbudur/', name: 'Sriperumbudur', kind: 'town', town: 'sriperumbudur' },
+  { url: '/how-it-works/', name: 'How it works', kind: 'info' },
+  { url: '/about/', name: 'About us', kind: 'info' },
+  { url: '/contact/', name: 'Contact', kind: 'info' },
+  { url: '/privacy/', name: 'Privacy', kind: 'info' },
+  { url: '/terms/', name: 'Terms', kind: 'info' },
+];
+
+const holdsFor = (r: Row) => [
+  ...(r.needs?.includes('engineer') && !site.engineer ? ['a licensed engineer to check it'] : []),
+  ...(r.needs?.includes('roofing') && !offered('roofing') ? ['a contractor who offers roofing'] : []),
+  ...(r.town && !contractors[r.town] ? [`a confirmed contractor for ${r.name}`] : []),
+];
+export const allPages: Page[] = rows.map(({ needs: _, ...r }, i) => ({ ...r, updated: r.updated ?? '2026-12-29', holds: holdsFor(rows[i]) }));
+/** Pages in this build: ready pages for the live site, every page in the drafts build. */
+export const pages = allPages.filter((p) => previewing || p.holds.length === 0);
+export const livePages = allPages.filter((p) => p.holds.length === 0);
+export const has = (url: string) => pages.some((p) => p.url === url);

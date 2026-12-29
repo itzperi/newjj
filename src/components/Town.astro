@@ -1,0 +1,53 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Go from './Go.astro';
+import { contractors, site } from '../config/site';
+import { has } from '../config/pages';
+import { towns } from '../data/towns';
+import { baseRate, num, range } from '../lib/estimate';
+const { slug } = Astro.props as { slug: string };
+const t = towns[slug];
+const c = contractors[slug];
+const pebUrl = '/peb-shed-construction/', whUrl = '/warehouse-construction/', roofUrl = '/industrial-roofing/';
+---
+<Guide path={`/factory-shed-construction-${slug}/`} title={t.title} description={t.description} h1={`Factory shed construction in ${t.place}`} answer={t.answer}
+  service="Factory shed construction" place={t.place} towns={t.towns} city={t.place} drivers={t.drivers} visit={t.visit}
+  questions={t.questions} from={t.from} related={t.related}>
+  <section class="body">
+    <h2>What does a shed cost in {t.place}?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Shed size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th></tr></thead>
+      <tbody>{t.sizes.map((a) => { const r = baseRate(a); return <tr><th scope="row">{num(a)} sq ft</th><td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td><td data-l="Steel shed">{range(r.low * a, r.high * a)}</td></tr>; })}</tbody>
+    </table></div>
+    <p>These are published Chennai rates, not {t.place} prices and not our quote. They cover the frame, roof and walls, without foundation or floor. <a href="/factory-shed-cost-tamil-nadu/">Price your own size</a>.</p>
+  </section>
+  {t.sections.map((s) => (
+    <section class="body">
+      <h2>{s.h}</h2>
+      {(s.table && !s.ul && s.p?.length === 1 ? [] : s.p?.slice(0, s.table && !s.ul ? 1 : undefined))?.map((x) => <p>{x}</p>)}
+      {s.table && <div class="tablewrap"><table class={s.table.rows.every((r) => r[1].length < 40) ? 'sum' : 'two'}>
+        <thead><tr>{s.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{s.table.rows.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+      </table></div>}
+      {s.table && <p class="small">{s.table.note}</p>}
+      {s.table && !s.ul && s.p?.slice(s.p.length === 1 ? 0 : 1).map((x) => <p>{x}</p>)}
+      {s.ul && <ul>{s.ul.map(([a, b]) => <li><strong>{a}:</strong> {b}</li>)}</ul>}
+      {s.link && has(s.link[0]) && <p><a href={s.link[0]}>{s.link[1]}</a></p>}
+    </section>
+  ))}
+  <section class="body">
+    <h2>Who builds the shed?</h2>
+    {c ? <p>{c.name} builds our {t.place} projects as a contractor in our network. {site.name} stays your point of contact until handover, and your written quote names {c.name}.</p> : <p>We name the contractor before we share your details, and again in your written quote.</p>}
+    {c?.ownCount && <p>By its own count, {c.name} has {c.ownCount}. Ask to visit a finished one and speak to its owner.</p>}
+    {c?.sameOwner && <p>{c.name} and {site.name} have the same owner. So compare the quote with others, using our <a href="/shed-quote-checklist/">contractor and quote checklist</a>.</p>}
+  </section>
+  <section class="body">
+    <h2>Other shed work in {t.place}</h2>
+    <h3>Warehouses and godowns</h3>
+    <p>{t.warehouse} See <Go to={whUrl}>warehouse construction</Go>.</p>
+    <h3>PEB sheds</h3>
+    <p>{t.peb} See <Go to={pebUrl}>PEB shed construction</Go>.</p>
+    {c?.offers.includes('roofing') && <><h3>Industrial roofing</h3><p>{t.roofing}{has(roofUrl) && <> See <a href={roofUrl}>industrial roofing</a>.</>}</p></>}
+    {c?.offers.includes('fabrication') && <><h3>Steel fabrication</h3><p>{t.fabrication}</p></>}
+  </section>
+</Guide>

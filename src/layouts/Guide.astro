@@ -1,0 +1,77 @@
+---
+import Base from './Base.astro';
+import Enquiry from '../components/Enquiry.astro';
+import Facts from '../components/Facts.astro';
+import Process from '../components/Process.astro';
+import Projects from '../components/Projects.astro';
+import { pages } from '../config/pages';
+import { site } from '../config/site';
+import { sources, type SourceKey } from '../data/sources';
+
+type Props = {
+  path: string; title: string; description: string; h1: string; answer: string;
+  service?: string; towns?: string; place?: string; proof?: string; visit?: string;
+  drivers?: [string, string][]; included?: string[]; excluded?: string[];
+  questions: [string, string][]; from: SourceKey[]; related: string[]; work?: string; city?: string;
+};
+const p = Astro.props as Props;
+const self = pages.find((x) => x.url === p.path)!;
+const links = p.related.map((u) => pages.find((x) => x.url === u)).filter((x) => x !== undefined);
+const url = `${site.url}${p.path}`;
+const org = { '@id': `${site.url}/#org` };
+const included = p.included ?? ['Steel frame, designed for your size and loads', 'Roof and wall sheets', 'Making the steel in a workshop and putting it up on site'];
+const excluded = p.excluded ?? ['Soil test, foundation and floor slab', 'The crane itself', 'Electrical work, lighting, water and fire systems', 'Land filling, roads and drains', 'Approvals, fees and possibly GST'];
+const schema = p.service
+  ? [{ '@type': 'Service', '@id': `${url}#service`, name: p.h1, serviceType: p.service, description: p.description, url, provider: org,
+      areaServed: p.place ? { '@type': 'City', name: p.place } : { '@type': 'State', name: 'Tamil Nadu' } }]
+  : [{ '@type': 'Article', '@id': `${url}#article`, headline: p.h1, description: p.description, mainEntityOfPage: url, inLanguage: 'en-IN', image: `${site.url}/og.png`,
+      dateModified: self.updated, author: org, publisher: org }];
+const updated = new Date(`${self.updated}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base path={p.path} title={p.title} description={p.description} name={self.name} holds={self.holds} schema={schema}>
+  <div class="wrap">
+    <div class="intro">
+      <h1>{p.h1}</h1>
+      <p class="answer" set:text={p.answer} />
+      <p>{p.proof ?? 'A selected contractor from our network builds your shed. Your written quote names that contractor, and we stay your point of contact until handover.'}</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#enquiry">Get a quote</a>
+        <a class="btn" href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp your size</a>
+      </div>
+    </div>
+    {p.service && <Facts service={p.service} towns={p.towns} town={self.town} />}
+    <slot />
+    {p.drivers && (
+      <section class="body">
+        <h2>What changes the price?</h2>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Price drivers"><table class="two">
+          <thead><tr><th scope="col">Price driver</th><th scope="col">Why it matters</th></tr></thead>
+          <tbody>{p.drivers.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody>
+        </table></div>
+        <div class="inout">
+          <div><h3>Usually in the shed price</h3><ul>{included.map((x) => <li>{x}</li>)}</ul></div>
+          <div><h3>Usually priced separately</h3><ul>{excluded.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+        <p>Your written quote is what counts. Ask for every line above to be marked as included or not included.</p>
+      </section>
+    )}
+    <Projects path={p.path} />
+    {p.service && <Process visit={p.visit} place={p.place} />}
+    <section class="split">
+      <h2>Common questions</h2>
+      <div class="qa">{p.questions.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
+    </section>
+    <section class="split">
+      <h2>Read next</h2>
+      <ul class="guides">{links.map((l) => <li><a href={l.url}>{l.kind === 'town' ? `Factory sheds in ${l.name}` : l.name}</a>{l.guide && <p>{l.guide}</p>}</li>)}</ul>
+    </section>
+    <section class="split">
+      <h2>Sources</h2>
+      <div class="flow">
+        <ul class="plain">{p.from.map((k) => <li><a href={sources[k].url} rel="nofollow">{sources[k].name}</a>, checked {'on' in sources[k] ? '29' : '28'} December 2026</li>)}</ul>
+        <p class="small">Published by {site.name}. Updated {updated}. Content checked by {site.contentChecker}.{site.engineer && ` Structural and approval content checked by ${site.engineer}.`}</p>
+      </div>
+    </section>
+  </div>
+  <Enquiry work={p.work} city={p.city} />
+</Base>

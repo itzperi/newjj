@@ -1,0 +1,91 @@
+---
+import Guide from '../layouts/Guide.astro';
+import { baseRate, num, range } from '../lib/estimate';
+import { drawShed } from '../lib/draw';
+import rates from '../data/rates.json';
+const c5 = rates.extras.crane['5-10'], c10 = rates.extras.crane['10-20'];
+const sizes = [5000, 10000, 20000];
+const svg = drawShed({ width: 60, length: 120, height: 28, crane: '5-10', roof: 'plain', floor: 'plain' }, 720, 400);
+---
+<Guide
+  path="/factory-shed-with-crane/"
+  title="Factory Shed With EOT Crane: Height, Span and Cost"
+  description="Plan an EOT crane shed: capacity, span, hook height, columns and footings, a worked height example, and what a crane adds to the shed price per sq ft."
+  h1="Factory shed with an EOT crane"
+  answer={`An EOT crane shed is designed around the crane, not the other way round. Give the engineer the heaviest lift, the span, the hook height and how often it runs. At published rates, the stronger frame for a 5 to 10 tonne crane adds about ₹${c5.low} to ₹${c5.high} per sq ft, before the crane itself.`}
+  service="Crane shed construction"
+  work="New factory shed"
+  related={['/factory-shed-cost-tamil-nadu/', '/foundry-workshop-shed/', '/factory-shed-design-guide/', '/factory-shed-construction-hosur/', '/shed-quote-checklist/']}
+  from={['metaltree', 'deepika', 'bis']}
+  visit="Soil strength, the lifting crane's position, trailer access and the power supply are checked on your plot."
+  drivers={[
+    ['Capacity', 'Heavier loads need deeper beams, stronger brackets and bigger footings'],
+    ['Span', 'A wider crane is heavier and loads the columns more'],
+    ['Hook height', 'Every extra foot adds column, wall sheet and wind load'],
+    ['How hard it works', 'A crane that runs all shift needs a stronger design than one used weekly'],
+    ['Number of cranes', 'Two cranes on one track can load the same column together'],
+    ['Soil', 'Weak soil makes the crane footings larger'],
+  ]}
+  included={['Columns, rafters and footing bolts designed for the crane', 'Brackets and crane beams, if the quote says so', 'Roof and wall sheets, and erection']}
+  excluded={['The crane, its hoist, panel and power line', 'Rails and end stops, unless listed', 'Load test and crane papers', 'Soil test, foundation and floor slab', 'Approvals, fees and possibly GST']}
+  questions={[
+    ['What changes when a shed needs a 5 tonne crane?', 'Five things: stronger columns, brackets and beams along both sides, bigger footings, more height above the hook, and stiffer bracing so the crane does not sway or jam. All five belong in the first design.'],
+    ['Can I add a crane to my existing shed?', 'Only after an engineer checks the frame and footings. If they are too weak, a separate row of crane columns inside the shed is often simpler than strengthening the old ones.'],
+    ['Single girder or double girder?', 'Single-girder cranes are common for lighter loads and shorter spans. Double-girder cranes suit heavier loads and longer spans. Ask the crane maker for the headroom each one needs, because it changes your shed height.'],
+    ['Should I buy the crane before the shed?', 'Choose the crane first, even if you order it later. The maker\'s drawing gives the wheel loads and clearances the shed engineer needs.'],
+  ]}
+>
+  <section class="body">
+    <h2>What do the main dimensions mean?</h2>
+    <svg viewBox="0 0 720 400" role="img" aria-label="Cross-section of a 60 ft wide, 28 ft high shed with an overhead crane, drawn to scale" style="width:100%;max-width:760px;height:auto;background:#F4F7F9;font:600 17px Barlow,sans-serif;fill:#16242F" set:html={svg} />
+    <p class="small">A planning sketch, not a construction drawing. The yellow beam is the crane.</p>
+    <ul>
+      <li><strong>Capacity:</strong> the heaviest single lift, including the hook block, sling and lifting beam.</li>
+      <li><strong>Span:</strong> centre to centre of the two crane rails. It is less than the shed width.</li>
+      <li><strong>Hook height:</strong> from the floor to the hook at its highest point.</li>
+      <li><strong>Headroom:</strong> the space the crane needs above its rail and below the rafter.</li>
+      <li><strong>Hook approach:</strong> how close the hook can get to each wall. The strip beyond it cannot be served.</li>
+    </ul>
+  </section>
+  <section class="body">
+    <h2>How high does the shed have to be?</h2>
+    <p>Work upwards from the floor. This example lifts a part over a machine. Replace each number with yours.</p>
+    <div class="tablewrap"><table class="sum">
+      <thead><tr><th scope="col">Step</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tallest machine the load must pass over</th><td>8 ft</td></tr>
+        <tr><th scope="row">Safe gap above it</th><td>2 ft</td></tr>
+        <tr><th scope="row">Height of the load</th><td>5 ft</td></tr>
+        <tr><th scope="row">Slings and lifting beam</th><td>4 ft</td></tr>
+        <tr><th scope="row">Hook height needed</th><td><strong>19 ft</strong></td></tr>
+        <tr><th scope="row">Crane and clearance above the hook</th><td>Take it from the crane maker's drawing</td></tr>
+      </tbody>
+    </table></div>
+    <p>Hook height plus the crane maker's figure gives the clear height under the rafter. Order the shed by that clear height, not by the wall height.</p>
+  </section>
+  <section class="body">
+    <h2>What does a crane shed cost?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Shed size</th><th scope="col">With 5 to 10 tonne crane frame</th><th scope="col">With 10 to 20 tonne crane frame</th></tr></thead>
+      <tbody>{sizes.map((a) => { const r = baseRate(a); return <tr><th scope="row">{num(a)} sq ft</th><td data-l="5 to 10 tonne">{range((r.low + c5.low) * a, (r.high + c5.high) * a)}</td><td data-l="10 to 20 tonne">{range((r.low + c10.low) * a, (r.high + c10.high) * a)}</td></tr>; })}</tbody>
+    </table></div>
+    <p>These are published rates for the steel shed without foundation, floor or crane. Metal Tree puts the crane itself at ₹15 lakh to ₹50 lakh, depending on capacity and span.</p>
+  </section>
+  <section class="body">
+    <h2>What does the engineer need from me?</h2>
+    <ol>
+      <li>The heaviest lift, and how many lifts in an hour</li>
+      <li>Where the load is picked up and put down</li>
+      <li>Hook height and span</li>
+      <li>The crane maker's drawing with wheel loads and clearances</li>
+      <li>Whether a second crane may come later</li>
+      <li>A soil test for the footings</li>
+    </ol>
+  </section>
+  <section class="body">
+    <div class="warn">
+      <h2>Do not hang a hoist from a normal rafter</h2>
+      <p>A shed built without a crane was not designed for one. A hoist, a rail or a bracket welded to the frame can overload it. Ask an engineer first, even for one tonne.</p>
+    </div>
+  </section>
+</Guide>

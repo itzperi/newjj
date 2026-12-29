@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { pages } from '../config/pages';
+---
+<Base path="/404/" hidden title="Page not found | Hosur Shed Works" description="This page does not exist. Try the shed cost guide or call us.">
+  <div class="wrap"><div class="intro"><h1>We can't find that page</h1><p>The link may be old or mistyped. Try one of these.</p></div>
+    <ul class="guides">{pages.filter((p) => p.guide || p.url === '/' || p.url === '/contact/').map((p) => <li><a href={p.url}>{p.name}</a></li>)}</ul></div>
+  <div style="height:3rem"></div>
+</Base>

@@ -1,0 +1,100 @@
+---
+import Guide from '../layouts/Guide.astro';
+const lines = [
+  ['Design', 'Loads used, the codes and the engineer who signs', '"As per standard design"'],
+  ['Steel', 'Total weight, grade, and sizes of columns, rafters and purlins', 'One price with no weight'],
+  ['Roof and walls', 'Sheet make, thickness with and without coating, and coating type', '"Good quality sheet"'],
+  ['Foundation', 'Included or not, and the soil strength it assumes', 'No mention'],
+  ['Floor', 'Included or not, slab thickness, steel and finish', 'No mention'],
+  ['Crane', 'Capacity, height under hook, beams and rails, and who buys the crane', '"Crane provision"'],
+  ['Painting', 'Cleaning method, number of coats and paint make', '"Painted"'],
+  ['Putting it up', 'Labour, lifting cranes, scaffolding and safety gear', 'Charged as extra later'],
+  ['Transport and unloading', 'Included up to your site', '"Ex-works"'],
+  ['Taxes', 'GST shown on its own line', '"Taxes extra"'],
+  ['Time', 'Weeks from approved drawing to handover, and what stops the clock', 'A date with no conditions'],
+  ['Warranty', 'What is covered, for how long, and who you call for a leak', 'Spoken promise'],
+];
+---
+<Guide
+  path="/shed-quote-checklist/"
+  title="How to Choose a Factory Shed Contractor: Quote Checklist"
+  description="How to choose a factory shed contractor. Send each one the same details, check who builds, and compare steel, floor, crane and GST line by line."
+  h1="How to choose a factory shed contractor and compare quotes"
+  answer="Visit a finished shed, find out who will really build yours, and send every contractor the same one-page brief. Then compare what each quote includes before you compare the price. Check steel weight, sheet thickness, foundation, floor, crane, erection, transport and GST. The lowest total often leaves out the most."
+  related={['/factory-shed-cost-tamil-nadu/', '/peb-shed-construction/', '/how-it-works/', '/factory-shed-construction-hosur/']}
+  from={['metaltree', 'deepika', 'bis']}
+  questions={[
+    ['What should a factory shed quotation include?', 'The design loads and engineer, total steel weight, sheet thickness, foundation, floor, crane, painting, erection, transport, GST, time and warranty. Each one should say included or not included.'],
+    ['How many quotes should I get?', 'Enough to compare properly, which for most owners means two or three. We earn from projects that go ahead, so use this checklist on our quote as well as everyone else\'s.'],
+    ['Should I compare price per sq ft or price per kg of steel?', 'Look at both. Price per sq ft hides what is left out, and price per kg can hide a heavier design than you need. Ask for the total steel weight and the full scope, then compare totals.'],
+    ['Is a lighter design a bad sign?', 'Not always. A well-designed frame can be light. Ask the engineer to show the loads used and sign the design. Be careful if a builder cuts steel after you ask for a discount.'],
+  ]}
+>
+  <section class="body">
+    <h2>Who will really build my shed?</h2>
+    <p>The company you call may be a manufacturer, a dealer, a contractor, or a firm like ours that brings in a contractor. Any of these can work. What matters is that you know, in writing, before you pay.</p>
+    <ul>
+      <li>Who signs the contract, and who gets the money?</li>
+      <li>Who designs the frame, and will that engineer sign the drawings?</li>
+      <li>Who makes the steel, and who puts it up?</li>
+      <li>Who fixes a leak two years from now?</li>
+    </ul>
+  </section>
+  <section class="body">
+    <h2>How do I check a contractor's past work?</h2>
+    <ol>
+      <li>Ask for two finished sheds close to your size, with a similar crane or process.</li>
+      <li>Visit at least one, and go without the contractor if the owner agrees.</li>
+      <li>Ask the owner about extras, delays, leaks and how complaints were handled.</li>
+      <li>Look at gutters, sheet joints, column bases and rust.</li>
+      <li>Check that the GST name matches the name on the quote.</li>
+    </ol>
+  </section>
+  <section class="body">
+    <h2>What should I send every contractor?</h2>
+    <ol>
+      <li>Location, with a map pin and the road width to the plot</li>
+      <li>Width, length and clear height inside, in feet or metres</li>
+      <li>What you will make or store, and your heaviest machine or stack</li>
+      <li>Crane capacity and height under the hook, if you need a crane</li>
+      <li>Doors, windows, roof lights, ventilation and insulation</li>
+      <li>Office, toilets or mezzanine, if any</li>
+      <li>Soil test report, or a note that it is still to be done</li>
+      <li>Which way you may extend later</li>
+      <li>The date you need to move in</li>
+    </ol>
+  </section>
+  <section class="body">
+    <h2>What does a fair quote show?</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="What a fair quote shows"><table class="grid3">
+      <thead><tr><th scope="col">Line</th><th scope="col">A fair quote says</th><th scope="col">Ask again if it says</th></tr></thead>
+      <tbody>{lines.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
+    </table></div>
+    <p>For design, a builder should be able to name the Indian Standards used: IS 800 for steel, IS 875 for wind and other loads, IS 1893 for earthquakes and IS 456 for concrete.</p>
+  </section>
+  <section class="body">
+    <h2>When should I pay?</h2>
+    <p>Pay for work you can see, not for dates. Agree the amounts with your builder and write each stage into the contract.</p>
+    <ol>
+      <li><strong>Advance:</strong> after the contract is signed, with the scope attached.</li>
+      <li><strong>Drawings:</strong> after you and the engineer approve them.</li>
+      <li><strong>Foundation:</strong> after the bolts are set and checked.</li>
+      <li><strong>Steel:</strong> after it reaches your site and matches the drawing.</li>
+      <li><strong>Frame and roof:</strong> after they are up and checked.</li>
+      <li><strong>Handover:</strong> after the snag list is closed and you have the drawings and warranty.</li>
+      <li><strong>Held back:</strong> a small part until the first monsoon has tested the roof, if the builder agrees.</li>
+    </ol>
+  </section>
+  <section class="body">
+    <h2>What are the warning signs?</h2>
+    <ul>
+      <li>A price on the phone with no question about soil, height or crane</li>
+      <li>No steel weight, even when you ask</li>
+      <li>Most of the money wanted before any steel reaches the site</li>
+      <li>No engineer named for the design</li>
+      <li>No finished shed you can visit, and no owner you can call</li>
+      <li>A big discount for signing today</li>
+      <li>"Approvals are not needed" said without asking what you make</li>
+    </ul>
+  </section>
+</Guide>

@@ -1,0 +1,71 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Go from '../components/Go.astro';
+import { num } from '../lib/estimate';
+// 5 m open strip on every side, from SIPCOT's allotment order template.
+const strip = 5 / 0.3048;
+const plots = [[100, 218], [150, 290], [200, 436]].map(([w, l]) => ({ w, l, acres: (w * l) / 43560, iw: Math.floor(w - 2 * strip), il: Math.floor(l - 2 * strip) }));
+---
+<Guide
+  path="/shed-on-new-sipcot-plot/"
+  title="Building on a SIPCOT Plot: Deadline, Setback, Shed Size"
+  description="Allotted a SIPCOT plot? See the payment and building deadlines, the 5 metre open strip, how big a shed can fit and what to do in your first months."
+  h1="Building a factory on a SIPCOT plot"
+  answer="Once SIPCOT allots your plot, you usually have 7 days to accept, 30 days to pay and 36 months to build and start the project. Leave at least 5 metres open on every side. Fix your machine layout early, because the shed drawing, planning permission and DISH approval all depend on it."
+  proof="This page is for owners who already have an allotted plot. We are not part of SIPCOT and do not sell or allot plots. A contractor from our network builds the shed, and we stay your point of contact until handover."
+  related={['/factory-shed-approvals-tamil-nadu/', '/factory-shed-design-guide/', '/factory-shed-cost-tamil-nadu/', '/factory-shed-construction-shoolagiri/']}
+  from={['sipcotOrder', 'sipcotCharter', 'dtcp', 'dishPlan', 'tnpcb']}
+  questions={[
+    ['Can I put up a temporary shed on the plot first?', 'The order template says no temporary or semi-permanent structure, except while you are building. Ask your SIPCOT project office before you put up even a small store.'],
+    ['Can I build part of the shed now and extend later?', 'You can plan it in phases, but tell SIPCOT. The order lets it act on plots left partly unused. Ask your project office how much you must build in the first phase.'],
+    ['Can I rent out part of my SIPCOT building?', 'The template allows you to sublease built-up area. You must tell SIPCOT within 30 days and pay its sub-leasing charges.'],
+    ['Can I use the plot for a bank loan?', 'Yes, with a no-objection letter. The template says to get your bank\'s sanction letter first, then ask SIPCOT for the letter to mortgage the lease rights.'],
+  ]}
+>
+  <section class="body">
+    <h2>What are the SIPCOT deadlines?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Step</th><th scope="col">Time allowed</th><th scope="col">Counted from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Accept the allotment</th><td data-l="Time allowed">7 days</td><td data-l="Counted from">Allotment order</td></tr>
+        <tr><th scope="row">Pay the full amount</th><td data-l="Time allowed">30 days</td><td data-l="Counted from">Allotment order</td></tr>
+        <tr><th scope="row">Sign the lease deed</th><td data-l="Time allowed">45 days</td><td data-l="Counted from">Payment</td></tr>
+        <tr><th scope="row">Take over the plot</th><td data-l="Time allowed">15 days</td><td data-l="Counted from">Lease deed</td></tr>
+        <tr><th scope="row">Build and start the project</th><td data-l="Time allowed">36 months</td><td data-l="Counted from">Lease registration</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Check your own order.</strong> SIPCOT's order template, revised in May 2024, counts the 36 months from the day the lease deed is registered. Its citizens' charter counts them from the allotment order. The dates in your signed order are the ones that apply to you.</p>
+    <p>You can ask for more time, with a penalty. If the project still isn't done, SIPCOT can cancel the allotment and take the plot back.</p>
+  </section>
+  <section class="body">
+    <h2>How big a shed can fit on the plot?</h2>
+    <p>The template asks for at least 5 metres, about 16.4 ft, left open to the sky on all sides. SIPCOT can lay pipes in that strip. This table shows what is left inside it on three example plots.</p>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Example plot</th><th scope="col">Plot area</th><th scope="col">Left inside the strip</th><th scope="col">Most ground area</th></tr></thead>
+      <tbody>{plots.map((p) => <tr><th scope="row">{p.w} x {p.l} ft</th><td data-l="Plot area">{p.acres.toFixed(1)} acre</td><td data-l="Inside the strip">{p.iw} x {p.il} ft</td><td data-l="Most ground area">{num(Math.floor((p.iw * p.il) / 100) * 100)} sq ft</td></tr>)}</tbody>
+    </table></div>
+    <p>Your shed will usually be smaller than this. Trucks, parking, a transformer, water treatment, fire access and trees need space too, and planning rules can ask for a wider gap. Ask your planner to check before you order a design.</p>
+  </section>
+  <section class="body">
+    <h2>What should I do first?</h2>
+    <ol>
+      <li><strong>Read the order.</strong> Write down every date and the business activity it names. You need SIPCOT's approval to change that activity.</li>
+      <li><strong>Survey the plot.</strong> Get levels and a soil test as soon as you take it over.</li>
+      <li><strong>Draw the machine layout.</strong> Our <Go to="/factory-shed-design-guide/">shed design guide</Go> has four plans to start from.</li>
+      <li><strong>Start approvals.</strong> You need building plan approval, DISH plan approval and Consent to Establish before you build. See the <Go to="/factory-shed-approvals-tamil-nadu/">order of approvals</Go>.</li>
+      <li><strong>Get shed quotes.</strong> Send each builder the same soil report and layout, and use the <a href="/shed-quote-checklist/">quote checklist</a>.</li>
+      <li><strong>Apply for power and water early.</strong> The cost of bringing power from the main line to the plot is yours.</li>
+    </ol>
+  </section>
+  <section class="body">
+    <h2>What do new plot holders miss?</h2>
+    <ul>
+      <li><strong>Borewells:</strong> you need SIPCOT's permission to drill one.</li>
+      <li><strong>Rainwater:</strong> you must drain your plot into the SIPCOT road drain yourself.</li>
+      <li><strong>Culverts:</strong> SIPCOT must approve any crossing over a common drain, including the one at your gate.</li>
+      <li><strong>Waste water:</strong> the template asks for treatment and recycling on your plot.</li>
+      <li><strong>Papers:</strong> give SIPCOT copies of your approvals before you start construction.</li>
+    </ul>
+    <p>This page explains a template, not your contract. For plots, prices and allotment, go to <a href="https://sipcot.tn.gov.in/" rel="nofollow">SIPCOT's own website</a>.</p>
+  </section>
+</Guide>

@@ -1,0 +1,86 @@
+---
+import Guide from '../layouts/Guide.astro';
+import { has } from '../config/pages';
+import { sources } from '../data/sources';
+import { baseRate, num, range } from '../lib/estimate';
+const stored = 600, high = 3, sqm = 1.2, share = 0.4;
+const spots = stored / high, m2 = spots * sqm, ft2 = m2 * 10.764, total = ft2 / share;
+const sizes = [5000, 10000, 20000, 50000];
+---
+<Guide
+  path="/warehouse-construction/"
+  title="Warehouse and Godown Construction Cost in Tamil Nadu"
+  description="Warehouse construction cost per sq ft in Tamil Nadu, with a 10,000 sq ft example. Plan godown size, clear height, floor load, docks and truck space."
+  h1="Warehouse and godown construction in Tamil Nadu"
+  service="Warehouse construction"
+  answer="A 10,000 sq ft warehouse shed costs about ₹90 lakh to ₹1.2 crore at published Chennai rates, for the steel frame, roof and walls. Foundation, floor, docks and yard are extra. Plan it from the inside out: what you store, how high you stack it and how trucks load. Those fix the height, floor and docks."
+  work="New warehouse"
+  related={['/factory-shed-cost-tamil-nadu/', '/factory-shed-construction-hosur/', '/shed-quote-checklist/', '/peb-shed-construction/']}
+  visit="Soil, floor level against the road, truck route, gate width and drainage are checked on your plot."
+  drivers={[
+    ['Clear height', 'Higher stacking needs taller columns and a stronger floor'],
+    ['Floor load', 'Racks and forklifts press hard on small spots, so the slab may be thicker'],
+    ['Docks', 'Raised floors, levellers and retaining walls add civil work'],
+    ['Yard and road', 'Truck turning and parking can cover more ground than the building'],
+    ['Fire systems', 'Tanks, pumps and sprinklers depend on what you store and how high'],
+    ['Insulation', 'Needed for food, medicines and other goods that heat can spoil'],
+  ]}
+  from={['deepika', 'metaltree', 'dtcp']}
+  questions={[
+    ['Is a warehouse cheaper than a factory shed?', 'The steel shed can be similar. The difference comes from what you add: a warehouse spends more on floor and docks, and a factory more on cranes, power and machine foundations.'],
+    ['Do I need docks if I use small trucks?', 'Maybe not. If you load by hand or forklift from ground level, a level floor with wide doors can work. Docks help when large trucks load pallets every day.'],
+    ['I am building to rent out. What should I fix first?', 'Clear height, floor load and truck access. A tenant can add racks and offices later, but those three are hard to change.'],
+  ]}
+>
+  <section class="body">
+    <h2>What does warehouse construction cost per sq ft?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Warehouse size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th></tr></thead>
+      <tbody>{sizes.map((x) => { const r = baseRate(x); return <tr><th scope="row">{num(x)} sq ft</th><td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td><td data-l="Steel shed">{range(r.low * x, r.high * x)}</td></tr>; })}</tbody>
+    </table></div>
+    <p>These are published Chennai rates for a steel shed. Another guide puts a finished 10,000 sq ft shed, with foundation and floor, at ₹1.2 crore to ₹1.8 crore. That is an all-India figure. Neither includes land, docks, yard or racks.</p>
+  </section>
+  <section class="body">
+    <h2>Warehouse or godown: is there a difference?</h2>
+    <p>People use both words for the same building. In practice, "godown" often means a simple store loaded by hand from floor level. "Warehouse" often means higher stacking, forklifts, racks and docks. Tell us how you load and stack, and the word won't matter.</p>
+  </section>
+  <section class="body">
+    <h2>How do I work out the size?</h2>
+    <p>Count the most pallets you will hold at one time, then allow for aisles and staging. Here is an example. Replace every number with your own.</p>
+    <div class="tablewrap"><table class="sum">
+      <thead><tr><th scope="col">Step</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Most pallets held at one time</th><td>{stored}</td></tr>
+        <tr><th scope="row">Stacked or racked this many high</th><td>{high}</td></tr>
+        <tr><th scope="row">Floor positions needed</th><td>{spots}</td></tr>
+        <tr><th scope="row">Floor under pallets of 1.2 x 1.0 m</th><td>{num(m2)} sq m, or {num(ft2)} sq ft</td></tr>
+        <tr><th scope="row">Share of floor used for storage (our assumption)</th><td>{share * 100}%</td></tr>
+        <tr><th scope="row">Floor area to plan for</th><td><strong>about {num(Math.round(total / 100) * 100)} sq ft</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>The rest of the floor is for aisles, receiving, packing and dispatch. Wide forklift aisles lower the storage share, so ask your rack supplier for a layout before you fix the building size.</p>
+  </section>
+  <section class="body">
+    <h2>What clear height do I need?</h2>
+    <p>Clear height is the free space under the lowest beam, light or sprinkler pipe. Add the top of your highest load, the lift needed to place it, and the gap your fire design asks for. Height is hard to add later, so decide the racking first.</p>
+  </section>
+  <section class="body">
+    <h2>How strong should the floor be?</h2>
+    <p>Give the engineer the weight of one loaded pallet, how many sit on top of each other, the rack leg loads and the forklift weight. Rack legs press on small spots, so an average load per square metre is not enough. High racks and narrow aisles also need a flatter floor.</p>
+  </section>
+  <section class="body">
+    <h2>How many docks and how much truck space?</h2>
+    <ol>
+      <li>Count trucks in your busiest hour, not per day.</li>
+      <li>Multiply by the hours one truck takes to load or unload. Round up. That is the least number of docks.</li>
+      <li>Take the longest truck you expect, and have the driver's turning path drawn on the site plan.</li>
+      <li>Check the approach road and gate for the same truck.</li>
+      <li>Leave room for trucks to wait inside your gate.</li>
+    </ol>
+    <p>Example: 4 trucks in the busiest hour, taking 45 minutes each, need 4 x 0.75, which is 3 docks.</p>
+  </section>
+  <section class="body">
+    <h2>What should I tell the authorities about storage?</h2>
+    <p>Tell them exactly what you will store, early. Goods that burn easily or are hazardous change the fire design and the permissions. The <a href={sources.dtcp.url} rel="nofollow">DTCP checklist</a> for industrial buildings asks for a Fire Service certificate.{has('/factory-shed-approvals-tamil-nadu/') && <> See the <a href="/factory-shed-approvals-tamil-nadu/">approvals guide</a>.</>}</p>
+  </section>
+</Guide>

@@ -1,0 +1,110 @@
+---
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '../styles/global.css';
+import { site, draft, todos, previewing } from '../config/site';
+import { pages } from '../config/pages';
+
+type Props = { title: string; description: string; path: string; name?: string; hidden?: boolean; holds?: string[]; schema?: object[] };
+const { title, description, path, name, hidden = false, holds = [], schema: extra = [] } = Astro.props as Props;
+const canonical = new URL(path, site.url).href;
+const menu = ['/factory-shed-construction-hosur/', '/factory-shed-cost-tamil-nadu/', '/peb-shed-construction/', '/warehouse-construction/', '/how-it-works/'].flatMap((u) => pages.filter((p) => p.url === u));
+const foot = (kinds: string[]) => pages.filter((p) => kinds.includes(p.kind));
+const columns = [['Sheds and prices', foot(['service'])], ['Guides', foot(['guide'])], ['Towns', foot(['town'])], ['Company', foot(['info'])]] as const;
+const current = (u: string) => (u === path ? 'page' : undefined);
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: `${site.url}/`, logo: `${site.url}/logo.png`,
+      description: site.about, email: site.email,
+      telephone: site.phoneDisplay.replaceAll(' ', ''), areaServed: { '@type': 'State', name: 'Tamil Nadu' },
+      address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Hosur', postalCode: '635109', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } },
+    { '@type': 'WebSite', '@id': `${site.url}/#web`, name: site.name, url: `${site.url}/`, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#org` } },
+    ...(name ? [{ '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name, item: canonical },
+    ] }] : []),
+    ...extra,
+  ],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={draft || hidden ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#103A62" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cross-section drawing of a factory shed with a yellow overhead crane" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {draft && (
+      <aside class="draft" aria-label="Draft notes">
+        <div class="wrap">
+          {previewing && <p><b>Drafts preview. Never publish this build.</b> {holds.length ? `This page is not on the live site. It needs ${holds.join(' and ')}.` : 'This page is ready for the live site.'}</p>}
+          {todos.map((t) => <p>TODO: {t}</p>)}
+        </div>
+      </aside>
+    )}
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{site.name}</a>
+        <nav aria-label="Main">
+          {menu.map((p) => <a href={p.url} aria-current={current(p.url)}>{p.name}</a>)}
+        </nav>
+        <div class="side">
+          <a class="tel" href={site.phoneHref} data-event="call_click">{site.phoneDisplay}</a>
+          <a class="btn" href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">Book a call</a>
+        </div>
+      </div>
+    </header>
+    <svg class="sheetline" aria-hidden="true"><defs><pattern id="rib" width="36" height="9" patternUnits="userSpaceOnUse"><path d="M0 7.5h12l4-6h12l4 6h4" fill="none" stroke="#1B578F" stroke-width="2" /></pattern></defs><rect width="100%" height="9" fill="url(#rib)" /></svg>
+    <main id="main">
+      {name && <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{name}</span></nav>}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>{site.about}</p>
+        <ul>
+          <li><a href={site.phoneHref} data-event="call_click">{site.phoneDisplay}</a></li>
+          <li><a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a></li>
+          <li><a href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">Book a 15-minute call</a></li>
+        </ul>
+        <nav class="cols" aria-label="All pages">
+          {columns.filter(([, l]) => l.length > 0).map(([h, l]) => <div><p><b>{h}</b></p><ul>{l.map((p) => <li><a href={p.url} aria-current={current(p.url)}>{p.name}</a></li>)}</ul></div>)}
+        </nav>
+        <p class="small">{site.name}, {site.address}. Run by {site.legalOwner}. <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </footer>
+    <nav class="bar" aria-label="Contact">
+      <a href={site.phoneHref} data-event="call_click">Call</a>
+      <a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
+      <a href={path === '/privacy/' || path === '/terms/' || path === '/404/' ? '/contact/#enquiry' : '#enquiry'}>Get a quote</a>
+    </nav>
+    {site.ga4Id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}></script>}
+    {site.ga4Id && <div id="ga" data-id={site.ga4Id} hidden></div>}
+    <script>
+      import '../lib/analytics';
+      import { firstTouch } from '../lib/source';
+      firstTouch();
+    </script>
+  </body>
+</html>

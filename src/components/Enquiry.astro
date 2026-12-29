@@ -1,0 +1,97 @@
+---
+import { site } from '../config/site';
+import { CONSENT, CRANE, START, WORK } from '../lib/lead';
+const { work = '', city = '' } = Astro.props as { work?: string; city?: string };
+---
+<section class="enquiry" id="enquiry">
+  <div class="wrap split">
+    <div class="flow">
+      <h2>Get a quote for your shed</h2>
+      <p>Prefer to talk? <a href={site.phoneHref} data-event="call_click">Call</a>, <a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a> or <a href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">book a 15-minute call</a>.</p>
+      <p>A contractor from our network builds the shed. We tell you who it is before we share your details, and we stay your point of contact until handover.</p>
+      <p>Best for factory and warehouse sheds of 5,000 to 50,000 sq ft. For another size, send it anyway and we'll say if we can take it on.</p>
+      <p>We can't help with house roofs, car or terrace sheds, poultry sheds, plots for sale, jobs or student projects.</p>
+    </div>
+    <form class="form" id="lead" method="post" action="/api/lead" novalidate>
+      <div><label for="f-city">Town or industrial park</label><input id="f-city" name="city" value={city} list="cities" autocomplete="address-level2" required maxlength="80" aria-describedby="x-city" /><datalist id="cities">{['Hosur', 'Shoolagiri', 'Krishnagiri', 'Bargur', 'Ranipet', 'Perundurai', 'Erode', 'Tiruppur', 'Coimbatore', 'Salem', 'Sriperumbudur', 'Oragadam', 'Chennai', 'Tiruchirappalli', 'Madurai', 'Thoothukudi'].map((c) => <option value={c} />)}</datalist><p class="err" id="x-city"></p></div>
+      <div><label for="f-work">Type of work</label><select id="f-work" name="work" required aria-describedby="x-work"><option value="">Choose one</option>{WORK.map((w) => <option selected={w === work}>{w}</option>)}</select><p class="err" id="x-work"></p></div>
+      <div class="full"><label for="f-use">What will you make or store there?</label><input id="f-use" name="use" required maxlength="160" aria-describedby="x-use" /><p class="err" id="x-use"></p></div>
+      <div class="full"><label for="f-size">Size</label><input id="f-size" name="size" required maxlength="160" aria-describedby="x-size" /><p class="err" id="x-size"></p></div>
+      <div><label for="f-start">When do you want to start?</label><select id="f-start" name="start" required aria-describedby="x-start"><option value="">Choose one</option>{START.map((s) => <option>{s}</option>)}</select><p class="err" id="x-start"></p></div>
+      <div><label for="f-crane">Do you need a crane?</label><select id="f-crane" name="crane" required aria-describedby="x-crane"><option value="">Choose one</option>{CRANE.map((c) => <option>{c}</option>)}</select><p class="err" id="x-crane"></p></div>
+      <fieldset class="full" aria-describedby="x-land"><legend>Do you have the land?</legend><div class="opts">{[['yes', 'Yes'], ['buying', 'Buying now'], ['no', 'No']].map(([v, l]) => <label class="check"><input type="radio" name="land" value={v} required />{l}</label>)}</div><p class="err" id="x-land"></p></fieldset>
+      <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="x-name" /><p class="err" id="x-name"></p></div>
+      <div><label for="f-mobile">Mobile number</label><input id="f-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="x-mobile" /><p class="err" id="x-mobile"></p></div>
+      <div class="full"><label for="f-note">Anything else? (optional)</label><textarea id="f-note" name="note" maxlength="1000"></textarea></div>
+      <div class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></div>
+      <div class="full"><label class="check"><input type="checkbox" name="consent" value="yes" required aria-describedby="x-consent" /><span>{CONSENT}</span></label><p class="err" id="x-consent"></p></div>
+      <div class="full"><button class="btn btn-main" type="submit">Send enquiry</button></div>
+      <div class="full" id="lead-msg" role="status" tabindex="-1" data-phone={site.phoneDisplay} data-tel={site.phoneHref} data-wa={site.whatsappHref}></div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { cleanMobile } from '../lib/lead';
+  import { track } from '../lib/analytics';
+  import { firstTouch } from '../lib/source';
+  const form = document.querySelector<HTMLFormElement>('#lead')!;
+  const msg = document.querySelector<HTMLElement>('#lead-msg')!;
+  const size = document.querySelector<HTMLInputElement>('#f-size')!;
+  const button = form.querySelector('button')!;
+  size.addEventListener('input', () => (size.dataset.edited = '1'));
+  const asks: Record<string, string> = {
+    city: 'Enter the town or industrial park.', work: 'Choose the type of work.', use: 'Tell us what the shed is for.', size: 'Enter a rough size, such as 80 x 125 ft.', crane: 'Choose a crane size, or "Not sure yet".',
+    start: 'Choose a start date.', land: 'Tell us whether you have the land.', name: 'Enter your name.',
+    mobile: 'Enter a 10-digit Indian mobile number.', consent: 'Tick this box so we can contact you.',
+  };
+  const field = (k: string) => form.querySelector<HTMLElement>(`[name="${k}"]`)!;
+  function check(k: string): boolean {
+    const v = String(new FormData(form).get(k) ?? '').trim();
+    const ok = k === 'mobile' ? cleanMobile(v) !== null : v !== '';
+    form.querySelector(`#x-${k}`)!.textContent = ok ? '' : asks[k];
+    form.querySelectorAll(`[name="${k}"]`).forEach((el) => el.setAttribute('aria-invalid', String(!ok)));
+    return ok;
+  }
+  // On input, not change: a message that clears on blur moves the button from under the buyer's tap.
+  form.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.name in asks && el.getAttribute('aria-invalid') === 'true') check(el.name);
+  });
+  function say(text: string, bad: boolean) {
+    const p = document.createElement('p');
+    p.append(text);
+    if (bad) {
+      const a = Object.assign(document.createElement('a'), { href: msg.dataset.tel, textContent: msg.dataset.phone });
+      const w = Object.assign(document.createElement('a'), { href: msg.dataset.wa, textContent: 'send a WhatsApp', target: '_blank', rel: 'noopener' });
+      p.append(' Call ', a, ' or ', w, '.');
+    }
+    const box = document.createElement('div');
+    box.className = bad ? 'msg bad' : 'msg';
+    box.append(p);
+    msg.replaceChildren(box);
+    msg.focus();
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = Object.keys(asks).filter((k) => !check(k));
+    if (bad.length) { field(bad[0]).focus(); return; }
+    button.disabled = true;
+    button.textContent = 'Sending';
+    try {
+      const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), source: firstTouch(), page: location.pathname }) });
+      const j = await r.json().catch(() => null);
+      if (r.status === 429) { say('You have sent several enquiries in the last hour.', true); return; }
+      if (!r.ok || !j?.ok) throw new Error('not saved');
+      form.reset();
+      delete size.dataset.edited;
+      track('generate_lead');
+      say('We have your enquiry. We will contact you on the number you gave, and tell you who the contractor is before we share your details.', false);
+    } catch {
+      say('Your enquiry did not go through.', true);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send enquiry';
+    }
+  });
+</script>

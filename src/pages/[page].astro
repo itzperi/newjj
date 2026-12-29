@@ -1,0 +1,17 @@
+---
+// Pages that must pass a check before they go live: town pages and engineer-checked guides.
+// getStaticPaths only returns pages that are ready, so a held page never reaches the live build.
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Town from '../components/Town.astro';
+import { pages } from '../config/pages';
+const guides = import.meta.glob<{ default: AstroComponentFactory }>('../guides/*.astro', { eager: true });
+export const getStaticPaths = () => {
+  const files = import.meta.glob('../guides/*.astro', { eager: true });
+  return pages.map((p) => ({ slug: p.url.slice(1, -1), town: p.town }))
+    .filter((p) => p.town || `../guides/${p.slug}.astro` in files)
+    .map((p) => ({ params: { page: p.slug }, props: { town: p.town } }));
+};
+const { town } = Astro.props as { town?: string };
+const Page = town ? null : guides[`../guides/${Astro.params.page}.astro`].default;
+---
+{town ? <Town slug={town} /> : <Page />}

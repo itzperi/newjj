@@ -1,0 +1,93 @@
+---
+import Guide from '../layouts/Guide.astro';
+import { has } from '../config/pages';
+import { baseRate, num, range } from '../lib/estimate';
+const sizes = [5000, 10000, 20000, 50000];
+---
+<Guide
+  path="/peb-shed-construction/"
+  title="PEB Shed Construction in Tamil Nadu: Scope and Suppliers"
+  description="What a PEB shed includes, how it is built, what it costs, and how to compare PEB manufacturers, companies and contractors in Tamil Nadu before you sign."
+  h1="PEB shed construction in Tamil Nadu"
+  answer="A PEB shed is a steel building whose frame is designed for your size and loads, made in a workshop and bolted together on your site. It suits wide, single-storey factories. At published Chennai rates, 10,000 sq ft costs about ₹90 lakh to ₹1.2 crore for the frame, roof and walls, without foundation or floor."
+  service="PEB shed construction"
+  related={['/factory-shed-cost-tamil-nadu/', '/peb-vs-rcc-vs-conventional-shed/', '/shed-quote-checklist/', '/factory-shed-construction-hosur/', '/factory-shed-with-crane/']}
+  from={['bis', 'metaltree', 'deepika']}
+  drivers={[
+    ['Span and height', 'A wide or tall shed needs heavier frames'],
+    ['Steel weight and grade', 'The biggest part of the price. Ask for the total in kg'],
+    ['Sheet thickness and coating', 'Decides how long the roof lasts'],
+    ['Crane and hanging loads', 'Cranes, ducts and solar panels must be in the design'],
+    ['Wind and soil at your site', 'Both change the frame and footings'],
+    ['Transport', 'Distance from the workshop to your plot'],
+  ]}
+  questions={[
+    ['What does PEB mean?', 'PEB stands for pre-engineered building. The steel frame is designed for your size and loads, made in a workshop, and bolted together on your site.'],
+    ['Can I add a crane later?', 'Only if the columns and foundations were designed for it. Adding a crane to a shed that was not can mean strengthening the frame and footings. If a crane is likely, tell the engineer now.'],
+    ['Can a PEB shed have brick walls?', 'Yes. Many owners use brick or block walls at the bottom and steel sheet above. Tell the builder early, because the wall adds to the foundation work.'],
+    ['How long does the steel shed take to put up?', 'One Chennai builder publishes 35 to 45 days for 5,000 sq ft and 45 to 60 days for 10,000 sq ft. Ask your builder what that covers, and add time for approvals, design and foundation.'],
+  ]}
+>
+  <section class="body">
+    <h2>What is a PEB shed?</h2>
+    <p>A PEB, or pre-engineered building, is a steel shed designed as one system: main frames, purlins, roof and wall sheets, and bolts. The main frames are deeper where the load is high and slimmer where it is low, which saves steel. The parts are cut, welded and drilled in a workshop, then bolted together on a finished foundation.</p>
+  </section>
+  <section class="body">
+    <h2>What does a PEB structure cost?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Shed size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th></tr></thead>
+      <tbody>{sizes.map((x) => { const r = baseRate(x); return <tr><th scope="row">{num(x)} sq ft</th><td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td><td data-l="Steel shed">{range(r.low * x, r.high * x)}</td></tr>; })}</tbody>
+    </table></div>
+    <p>Published Chennai rates, not our quote. <a href="/factory-shed-cost-tamil-nadu/">Price your own size, crane and roof</a>.</p>
+  </section>
+  <section class="body">
+    <h2>PEB manufacturer, dealer or contractor?</h2>
+    <p>We are not a manufacturer. A contractor from our network builds the shed, and the steel frame is made in a workshop. When you compare PEB companies in Tamil Nadu, first find out which kind you are talking to.</p>
+    <div class="tablewrap"><table class="two">
+      <thead><tr><th scope="col">Type</th><th scope="col">What to know</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Manufacturer</th><td>Designs and makes the steel. May use another team for foundation and erection, so ask who is responsible for the whole job</td></tr>
+        <tr><th scope="row">Dealer or listing site</th><td>Passes your enquiry on. Ask who the manufacturer and the erection team are</td></tr>
+        <tr><th scope="row">Contractor</th><td>Runs the site and may buy the steel from a manufacturer. Ask whose steel it is and who designs it</td></tr>
+        <tr><th scope="row">Us</th><td>We take your enquiry, name the contractor in the written quote and stay your contact until handover</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Ask every supplier these seven questions</h3>
+    <ol>
+      <li>Who is the design engineer, and will they sign the drawings?</li>
+      <li>Where is the steel made, and can I visit?</li>
+      <li>What is the total steel weight in kg?</li>
+      <li>What are the sheet thickness and coating?</li>
+      <li>Who casts the foundation, and who sets the bolts?</li>
+      <li>Who puts up the frame, and who is insured for it?</li>
+      <li>Which finished shed can I visit, and whom can I call?</li>
+    </ol>
+    <p>Our <a href="/shed-quote-checklist/">contractor and quote checklist</a> goes through the quote line by line.</p>
+  </section>
+  <section class="body">
+    <h2>What do I need to decide?</h2>
+    <h3>Width</h3>
+    <p>Draw the machines, walkways and material flow first, then choose a width that keeps columns out of the way. A wider clear span needs heavier rafters, so one row of inside columns can save money if your layout allows it.</p>
+    <h3>Height</h3>
+    <p>Work from the top of your tallest machine or stack. With a crane, add the lift you need, the crane itself and the gap above it. Ask for "clear height" in the quote, not just "height". Metal Tree says a wide, tall 20,000 sq ft shed can cost ₹150 to ₹250 more per sq ft than a basic one.</p>
+    <h3>Crane</h3>
+    <p>Give capacity, span and height under the hook. The crane loads the columns and foundation, so it must be in the first drawing.</p>
+    <h3>Roof</h3>
+    <p>A plain sheet costs least. Glasswool or rockwool under it cuts heat and rain noise. PUF panels insulate more and cost more. Also ask about ridge ventilators and roof lights.</p>
+    <h3>Floor</h3>
+    <p>List your heaviest machine, its footprint and any vibration. The engineer sizes the slab from that. Heavy machines may need their own foundation, separate from the slab.</p>
+    <h3>Future growth</h3>
+    <p>Decide which end will extend. The builder can design that end frame to take the next bay. Leave the land clear on that side.</p>
+  </section>
+  <section class="body">
+    <h2>Which Indian Standards should the drawing name?</h2>
+    <ul>
+      <li><strong>IS 800:</strong> design and construction in steel</li>
+      <li><strong>IS 875:</strong> loads on buildings, with wind in Part 3</li>
+      <li><strong>IS 1893:</strong> earthquake design</li>
+      <li><strong>IS 456:</strong> plain and reinforced concrete, for the foundation and floor</li>
+    </ul>
+    <p>Revisions to some of these are in progress. Ask your engineer to write the edition used on the drawing.</p>
+  </section>
+  {has('/peb-vs-rcc-vs-conventional-shed/') && <section class="body"><h2>Is PEB right for me?</h2><p>Compare it with concrete and truss sheds in <a href="/peb-vs-rcc-vs-conventional-shed/">PEB vs RCC vs conventional</a>.</p></section>}
+</Guide>

@@ -1,0 +1,65 @@
+---
+import Guide from '../layouts/Guide.astro';
+import rates from '../data/rates.json';
+const w = rates.extras.roof.wool, f = rates.extras.roof.puf;
+---
+<Guide
+  path="/industrial-roofing/"
+  title="Industrial Roofing: New Roofs, Replacement, PUF Panels"
+  description="Industrial roofing for factories in Tamil Nadu: when to repair or replace a leaking roof, sheet choices, PUF panel sheds, and what to check in a quote."
+  h1="Industrial roofing for factories"
+  answer="For a leaking factory roof, check gutters, screws and joints before you pay for new sheets. Replace the roof when sheets are rusted through or the leaks keep moving. For a new or hot shed, compare plain sheet, sheet with wool and PUF panels on heat, noise and cost, and have the frame checked first."
+  service="Industrial roofing"
+  work="Shed repair"
+  related={['/factory-shed-extension/', '/factory-shed-cost-tamil-nadu/', '/shed-quote-checklist/', '/peb-shed-construction/']}
+  from={['aaa', 'metaltree', 'bis']}
+  visit="Leaks are marked from inside, and sheets, screws, gutters, purlins and safe access are checked from above."
+  drivers={[
+    ['Sheet type and thickness', 'Coating and base metal thickness decide the life and price'],
+    ['Insulation', `Wool adds about ₹${w.low} to ₹${w.high} and PUF panels about ₹${f.low} to ₹${f.high} per sq ft at published rates`],
+    ['Condition of the frame', 'Rusted purlins must be treated or changed before new sheets'],
+    ['Working production below', 'Work in strips, with protection for machines and people'],
+    ['Old asbestos cement sheets', 'Need careful removal and disposal by trained people'],
+    ['Height and access', 'Scaffolding, nets and lifting add to the labour cost'],
+  ]}
+  included={['Sheets or panels, screws and washers', 'Ridge, corner and wall flashings', 'Fixing and clean-up']}
+  excluded={['Gutters and downpipes, unless listed', 'Purlin repair and painting', 'Removal and disposal of old sheets', 'Scaffolding, nets and safety lines', 'GST, unless shown']}
+  questions={[
+    ['Can new sheets go over the old roof?', 'Sometimes, but it adds weight and can trap water. An engineer has to check the purlins and frame first.'],
+    ['Do PUF panels need a different frame?', 'They span and weigh differently from plain sheets, so purlin spacing must be checked. On a new shed, decide before the steel is designed.'],
+    ['Do you do house or terrace roofs?', 'No. We take factory and warehouse roofs only.'],
+    ['Can the factory run during the work?', 'Often, in sections. Agree which area is closed each day, and never let people work below open roof work.'],
+  ]}
+>
+  <section class="body">
+    <h2>Repair or replace?</h2>
+    <p>Work through these in order. They run from the cheapest fix to the most expensive.</p>
+    <ol>
+      <li><strong>Clear gutters and downpipes.</strong> Water that backs up looks like a roof leak.</li>
+      <li><strong>Change loose screws and worn washers.</strong> These are a common cause on an older sheet roof.</li>
+      <li><strong>Reseal joints.</strong> Check overlaps, the ridge, roof lights and pipe openings.</li>
+      <li><strong>Replace flashings or gutters</strong> that are rusted, too small or badly sloped.</li>
+      <li><strong>Replace damaged sheets</strong> and treat rust on the purlins below.</li>
+      <li><strong>Lay a new roof</strong> when rust is widespread or leaks return after each repair.</li>
+    </ol>
+    <p>Mark each leak from inside while it is raining, and take photos.</p>
+  </section>
+  <section class="body">
+    <h2>Plain sheet, wool or PUF panel?</h2>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Roof types compared"><table class="grid3">
+      <thead><tr><th scope="col">Question</th><th scope="col">Plain sheet</th><th scope="col">Sheet with wool</th><th scope="col">PUF panel</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Heat</th><td>Hot below in summer</td><td>Much cooler than plain sheet</td><td>Best of the three</td></tr>
+        <tr><th scope="row">Rain noise</th><td>Loud</td><td>Lower</td><td>Lower</td></tr>
+        <tr><th scope="row">Suits</th><td>Open stores and yards</td><td>Most working factories</td><td>Cold rooms, food, electronics, air-conditioned areas</td></tr>
+        <tr><th scope="row">Watch for</th><td>Condensation</td><td>Wet or sagging wool</td><td>Fire rating of the core, and joint sealing</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="body">
+    <div class="warn">
+      <h2>Nobody should walk on an old roof without protection</h2>
+      <p>Old sheets and plastic roof lights break under a person's weight. Use crawl boards, nets and harness lines, and close the area below.</p>
+    </div>
+  </section>
+</Guide>

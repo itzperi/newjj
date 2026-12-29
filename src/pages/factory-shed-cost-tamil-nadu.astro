@@ -1,0 +1,109 @@
+---
+import Guide from '../layouts/Guide.astro';
+import Estimator from '../components/Estimator.astro';
+import rates from '../data/rates.json';
+import { has } from '../config/pages';
+import { areaFor, baseRate, num, range, rupees } from '../lib/estimate';
+const sizes = [2000, 3000, 5000, 7500, 10000, 15000, 20000, 50000];
+const area = 60 * 120, b = baseRate(area), c = rates.extras.crane['5-10'], w = rates.extras.roof.wool;
+const steps = [['Steel shed, put up', b], ['5 to 10 tonne crane structure', c], ['Glasswool or rockwool under the roof', w]] as const;
+const lo = b.low + c.low + w.low, hi = b.high + c.high + w.high;
+const budgets = [5e6, 6e6, 1e7].map((n) => ({ n, from: areaFor(n, 'high'), to: areaFor(n, 'low') }));
+const extra = (k: 'crane' | 'roof' | 'floor') => Object.values(rates.extras[k]).filter((e) => e.high > 0).map((e) => ({ ...e, ok: rates.extraSources[k].confirmed }));
+const extras = [...extra('crane'), ...extra('roof'), ...extra('floor')];
+---
+<Guide
+  path="/factory-shed-cost-tamil-nadu/"
+  title="Factory Shed Construction Cost per Sq Ft in Tamil Nadu"
+  description="Factory shed construction cost per sq ft in Tamil Nadu, from 2,000 to 50,000 sq ft. Price a PEB, workshop or crane shed, then see what quotes leave out."
+  h1="Factory shed construction cost in Tamil Nadu"
+  service="Factory shed construction"
+  answer="A factory shed costs about ₹900 to ₹1,350 per sq ft between 5,000 and 10,000 sq ft, at published Chennai rates. Smaller sheds cost more per sq ft and larger ones less. This is for the steel frame, roof and walls, put up on site. Foundation and floor are priced separately, so budget for them too."
+  related={['/factory-shed-construction-hosur/', '/peb-shed-construction/', '/warehouse-construction/', '/factory-shed-with-crane/', '/shed-quote-checklist/']}
+  drivers={[
+    ['Size', 'Larger sheds cost less per sq ft'],
+    ['Clear height', 'Taller columns and walls use more steel and sheet'],
+    ['Span', 'Wider column-free space needs heavier rafters'],
+    ['Crane', 'Stronger columns, beams, rails and footings'],
+    ['Roof', 'Wool or PUF insulation costs more than plain sheet'],
+    ['Soil and floor load', 'Decide the foundation and slab, which are often left out'],
+    ['Place', 'Transport, site access and local labour change the total'],
+  ]}
+  from={['deepika', 'metaltree', 'aaa', 'aaaShed', 'yuvraj']}
+  questions={[
+    ['Is GST included in these rates?', 'The published pages do not say. Ask each builder to show GST as its own line, so you can compare quotes on the same basis.'],
+    ['Why does a small shed cost more per sq ft?', 'Design, transport and setting up on site cost nearly the same for a small job as for a bigger one. A small shed spreads that over fewer square feet.'],
+    ['Does a taller shed cost more?', 'Yes. Taller columns and walls use more steel and sheet. The published rates are by floor area, so our estimator does not add for height. Give the builder your height so the quote does.'],
+    ['Is a workshop shed priced differently?', 'The shell is priced the same way. A workshop costs more once you add a crane, machine footings, welding fume vents and a stronger floor.'],
+    ['What does a roofing shed cost per sq ft?', 'A roof on posts, with no walls, costs less than a closed factory shed. We have no reliable published Tamil Nadu rate for it, so ask for a quote with the height and sheet type.'],
+    ['Are these your own job prices?', 'No. They are published rates from other companies, each with its source. We will add prices from our own jobs once at least three finished jobs support each figure.'],
+    ['Can I get a fixed price before the soil test?', 'You can get a guide price. The foundation depends on the soil, so a firm price for the whole building needs a soil test and a drawing.'],
+  ]}
+>
+  <h2 class="sr-h">Shed cost estimator</h2>
+  <Estimator />
+
+  <section class="body">
+    <h2>What is the PEB shed cost per sq ft by size?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Shed size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th></tr></thead>
+      <tbody>{sizes.map((a) => { const r = baseRate(a); return <tr><th scope="row">{num(a)} sq ft</th><td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td><td data-l="Steel shed">{range(r.low * a, r.high * a)}</td></tr>; })}</tbody>
+    </table></div>
+    <p>So a 5,000 sq ft shed costs about ₹50 lakh to ₹67.5 lakh, and a 10,000 sq ft shed about ₹90 lakh to ₹1.2 crore, for the steel frame, roof and walls put up on site. The same rates apply to a PEB, or pre-engineered building, because that is what the supplier prices.</p>
+    <p class="small">Published rates exist for 2,000, 5,000, 10,000 and 50,000 sq ft. The other sizes are worked out on a straight line between them.</p>
+  </section>
+
+  <section class="body">
+    <h2>What size shed can I build for ₹50 to 60 lakh?</h2>
+    <p>At published Chennai rates, ₹50 to 60 lakh covers a steel shed of about {num(budgets[0].from)} to {num(budgets[1].to)} sq ft. That is before foundation and floor, so a finished building for the same money will be smaller.</p>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Budget for the steel shed</th><th scope="col">At the higher rate</th><th scope="col">At the lower rate</th></tr></thead>
+      <tbody>{budgets.map((x) => <tr><th scope="row">{rupees(x.n)}</th><td data-l="At the higher rate">{num(x.from)} sq ft</td><td data-l="At the lower rate">{num(x.to)} sq ft</td></tr>)}</tbody>
+    </table></div>
+    {has('/factory-shed-design-guide/') && <p>See <a href="/factory-shed-design-guide/">four layouts from 3,200 to 10,000 sq ft</a> with a guide price for each.</p>}
+  </section>
+
+  <section class="body">
+    <h2>What do cranes, insulation and floors add?</h2>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">Extra</th><th scope="col">Adds per sq ft</th><th scope="col">On a 10,000 sq ft shed</th></tr></thead>
+      <tbody>{extras.map((e) => <tr><th scope="row">{e.label}{!e.ok && <> <span class="todo">TODO: source</span></>}</th><td data-l="Adds per sq ft">₹{e.low} to ₹{e.high}</td><td data-l="10,000 sq ft shed">{range(e.low * 10000, e.high * 10000)}</td></tr>)}</tbody>
+    </table></div>
+    <p>The crane rows cover the stronger columns, beams, rails and foundations that carry the crane. The crane itself is a separate purchase, which Metal Tree puts at ₹15 lakh to ₹50 lakh depending on capacity and span.</p>
+    <p>The floor rows cover the finish only, not the concrete slab under it. For a complete plain VDF floor, one flooring contractor publishes ₹60 to ₹110 per sq ft before GST.</p>
+  </section>
+
+  <section class="body">
+    <h2>Why do some quotes look so cheap?</h2>
+    <p>They usually price less of the building. Metal Tree says a bare shell of frame, roof and wall sheets can start at ₹300 to ₹600 per sq ft, while a finished building with foundation, floor and erection usually lands between ₹1,200 and ₹2,500. Both can be honest prices for different things.</p>
+    <p>So before you compare two quotes, check that both cover the same work. Our <a href="/shed-quote-checklist/">quote checklist</a> lists the lines to look for.</p>
+  </section>
+
+  <section class="body">
+    <h2>What is not included in our estimate?</h2>
+    <ul>
+      <li>Soil test, foundation and floor slab</li>
+      <li>Land, site filling, roads and drains</li>
+      <li>The crane itself, and other machines</li>
+      <li>Electrical work, lighting, water and fire systems</li>
+      <li>Office rooms, toilets and mezzanine floors</li>
+      <li>Approvals, professional fees and possibly GST</li>
+    </ul>
+    <p>As a cross-check, Metal Tree puts a finished 10,000 sq ft shed with no crane at {range(rates.finished.low, rates.finished.high)}. That is an all-India figure for an 8 m high, single-span shed.</p>
+  </section>
+
+  <section class="body">
+    <h2>Worked example: a 60 x 120 ft machine shop with a crane</h2>
+    <p>The floor area is 60 x 120, which is {num(area)} sq ft. The rate falls between the 5,000 and 10,000 sq ft rates.</p>
+    <div class="tablewrap"><table class="sum">
+      <thead><tr><th scope="col">Item</th><th scope="col">Per sq ft</th></tr></thead>
+      <tbody>
+        {steps.map(([n, r]) => <tr><th scope="row">{n}</th><td>₹{num(r.low)} to ₹{num(r.high)}</td></tr>)}
+        <tr><th scope="row">Total rate</th><td>₹{num(lo)} to ₹{num(hi)}</td></tr>
+        <tr><th scope="row">For {num(area)} sq ft</th><td><strong>{range(lo * area, hi * area)}</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>Foundation, floor slab, electrical work, approvals and the crane itself come on top.</p>
+  </section>
+</Guide>
+<style>.sr-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }</style>

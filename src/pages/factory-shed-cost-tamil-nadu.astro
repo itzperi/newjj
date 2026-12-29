@@ -15,7 +15,7 @@ const extras = [...extra('crane'), ...extra('roof'), ...extra('floor')];
 <Guide
   path="/factory-shed-cost-tamil-nadu/"
   title="Factory Shed Construction Cost per Sq Ft in Tamil Nadu"
-  description="Factory shed construction cost per sq ft in Tamil Nadu, from 2,000 to 50,000 sq ft. Price a PEB, workshop or crane shed, then see what quotes leave out."
+  description="Factory shed construction cost per sq ft in Tamil Nadu. See PEB structure rates by size and per kg, price your own shed, and learn what cheap quotes leave out."
   h1="Factory shed construction cost in Tamil Nadu"
   service="Factory shed construction"
   answer="A factory shed costs about ₹900 to ₹1,350 per sq ft between 5,000 and 10,000 sq ft, at published Chennai rates. Smaller sheds cost more per sq ft and larger ones less. This is for the steel frame, roof and walls, put up on site. Foundation and floor are priced separately, so budget for them too."
@@ -29,9 +29,10 @@ const extras = [...extra('crane'), ...extra('roof'), ...extra('floor')];
     ['Soil and floor load', 'Decide the foundation and slab, which are often left out'],
     ['Place', 'Transport, site access and local labour change the total'],
   ]}
-  from={['deepika', 'metaltree', 'aaa', 'aaaShed', 'yuvraj']}
+  from={['deepika', 'metaltree', 'aaa', 'aaaShed', 'samanKg', 'yuvraj']}
   questions={[
     ['Is GST included in these rates?', 'The published pages do not say. Ask each builder to show GST as its own line, so you can compare quotes on the same basis.'],
+    ['Is industrial shed construction cost the same across Tamil Nadu?', 'Not exactly. The size rates here are published for Chennai, and we found no reliable town-by-town list. Transport, soil, site access and local labour change the price, so use these rates as a guide and get a quote for your plot.'],
     ['Why does a small shed cost more per sq ft?', 'Design, transport and setting up on site cost nearly the same for a small job as for a bigger one. A small shed spreads that over fewer square feet.'],
     ['Does a taller shed cost more?', 'Yes. Taller columns and walls use more steel and sheet. The published rates are by floor area, so our estimator does not add for height. Give the builder your height so the quote does.'],
     ['Is a workshop shed priced differently?', 'The shell is priced the same way. A workshop costs more once you add a crane, machine footings, welding fume vents and a stronger floor.'],
@@ -44,13 +45,45 @@ const extras = [...extra('crane'), ...extra('roof'), ...extra('floor')];
   <Estimator />
 
   <section class="body">
-    <h2>What is the PEB shed cost per sq ft by size?</h2>
+    <h2>How much does shed construction cost per sq ft?</h2>
+    <p>It depends on how much of the building the price covers. A steel shed put up on site costs about ₹900 to ₹1,350 per sq ft between 5,000 and 10,000 sq ft. A finished building, with foundation and floor, usually costs ₹1,200 to ₹2,500.</p>
+    <div class="tablewrap"><table class="stack">
+      <thead><tr><th scope="col">What the price covers</th><th scope="col">Published rate per sq ft</th><th scope="col">Where the rate is from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bare shell: frame, roof and wall sheets</th><td data-l="Rate per sq ft">₹300 to ₹600, starting price</td><td data-l="Rate from">Metal Tree, all India</td></tr>
+        <tr><th scope="row">Steel shed, put up on site</th><td data-l="Rate per sq ft">₹900 to ₹1,350, for 5,000 to 10,000 sq ft</td><td data-l="Rate from">Deepika Builtech, Chennai</td></tr>
+        <tr><th scope="row">Finished building with foundation and floor</th><td data-l="Rate per sq ft">₹1,200 to ₹2,500</td><td data-l="Rate from">Metal Tree, all India</td></tr>
+      </tbody>
+    </table></div>
+    <p>These come from two companies, so the ranges overlap. Use them to see which kind of price you have been given.</p>
+  </section>
+
+  <section class="body">
+    <h2>What is the PEB structure cost per sq ft by size?</h2>
+    <p>A PEB structure costs about ₹1,200 to ₹1,500 per sq ft at 2,000 sq ft and ₹800 to ₹1,100 at 50,000 sq ft, at published Chennai rates. PEB shed, PEB structure and pre-engineered building all mean the same kind of steel building here.</p>
     <div class="tablewrap"><table class="stack">
       <thead><tr><th scope="col">Shed size</th><th scope="col">Rate per sq ft</th><th scope="col">Steel shed, put up</th></tr></thead>
       <tbody>{sizes.map((a) => { const r = baseRate(a); return <tr><th scope="row">{num(a)} sq ft</th><td data-l="Rate per sq ft">₹{num(r.low)} to ₹{num(r.high)}</td><td data-l="Steel shed">{range(r.low * a, r.high * a)}</td></tr>; })}</tbody>
     </table></div>
-    <p>So a 5,000 sq ft shed costs about ₹50 lakh to ₹67.5 lakh, and a 10,000 sq ft shed about ₹90 lakh to ₹1.2 crore, for the steel frame, roof and walls put up on site. The same rates apply to a PEB, or pre-engineered building, because that is what the supplier prices.</p>
     <p class="small">Published rates exist for 2,000, 5,000, 10,000 and 50,000 sq ft. The other sizes are worked out on a straight line between them.</p>
+  </section>
+
+  <section class="body">
+    <h2>What does a 5,000 or 10,000 sq ft shed cost?</h2>
+    <p>A 5,000 sq ft steel shed costs about ₹50 lakh to ₹67.5 lakh, and a 10,000 sq ft shed about ₹90 lakh to ₹1.2 crore. That covers the frame, roof and walls, put up on site.</p>
+    <p>For a finished 10,000 sq ft shed, Metal Tree gives {range(rates.finished.low, rates.finished.high)}. That is an all-India figure for an 8 m high, single-span shed with no crane.</p>
+  </section>
+
+  <section class="body">
+    <h2>What is the PEB shed cost per kg?</h2>
+    <p>Saman Portable says PEB steel is quoted at about ₹85 to ₹130 per kg across India. The rate depends on the steel, the coating, and whether making it and putting it up are included.</p>
+    <p>It adds that ₹90 per kg for supply only and ₹125 per kg for supply and erection can describe the same building. So for any quote per kg, ask for three things in writing:</p>
+    <ul>
+      <li>The total steel weight, taken from the drawing</li>
+      <li>Whether transport and putting it up are included</li>
+      <li>Whether roof sheets, wall sheets and bolts are included</li>
+    </ul>
+    <p>Then divide the full price by the floor area. That lets you compare it with a quote per sq ft.</p>
   </section>
 
   <section class="body">
@@ -75,7 +108,7 @@ const extras = [...extra('crane'), ...extra('roof'), ...extra('floor')];
 
   <section class="body">
     <h2>Why do some quotes look so cheap?</h2>
-    <p>They usually price less of the building. Metal Tree says a bare shell of frame, roof and wall sheets can start at ₹300 to ₹600 per sq ft, while a finished building with foundation, floor and erection usually lands between ₹1,200 and ₹2,500. Both can be honest prices for different things.</p>
+    <p>They usually price less of the building. A steel shed construction cost of ₹500 per sq ft may cover only the bare shell, while another quote includes the foundation and floor. Both can be honest prices for different things.</p>
     <p>So before you compare two quotes, check that both cover the same work. Our <a href="/shed-quote-checklist/">quote checklist</a> lists the lines to look for.</p>
   </section>
 
@@ -89,7 +122,6 @@ const extras = [...extra('crane'), ...extra('roof'), ...extra('floor')];
       <li>Office rooms, toilets and mezzanine floors</li>
       <li>Approvals, professional fees and possibly GST</li>
     </ul>
-    <p>As a cross-check, Metal Tree puts a finished 10,000 sq ft shed with no crane at {range(rates.finished.low, rates.finished.high)}. That is an all-India figure for an 8 m high, single-span shed.</p>
   </section>
 
   <section class="body">

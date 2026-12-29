@@ -58,7 +58,7 @@ tbody th { font-weight: 600; }
   .stack thead { position: absolute; left: -1099px; }
   .stack tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
   .stack th, .stack td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .15rem 0; text-align: right; }
-  .stack tbody th { font: 600 1.25rem/1.4 var(--head); }
+  .stack tbody th { font: 600 1.25rem/1.4 var(--head); text-align: left; }
   .stack td::before { content: attr(data-l); color: var(--muted); text-align: left; }
 }
 

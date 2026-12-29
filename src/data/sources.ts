@@ -3,6 +3,7 @@ export const sources = {
   metaltree: { name: 'Metal Tree, true cost of PEB structures in India', url: 'https://www.metaltree.in/what-is-the-true-cost-of-peb-structures-per-sq-ft-in-india/' },
   aaa: { name: 'AAA Infracorp, PEB shed cost in India', url: 'https://aaainfracorp.com/peb-shed-cost-in-india/' },
   aaaShed: { name: 'AAA Infracorp, industrial shed construction cost', url: 'https://aaainfracorp.com/industrial-shed-construction-cost/' },
+  samanKg: { name: 'Saman Portable, PEB structure cost per kg in India', url: 'https://www.samanportable.com/peb-structure-cost-per-kg-india', on: '2026-12-29' },
   yuvraj: { name: 'Yuvraj Enterprises, VDF flooring cost in India', url: 'https://www.yuvent.co/blog/vdf-flooring-cost-per-square-foot-india' },
   dtcp: { name: 'Tamil Nadu Single Window Portal, DTCP planning permission checklist (PDF)', url: 'https://tnswp.com/DIGIGOV/StaticAttachment?AttachmentFileName=%2Fprocedure%2Fpre_est%2FPE_6.pdf' },
   dishPlan: { name: 'Tamil Nadu Single Window Portal, DISH factory plan approval (PDF)', url: 'https://tnswp.com/DIGIGOV/StaticAttachment?AttachmentFileName=%2Fprocedure%2Fpre_est%2FPE_5.pdf' },

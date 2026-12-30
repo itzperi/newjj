@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Estimator from '../components/Estimator.astro';
 import Enquiry from '../components/Enquiry.astro';
 import Facts from '../components/Facts.astro';
-import { site } from '../config/site';
+import { contractors, site } from '../config/site';
 import { pages } from '../config/pages';
 import rates from '../data/rates.json';
 import { baseRate, num, range } from '../lib/estimate';
@@ -13,6 +13,14 @@ const rows = [2000, 5000, 10000, 20000, 50000].map((area) => {
   return { area, ...r, erection: rates.base.points.find((p) => p.area === area)?.erection };
 });
 const five = baseRate(5000);
+// Where owners can enquire from. "Confirmed" comes from the contractor list, never typed by hand.
+const regions = [
+  ['Chennai side', ['Chennai', 'Sriperumbudur', 'Oragadam', 'Ranipet']],
+  ['Hosur and Krishnagiri', ['Hosur', 'Shoolagiri', 'Krishnagiri', 'Bargur']],
+  ['West Tamil Nadu', ['Coimbatore', 'Tiruppur', 'Erode', 'Perundurai', 'Salem']],
+  ['Central and south', ['Tiruchirappalli', 'Madurai', 'Thoothukudi']],
+] as const;
+const confirmed = (town: string) => !!contractors[town.toLowerCase()];
 const guides = pages.filter((p) => p.guide);
 const towns = pages.filter((p) => p.kind === 'town');
 ---
@@ -70,6 +78,22 @@ const towns = pages.filter((p) => p.kind === 'town');
         <p><strong>Budget more for a finished building.</strong> Another published guide puts a finished {num(rates.finished.area)} sq ft shed, with foundation and floor, at {range(rates.finished.low, rates.finished.high)} without a crane. So ask every contractor whether foundation, floor and GST are in the price.</p>
         <p class="small">Sources: <a href={rates.base.source.url} rel="nofollow">{rates.base.source.name}</a> for the table (the 20,000 sq ft row is worked out between its 10,000 and 50,000 sq ft rates) and <a href={rates.finished.source.url} rel="nofollow">{rates.finished.source.name}</a> for the finished cost, an all-India figure. Checked 28 December 2026.</p>
       </div>
+    </section>
+
+    <section>
+      <h2>Factory sheds across Tamil Nadu</h2>
+      <p>Send us your size and start date from any district. We check whether we have a suitable contractor for your town and tell you early. We name the contractor before we share your details.</p>
+      <div class="tablewrap">
+        <table class="two">
+          <thead><tr><th scope="col">Area</th><th scope="col">Industrial towns</th></tr></thead>
+          <tbody>
+            {regions.map(([area, list]) => (
+              <tr><th scope="row">{area}</th><td>{list.map((t) => (confirmed(t) ? `${t} (contractor confirmed)` : t)).join(', ')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small">A town listed here is not a branch office. Our only office is in Hosur.</p>
     </section>
 
     <Facts service="Factory sheds, industrial sheds, PEB sheds and warehouses" />

@@ -7,7 +7,7 @@ type Row = Omit<Page, 'updated' | 'holds'> & { updated?: string; needs?: ('engin
 
 const rows: Row[] = [
   { url: '/', name: 'Home', kind: 'home' },
-  { url: '/factory-shed-cost-tamil-nadu/', name: 'Shed cost', kind: 'service', guide: 'What a shed costs per sq ft, and what pushes the price up' },
+  { url: '/factory-shed-cost-tamil-nadu/', name: 'Shed cost', kind: 'service', guide: 'What a shed costs per sq ft, and what pushes the price up', updated: '2026-12-30' },
   { url: '/shed-cost-calculator/', name: 'Cost calculator', kind: 'guide', guide: 'Price your own shed by size, crane, roof and floor' },
   { url: '/peb-shed-construction/', name: 'PEB sheds', kind: 'service', guide: 'What a PEB shed includes, how it is built and how to compare suppliers' },
   { url: '/warehouse-construction/', name: 'Warehouses', kind: 'service', guide: 'Cost, clear height, docks, floor load and truck space' },
@@ -30,7 +30,7 @@ const rows: Row[] = [
   { url: '/factory-shed-construction-coimbatore/', name: 'Coimbatore', kind: 'town', town: 'coimbatore' },
   { url: '/factory-shed-construction-sriperumbudur/', name: 'Sriperumbudur', kind: 'town', town: 'sriperumbudur' },
   { url: '/how-it-works/', name: 'How it works', kind: 'info' },
-  { url: '/about/', name: 'About us', kind: 'info' },
+  { url: '/about/', name: 'About us', kind: 'info', updated: '2026-12-30' },
   { url: '/contact/', name: 'Contact', kind: 'info' },
   { url: '/privacy/', name: 'Privacy', kind: 'info' },
   { url: '/terms/', name: 'Terms', kind: 'info' },

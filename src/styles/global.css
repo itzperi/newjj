@@ -35,6 +35,7 @@ a { color: var(--blue); text-underline-offset: .18em; }
 .top { background: var(--deep); color: #fff; }
 .top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
 .brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font: 600 1.35rem/1 var(--head); min-height: 44px; }
+.brand small { display: block; margin-top: .2rem; font-size: .95rem; color: #D5DFE6; }
 .top nav { display: none; gap: 1.25rem; margin-left: auto; }
 .top nav a, .top nav span, .top .tel { color: #fff; text-decoration: none; }
 .top nav a:hover, .top .tel:hover { text-decoration: underline; }

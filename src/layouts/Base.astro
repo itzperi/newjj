@@ -16,11 +16,11 @@ const current = (u: string) => (u === path ? 'page' : undefined);
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, url: `${site.url}/`, logo: `${site.url}/logo.png`,
-      description: site.about, email: site.email,
+    { '@type': 'Organization', '@id': `${site.url}/#org`, name: site.name, alternateName: site.brand, url: `${site.url}/`, logo: `${site.url}/logo.png`,
+      description: site.about, email: site.email, ...(site.profiles.length ? { sameAs: site.profiles } : {}),
       telephone: site.phoneDisplay.replaceAll(' ', ''), areaServed: { '@type': 'State', name: 'Tamil Nadu' },
       address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Hosur', postalCode: '635109', addressRegion: 'Tamil Nadu', addressCountry: 'IN' } },
-    { '@type': 'WebSite', '@id': `${site.url}/#web`, name: site.name, url: `${site.url}/`, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#org` } },
+    { '@type': 'WebSite', '@id': `${site.url}/#web`, name: site.brand, alternateName: site.name, url: `${site.url}/`, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#org` } },
     ...(name ? [{ '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
       { '@type': 'ListItem', position: 2, name, item: canonical },
@@ -42,7 +42,7 @@ const schema = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#103A62" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={site.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -66,7 +66,7 @@ const schema = {
     )}
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />{site.name}</a>
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" /><span>{site.brand} <small>by {site.name}</small></span></a>
         <nav aria-label="Main">
           {menu.map((p) => <a href={p.url} aria-current={current(p.url)}>{p.name}</a>)}
         </nav>
@@ -92,7 +92,8 @@ const schema = {
         <nav class="cols" aria-label="All pages">
           {columns.filter(([, l]) => l.length > 0).map(([h, l]) => <div><p><b>{h}</b></p><ul>{l.map((p) => <li><a href={p.url} aria-current={current(p.url)}>{p.name}</a></li>)}</ul></div>)}
         </nav>
-        <p class="small">{site.name}, {site.address}. Run by {site.legalOwner}. <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="small">{site.brand} by {site.name}, {site.address}. Run by {site.legalOwner}. <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        {(site.gstin || site.udyam) && <p class="small">{[site.gstin && `GSTIN ${site.gstin}`, site.udyam && `Udyam ${site.udyam}`].filter(Boolean).join(' · ')}</p>}
       </div>
     </footer>
     <nav class="bar" aria-label="Contact">

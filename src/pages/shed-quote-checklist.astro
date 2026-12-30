@@ -1,5 +1,6 @@
 ---
 import Guide from '../layouts/Guide.astro';
+import { previewing, site } from '../config/site';
 const lines = [
   ['Design', 'Loads used, the codes and the engineer who signs', '"As per standard design"'],
   ['Steel', 'Total weight, grade, and sizes of columns, rafters and purlins', 'One price with no weight'],
@@ -85,6 +86,19 @@ const lines = [
       <li><strong>Held back:</strong> a small part until the first monsoon has tested the roof, if the builder agrees.</li>
     </ol>
   </section>
+  {(site.contractReviewer || previewing) && <section class="body">
+    <h2>What should the contract say?</h2>
+    <ul>
+      <li><strong>Specification:</strong> sizes, loads, steel weight and sheet thickness, matching the quote</li>
+      <li><strong>Exclusions:</strong> every item you must arrange or pay for separately</li>
+      <li><strong>Stages:</strong> what work releases each payment</li>
+      <li><strong>Dates and delay:</strong> the handover date, what can move it, and what happens if it slips</li>
+      <li><strong>Changes:</strong> who can order one, and that its price is agreed in writing first</li>
+      <li><strong>Warranty:</strong> what is covered, for how long, and who you call</li>
+    </ul>
+    <p>Do not pay an advance against a one-line quote. For a large job, have a lawyer read the contract before you sign.</p>
+    {site.contractReviewer && <p class="small">Contract advice checked by {site.contractReviewer}.</p>}
+  </section>}
   <section class="body">
     <h2>What are the warning signs?</h2>
     <ul>

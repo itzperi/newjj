@@ -23,8 +23,8 @@ test('one H1, right title and description lengths, no repeats', () => {
   each((h, u) => {
     assert.equal(h.match(/<h1/g)?.length, 1, u);
     const t = get(h, /<title>([^<]*)/), d = get(h, /name="description" content="([^"]*)/);
-    assert.ok(t.length >= 45 && t.length <= 60, `${u} title ${t.length}`);
-    assert.ok(d.length >= 120 && d.length <= 160, `${u} description ${d.length}`);
+    assert.ok(t.length >= 45 && t.length < 60, `${u} title ${t.length}`);
+    assert.ok(d.length >= 120 && d.length < 155, `${u} description ${d.length}`);
     assert.ok(!seen.has(t) && !seen.has(d), u); seen.add(t).add(d);
     assert.equal(get(h, /rel="canonical" href="([^"]*)/), `https://factoryshedquote.com${u}`);
   });
@@ -57,6 +57,8 @@ test('structured data is valid and only the agreed types', () => each((h, u) => 
   assert.equal(types.length, u === '/' ? 2 : kind === 'info' ? 3 : 4, u);
   const org = g[0];
   assert.equal(org.name, 'Hosur Shed Works');
+  assert.equal(org.alternateName, 'Factory Shed Quote');
+  assert.equal(g[1].name, 'Factory Shed Quote');
   assert.equal(org.address.postalCode, '635109');
   assert.ok(text(h).includes(org.description), `${u} description is visible`);
   const h1 = text(h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1]).trim();
@@ -95,7 +97,9 @@ test('brand, address and who builds are clear on every page', () => each((h, u) 
   const t = text(h);
   assert.ok(t.includes(site.address), u);
   assert.ok(t.includes(site.about.replace(/\s+/g, ' ')), u);
-  assert.doesNotMatch(h, /Factory Shed Quote|Knice Tower|575\/A5/, u);
+  // The website name never stands in for the business: every page links the two in its header and footer.
+  assert.equal(t.match(/Factory Shed Quote by Hosur Shed Works/g)?.length, 2, u);
+  assert.doesNotMatch(h, /Knice Tower|575\/A5/, u);
   assert.doesNotMatch(t, /our own company|we build (it|in|sheds)|we manufacture|we are a (leading|PEB)/i, u);
   assert.doesNotMatch(t, /independent (contractor|network|advis)/i, u);
 }));

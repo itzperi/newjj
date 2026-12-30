@@ -5,6 +5,8 @@ import rates from '../data/rates.json' with { type: 'json' };
 const wa = 'Hi Hosur Shed Works, I need a quote for a factory shed.\nSize:\nUse:\nTown:\nLand (own / buying / not yet):\nCrane needed:\nStart date:';
 export const site = {
   name: 'Hosur Shed Works',
+  // The website's name. Always shown with the business name: "Factory Shed Quote by Hosur Shed Works".
+  brand: 'Factory Shed Quote',
   url: 'https://factoryshedquote.com',
   // Use this same description on every page and every listing.
   about: 'Hosur Shed Works takes on factory shed and warehouse projects across Tamil Nadu. A selected contractor from its network builds each shed, and Hosur Shed Works stays the customer\'s point of contact until handover.',
@@ -19,6 +21,13 @@ export const site = {
   contentChecker: 'Periyanan P, Cofounder',
   email: 'perithefounder@gmail.com',
   ga4Id: '',
+  // Public profile links (Google Business Profile, directory listings). Add only profiles that exist and are yours.
+  profiles: [] as string[],
+  // Registrations, shown in the footer when filled. Leave empty if you do not hold one.
+  gstin: '',
+  udyam: '',
+  // Name of the lawyer who has read the contract advice. That section stays off the live site while empty.
+  contractReviewer: '',
 
   // PUBLISH GATE 1. Name and qualification of the licensed engineer who has read
   // the structural and approval pages. Those pages stay unpublished while it is empty.

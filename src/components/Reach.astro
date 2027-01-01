@@ -2,7 +2,7 @@
 import { whatsappFor } from '../config/pages';
 import { site } from '../config/site';
 // Call and WhatsApp buttons. "to" picks another page's WhatsApp message; "label" names the service for screen readers.
-const { to = Astro.url.pathname, label = '' } = Astro.props as { to?: string; label?: string };
+const { to = Astro.url.pathname, label = '', at } = Astro.props as { to?: string; label?: string; at?: string };
 ---
 <a class="btn btn-main" href={site.phoneHref} data-event="call_click" aria-label={label ? `Call about ${label}` : undefined}>Call</a>
-<a class="btn" href={whatsappFor(to)} target="_blank" rel="noopener" data-event="whatsapp_click" aria-label={label ? `WhatsApp about ${label}` : undefined}>WhatsApp</a>
+<a class="btn" href={whatsappFor(to, at)} target="_blank" rel="noopener" data-event="whatsapp_click" aria-label={label ? `WhatsApp about ${label}` : undefined}>WhatsApp</a>

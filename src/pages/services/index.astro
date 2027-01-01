@@ -1,0 +1,24 @@
+---
+import Reach from '../../components/Reach.astro';
+import services from '../../data/services.json';
+import Base from '../../layouts/Base.astro';
+const groups = [...new Set(services.map((s) => s.group))];
+---
+<Base path="/services/" name="All services" title="All Industrial Services in Tamil Nadu: Call or WhatsApp"
+  description="Every industrial and commercial service Hosur Shed Works takes on in Tamil Nadu. Pick a service, then call or WhatsApp us with your town and requirement.">
+  <div class="wrap">
+    <div class="intro"><h1>Our services across Tamil Nadu</h1>
+      <p>Pick the work you need, then call or WhatsApp us with your town and requirement.</p>
+      <div class="actions"><Reach /></div></div>
+    {groups.map((g) => (
+      <section class="split">
+        <h2>{g}</h2>
+        <ul class="guides">
+          {services.filter((s) => s.group === g).map((s) => (
+            <li><a href={`/services/${s.slug}/`}>{s.label}</a><div class="actions"><Reach to={`/services/${s.slug}/`} label={s.label} /></div></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

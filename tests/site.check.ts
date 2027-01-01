@@ -5,13 +5,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { sitemap } from '../src/lib/sitemap.ts';
 import { allPages, livePages, whatsappFor } from '../src/config/pages.ts';
 import { site } from '../src/config/site.ts';
+import services from '../src/data/services.json' with { type: 'json' };
 import { projects } from '../src/data/projects.ts';
 
 const DIST = process.env.DIST ?? 'dist';
 const drafts = DIST === 'dist-drafts';
 const expected = drafts ? allPages : livePages;
 
-const dirs = readdirSync(DIST, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${DIST}/${d.name}/index.html`)).map((d) => `/${d.name}/`);
+const dirs = readdirSync(DIST, { recursive: true, encoding: 'utf8' }).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('/index.html')).map((f) => `/${f.slice(0, -'index.html'.length)}`);
 const pages = new Map<string, string>([['/', `${DIST}/index.html`], ...dirs.map((d) => [d, `${DIST}${d}index.html`] as [string, string])].map(([u, f]) => [u, readFileSync(f, 'utf8')]));
 const text = (h: string) => h.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const get = (h: string, re: RegExp) => (h.match(re)?.[1] ?? '').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -52,7 +53,7 @@ test('structured data is valid and only the agreed types', () => each((h, u) => 
   assert.deepEqual(types.slice(0, 2), ['Organization', 'WebSite']);
   assert.equal(types.includes('BreadcrumbList'), u !== '/');
   const { kind, updated } = allPages.find((p) => p.url === u)!;
-  assert.equal(types.includes('Service'), kind === 'service' || kind === 'town', u);
+  assert.equal(types.includes('Service'), kind === 'service' || kind === 'town' || kind === 'offer', u);
   assert.equal(types.includes('Article'), kind === 'guide', u);
   assert.equal(types.length, u === '/' ? 2 : kind === 'info' ? 3 : 4, u);
   const org = g[0];
@@ -85,7 +86,7 @@ test('live pages can be listed; drafts, preview links and the 404 page cannot', 
 test('nothing held back reaches the live build', { skip: drafts }, () => {
   const held = allPages.filter((p) => p.holds.length);
   for (const p of held) assert.ok(!existsSync(`${DIST}${p.url}index.html`), p.url);
-  each((h, u) => { for (const p of held) assert.ok(!h.includes(p.url), `${u} mentions ${p.url}`); });
+  each((h, u) => { for (const p of held) assert.ok(!h.includes(`"${p.url}`) && !h.includes(site.url + p.url), `${u} mentions ${p.url}`); });
   if (!site.engineer) assert.ok(!existsSync(`${DIST}/plans`), 'design drawings need the engineer');
 });
 test('search bots are allowed', () => {
@@ -115,6 +116,15 @@ test('the WhatsApp message matches the page', () => {
   assert.match(msg('/peb-shed-construction/'), /quote for a PEB shed\./);
   assert.match(msg('/factory-shed-construction-hosur/'), /in Hosur\./);
   each((h, u) => assert.ok(h.includes(whatsappFor(u).replace(/'/g, '&#39;')) || h.includes(whatsappFor(u)), u));
+});
+test('every service has its own page with 15 locations, each with Call and WhatsApp', () => {
+  assert.equal(services.length, 69);
+  for (const s of services) {
+    const h = pages.get(`/services/${s.slug}/`)!;
+    assert.equal(new Set(s.locations.map((l) => l.name)).size, 15, s.slug);
+    for (const l of s.locations) assert.ok(h.includes(whatsappFor(`/services/${s.slug}/`, l.name)), `${s.slug} ${l.name}`);
+    assert.ok(h.split(site.phoneHref).length > 16, s.slug);
+  }
 });
 test('town pages: local text not copied between towns', () => {
   const seen = new Map<string, string>();

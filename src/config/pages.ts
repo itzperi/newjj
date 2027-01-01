@@ -1,8 +1,9 @@
+import services from '../data/services.json' with { type: 'json' };
 import { contractors, offered, previewing, site } from './site.ts';
 
 // The only list of pages. Menus, links and the sitemap read from it.
 // A page with anything in `holds` is not built for the live site at all.
-export type Page = { url: string; name: string; updated: string; holds: string[]; guide?: string; town?: string; kind: 'home' | 'service' | 'guide' | 'town' | 'info' };
+export type Page = { url: string; name: string; updated: string; holds: string[]; guide?: string; town?: string; kind: 'home' | 'service' | 'guide' | 'town' | 'info' | 'offer' };
 type Row = Omit<Page, 'updated' | 'holds'> & { updated?: string; needs?: ('engineer' | 'roofing' | 'remote')[] };
 
 const rows: Row[] = [
@@ -29,6 +30,8 @@ const rows: Row[] = [
   { url: '/factory-shed-construction-perundurai/', name: 'Perundurai and Erode', kind: 'town', town: 'perundurai' },
   { url: '/factory-shed-construction-coimbatore/', name: 'Coimbatore', kind: 'town', town: 'coimbatore' },
   { url: '/factory-shed-construction-sriperumbudur/', name: 'Sriperumbudur', kind: 'town', town: 'sriperumbudur' },
+  { url: '/services/', name: 'All services', kind: 'info', updated: '2027-01-02' },
+  ...services.map((s): Row => ({ url: `/services/${s.slug}/`, name: s.label, kind: 'offer', updated: '2027-01-02' })),
   { url: '/how-it-works/', name: 'How it works', kind: 'info' },
   { url: '/about/', name: 'About us', kind: 'info', updated: '2026-12-30' },
   { url: '/contact/', name: 'Contact', kind: 'info' },
@@ -64,9 +67,12 @@ const ASKS: Record<string, [string, string]> = {
   '/shed-on-new-sipcot-plot/': ['a shed on a new SIPCOT plot', SHED],
   '/build-warehouse-from-abroad/': ['a warehouse, and I live abroad', DETAILS],
 };
-/** The wa.me link for a page, with a message that matches its service or town. */
-export function whatsappFor(path: string): string {
+const link = (message: string) => `${site.whatsappBase}?text=${encodeURIComponent(`Hi ${site.name}, ${message}`)}`;
+/** The wa.me link for a page, with a message that matches its service or town. "at" names one of a service's locations. */
+export function whatsappFor(path: string, at?: string): string {
+  const s = services.find((x) => path === `/services/${x.slug}/`);
+  if (s) return link(`I need ${s.thing}${at ? ` in ${at}` : ''}.\n${at ? '' : 'Town:\n'}Details (${s.inputs}):\nStart date:`);
   const town = allPages.find((p) => p.url === path && p.town)?.name;
   const [want, details] = ASKS[path] ?? [town ? `a factory shed in ${town}` : 'a factory or warehouse shed', town ? SHED.replace('Town:\n', '') : SHED];
-  return `${site.whatsappBase}?text=${encodeURIComponent(`Hi ${site.name}, I need a quote for ${want}.\n${details}`)}`;
+  return link(`I need a quote for ${want}.\n${details}`);
 }

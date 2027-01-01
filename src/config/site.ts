@@ -8,7 +8,7 @@ export const site = {
   brand: 'Factory Shed Quote',
   url: 'https://factoryshedquote.com',
   // Use this same description on every page and every listing.
-  about: 'Hosur Shed Works builds factory sheds, industrial sheds, PEB sheds and warehouses across Tamil Nadu, and handles each project from the first call to handover.',
+  about: 'Hosur Shed Works builds factory sheds, PEB sheds and warehouses, and takes on other industrial project work across Tamil Nadu, from the first call to handover.',
   phoneDisplay: '+91 94444 20367',
   phoneHref: 'tel:+919444420367',
   whatsappBase: 'https://wa.me/919444420367',

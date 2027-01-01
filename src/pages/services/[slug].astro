@@ -1,0 +1,42 @@
+---
+import Reach from '../../components/Reach.astro';
+import services from '../../data/services.json';
+import { site } from '../../config/site';
+import Base from '../../layouts/Base.astro';
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: (typeof services)[number] };
+const path = `/services/${s.slug}/`;
+const url = `${site.url}${path}`;
+const h1 = `${s.label} in Tamil Nadu`;
+const schema = [{ '@type': 'Service', '@id': `${url}#service`, name: h1, serviceType: s.label, description: s.description, url, provider: { '@id': `${site.url}/#org` }, areaServed: { '@type': 'State', name: 'Tamil Nadu' } }];
+const near = services.filter((x) => x.group === s.group && x.slug !== s.slug).slice(0, 6);
+---
+<Base path={path} name={s.label} title={s.title} description={s.description} schema={schema}>
+  <div class="wrap">
+    <div class="intro">
+      <h1>{h1}</h1>
+      <p class="answer">{s.answer}</p>
+      <div class="actions"><Reach /></div>
+    </div>
+    <section class="split">
+      <h2>What to tell us</h2>
+      <div class="flow">
+        <p>Send what you have: {s.inputs}. Rough figures are fine to start.</p>
+        <p>Common terms for this work: {s.covers.join(', ')}.</p>
+        <p>Where a job needs a licence or a statutory approval, ask to see it before you sign.</p>
+      </div>
+    </section>
+    <section class="split">
+      <h2>Locations we take enquiries from</h2>
+      <ul class="guides">
+        {s.locations.map((l) => (
+          <li><h3>{s.label} in {l.name}</h3>{l.industries && <p>Local industries include {l.industries}.</p>}<div class="actions"><Reach at={l.name} label={`${s.label} in ${l.name}`} /></div></li>
+        ))}
+      </ul>
+    </section>
+    <section class="split">
+      <h2>Related services</h2>
+      <ul class="guides">{near.map((x) => <li><a href={`/services/${x.slug}/`}>{x.label}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

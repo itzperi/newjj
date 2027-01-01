@@ -1,28 +1,31 @@
 ---
+import Reach from '../components/Reach.astro';
 import Base from '../layouts/Base.astro';
 import { site, isMissing } from '../config/site';
+import { whatsappFor } from '../config/pages';
 ---
 <Base path="/privacy/" name="Privacy" title="Privacy: What Hosur Shed Works Does With Your Details"
   description="What we collect when you ask for a shed quote, who sees it, how long we keep it, and how to have your details corrected or deleted. Plain words.">
   <div class="wrap">
-    <div class="intro"><h1>Privacy</h1><p>The form opens WhatsApp with your answers, and we get them only when you press Send. We use your details to talk to you about your shed project. We share them with one contractor from our network, and only after telling you who it is. We do not sell them.</p></div>
+    <div class="intro"><h1>Privacy</h1><p>The form opens WhatsApp with your answers, and we get them only when you press Send. We use your details to talk to you about your shed project. We share them only with people who work on your project, such as engineers and builders. We do not sell them.</p>
+      <div class="actions"><Reach /></div></div>
     <section class="body"><h2>What do we collect?</h2>
       <ul>
         <li><strong>From the form:</strong> town, type of work, use, size, crane, start date, land, name, mobile number and your note.</li>
         <li><strong>With the form:</strong> the page you sent it from, and the site or advert that brought you here. You can see both in the WhatsApp message before you send it.</li>
-        <li><strong>If you call, WhatsApp or book:</strong> what you tell us, and your number. WhatsApp and Cal.com handle those messages and bookings under their own privacy rules.</li>
+        <li><strong>If you call or WhatsApp:</strong> what you tell us, and your number. WhatsApp handles those messages under its own privacy rules.</li>
       </ul></section>
     <section class="body"><h2>Who sees it?</h2>
       <ul>
         <li>Us, to check the job and call you.</li>
-        <li>One contractor from our network, after we have told you who they are. For Hosur this is JVP Builders, which has the same owner as Hosur Shed Works, so the owner already sees those enquiries.</li>
+        <li>People who work on your project, such as engineers, builders and suppliers, including partner firms.</li>
         <li>WhatsApp, which carries your enquiry to us, and Vercel, which hosts this site. Their servers may be outside India. This site does not save your form answers.</li>
       </ul></section>
     <section class="body"><h2>How long do we keep it?</h2><p>Your enquiry stays in our WhatsApp chat and call notes until you ask us to delete it. You can delete your own copy in WhatsApp at any time.</p></section>
     <section class="body"><h2>Do we use tracking?</h2>
-      <p>{site.ga4Id ? 'We use Google Analytics to count visits, calls, WhatsApp clicks, bookings and enquiries. It uses cookies. We never send it your name, number or form answers.' : 'No. This site does not use analytics or advertising cookies.'}</p></section>
+      <p>{site.ga4Id ? 'We use Google Analytics to count visits, calls, WhatsApp clicks and enquiries. It uses cookies. We never send it your name, number or form answers.' : 'No. This site does not use analytics or advertising cookies.'}</p></section>
     <section class="body"><h2>How do I see, correct or delete my details?</h2>
-      <p>Call <a href={site.phoneHref}>{site.phoneDisplay}</a> or <a href={site.whatsappHref} target="_blank" rel="noopener">WhatsApp us</a>{!isMissing(site.email) && <> or email <a href={`mailto:${site.email}`}>{site.email}</a></>}. You can also withdraw your consent at any time. If a contractor already has your details, we will ask them to delete them too.</p>
-      <p class="small">Last updated 29 December 2026.</p></section>
+      <p>Call <a href={site.phoneHref}>{site.phoneDisplay}</a> or <a href={whatsappFor('/privacy/')} target="_blank" rel="noopener">WhatsApp us</a>{!isMissing(site.email) && <> or email <a href={`mailto:${site.email}`}>{site.email}</a></>}. You can also withdraw your consent at any time. If anyone else has your details for your project, we will ask them to delete them too.</p>
+      <p class="small">Last updated 2 January 2027.</p></section>
   </div>
 </Base>

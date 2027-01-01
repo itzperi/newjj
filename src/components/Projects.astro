@@ -10,7 +10,7 @@ const match = projects.filter((p) => p.pages.includes(path));
       <article>
         <h3>{p.use}, {p.town}, {p.year}</h3>
         <img src={p.photo} alt={p.alt} width="1200" height="800" loading="lazy" decoding="async" style="width:100%;height:auto" />
-        <p>{p.size}. Span {p.span}, clear height {p.height}, crane {p.crane}. Built by {p.contractor} in {p.weeks}.</p>
+        <p>{p.size}. Span {p.span}, clear height {p.height}, crane {p.crane}. Built in {p.weeks}.</p>
       </article>
     ))}
   </section>

@@ -1,16 +1,18 @@
 ---
+import Reach from '../components/Reach.astro';
 import Base from '../layouts/Base.astro';
 import { site } from '../config/site';
 ---
 <Base path="/terms/" name="Terms" title="Terms of Use for Hosur Shed Works Buyers and Visitors"
   description="The terms for using the Hosur Shed Works website: what we do, what the estimates mean, who your contract is with, and what we are not responsible for.">
   <div class="wrap">
-    <div class="intro"><h1>Terms of use</h1><p>{site.name} gives guide prices and takes shed enquiries. A contractor from our network builds the shed. By using this site you accept the points below.</p></div>
-    <section class="body"><h2>What we do</h2><p>We check your enquiry, choose a contractor from our network, and stay your point of contact until handover. JVP Builders, our contractor for Hosur, has the same owner as Hosur Shed Works. Sending an enquiry is not a promise that anyone will quote or accept the job.</p></section>
+    <div class="intro"><h1>Terms of use</h1><p>{site.name} gives guide prices and takes shed enquiries. We take on shed and warehouse projects. By using this site you accept the points below.</p>
+      <div class="actions"><Reach /></div></div>
+    <section class="body"><h2>What we do</h2><p>We check your enquiry, visit the site, quote, build and hand over. Sending an enquiry is not a promise that anyone will quote or accept the job.</p></section>
     <section class="body"><h2>Prices on this site</h2><p>The estimator and tables use published rates. They are a guide and not an offer or a quote. Only a written quote, based on your drawing and site, is a price.</p></section>
-    <section class="body"><h2>Your contract</h2><p>Your written quote names the contractor that will build the shed and the party you sign the contract with. That contract sets the price, scope, time and warranty. Check the work, papers and terms before you sign or pay.</p></section>
-    <section class="body"><h2>Fees</h2><p>Enquiries, calls and quotes are free for you. We earn from projects that go ahead. You pay for building work only under a signed contract.</p></section>
+    <section class="body"><h2>Your contract</h2><p>Your written quote names the party you sign the contract with. That contract sets the price, scope, time and warranty. Check the work, papers and terms before you sign or pay.</p></section>
+    <section class="body"><h2>Fees</h2><p>Enquiries, calls and quotes are free for you. You pay for building work only under a signed contract.</p></section>
     <section class="body"><h2>Guides and rules</h2><p>The guides are general information. They are not engineering or legal advice. Rules change, so confirm them with the authority, and use a qualified engineer for any structural decision.</p></section>
-    <section class="body"><h2>Your enquiry</h2><p>Send true details about a real project, and use your own number. Our <a href="/privacy/">privacy page</a> says what we do with them.</p><p class="small">Last updated 29 December 2026.</p></section>
+    <section class="body"><h2>Your enquiry</h2><p>Send true details about a real project, and use your own number. Our <a href="/privacy/">privacy page</a> says what we do with them.</p><p class="small">Last updated 2 January 2027.</p></section>
   </div>
 </Base>

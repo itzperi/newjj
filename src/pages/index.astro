@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Estimator from '../components/Estimator.astro';
 import Enquiry from '../components/Enquiry.astro';
 import Facts from '../components/Facts.astro';
-import { contractors, site } from '../config/site';
+import { whatsappFor } from '../config/pages';
+import Reach from '../components/Reach.astro';
+import { site } from '../config/site';
 import { pages } from '../config/pages';
 import rates from '../data/rates.json';
 import { baseRate, num, range } from '../lib/estimate';
@@ -13,27 +15,29 @@ const rows = [2000, 5000, 10000, 20000, 50000].map((area) => {
   return { area, ...r, erection: rates.base.points.find((p) => p.area === area)?.erection };
 });
 const five = baseRate(5000);
-// Where owners can enquire from. "Confirmed" comes from the contractor list, never typed by hand.
+// Where we take enquiries from.
 const regions = [
   ['Chennai side', ['Chennai', 'Sriperumbudur', 'Oragadam', 'Ranipet']],
   ['Hosur and Krishnagiri', ['Hosur', 'Shoolagiri', 'Krishnagiri', 'Bargur']],
   ['West Tamil Nadu', ['Coimbatore', 'Tiruppur', 'Erode', 'Perundurai', 'Salem']],
   ['Central and south', ['Tiruchirappalli', 'Madurai', 'Thoothukudi']],
 ] as const;
-const confirmed = (town: string) => !!contractors[town.toLowerCase()];
 const guides = pages.filter((p) => p.guide);
 const towns = pages.filter((p) => p.kind === 'town');
+const services = pages.filter((p) => p.kind === 'service');
+// The cost page is our factory shed page, so it is listed by the work, not by "Shed cost".
+const label = (p: { url: string; name: string }) => (p.url === '/factory-shed-cost-tamil-nadu/' ? 'Factory sheds' : p.name);
 ---
 <Base
   path="/"
   title="Factory Shed Construction in Tamil Nadu: Cost and Quote"
-  description="See what a factory shed costs in Tamil Nadu for your size, crane, roof and floor. Then get a written quote that names the contractor."
+  description="See what a factory shed costs in Tamil Nadu for your size, crane, roof and floor. Then call or WhatsApp us for a written quote."
 >
   <div class="wrap">
     <div class="intro">
       <h1>Factory shed construction in Tamil Nadu</h1>
       <p>A 5,000 sq ft factory or industrial shed costs about {range(five.low * 5000, five.high * 5000)} at published Chennai rates. That covers the steel frame, roof and walls, put up on site. Foundation and floor are extra. Enter your size for a guide price, then send us your town and start date for a quote.</p>
-      <p>A selected contractor from our network builds your shed, and we stay your point of contact until handover. Your written quote names the contractor before you sign. So if you are looking for a factory construction company for a steel shed, that is who does the building.</p>
+      <p>We are a factory construction company for steel sheds. We build your shed and stay with you from the first call to handover, and your written quote shows what is included before you sign.</p>
     </div>
     <h2 class="sr-h">Shed cost estimator</h2>
     <Estimator />
@@ -42,16 +46,24 @@ const towns = pages.filter((p) => p.kind === 'town');
       <h2 id="talk">Talk to us about your project</h2>
       <div class="actions">
         <a class="btn btn-main" href={site.phoneHref} data-event="call_click">Call {site.phoneDisplay}</a>
-        <a class="btn" href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
-        <a class="btn" href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">Book a 15-minute call</a>
+        <a class="btn" href={whatsappFor('/')} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
       </div>
+    </section>
+
+    <section aria-labelledby="svc">
+      <h2 id="svc">What we do</h2>
+      <ul class="guides">
+        {services.map((s) => (
+          <li><a href={s.url}>{label(s)}</a><p>{s.guide}</p><div class="actions"><Reach to={s.url} label={label(s)} /></div></li>
+        ))}
+      </ul>
     </section>
 
     <section>
       <h2>How it works</h2>
       <ol class="steps">
-        <li><div><h3>We check the job</h3><p>We ask about size, use, land, crane, start date and town, so the contractor has what they need to price it.</p></div></li>
-        <li><div><h3>You hear who would build it</h3><p>We name the contractor first and share your details only after that. If we have no one for your town, we tell you.</p></div></li>
+        <li><div><h3>We check the job</h3><p>We ask about size, use, land, crane, start date and town, so we can price it properly.</p></div></li>
+        <li><div><h3>We visit your site</h3><p>Soil, levels, access, power and lifting space are checked before we price the job.</p></div></li>
         <li><div><h3>You get a written quote</h3><p>The job is priced after a site visit. The call and the quote are free, and you don't have to accept. If you go ahead, you can call us until handover.</p></div></li>
       </ol>
       <p style="margin-top:1.25rem"><a href="/how-it-works/">See each step and who does what</a>.</p>
@@ -82,13 +94,13 @@ const towns = pages.filter((p) => p.kind === 'town');
 
     <section>
       <h2>Factory sheds across Tamil Nadu</h2>
-      <p>Send us your size and start date from any district. We check whether we have a suitable contractor for your town and tell you early. We name the contractor before we share your details.</p>
+      <p>Send us your size and start date from any district. We check the job and tell you early if we can take it on.</p>
       <div class="tablewrap">
         <table class="two">
           <thead><tr><th scope="col">Area</th><th scope="col">Industrial towns</th></tr></thead>
           <tbody>
             {regions.map(([area, list]) => (
-              <tr><th scope="row">{area}</th><td>{list.map((t) => (confirmed(t) ? `${t} (contractor confirmed)` : t)).join(', ')}</td></tr>
+              <tr><th scope="row">{area}</th><td>{list.join(', ')}</td></tr>
             ))}
           </tbody>
         </table>
@@ -115,9 +127,9 @@ const towns = pages.filter((p) => p.kind === 'town');
     <section class="split">
       <h2>Questions owners ask</h2>
       <div class="qa">
-        <div><h3>Do you build the shed?</h3><p>A contractor from our network builds it. We choose the contractor, name them in your written quote and stay your point of contact until handover. We are not a manufacturer.</p></div>
+        <div><h3>Do you build the shed?</h3><p>Yes. We visit the site, give you a written quote, build the shed and hand it over. We are not a steel manufacturer.</p></div>
         <div><h3>Will extras be added to the price later?</h3><p>They can be, if the first quote leaves things out. Foundation, floor, crane, electrical work, approvals and GST are the ones to check. Get each one written as included or not included before you pay an advance.</p></div>
-        <div><h3>Which parts of Tamil Nadu do you cover?</h3><p>You can send an enquiry from anywhere in Tamil Nadu. Our contractor for Hosur is confirmed. For other towns, we tell you early whether we have a suitable one.</p></div>
+        <div><h3>Which parts of Tamil Nadu do you cover?</h3><p>You can send an enquiry from anywhere in Tamil Nadu. Our office is in Hosur, and we tell you early if we can take on your job.</p></div>
         <div><h3>What should I have ready before I call?</h3><p>A rough width, length and height, what you will make, the town or industrial park, whether you own the plot, the crane capacity if you need one, and when you want to start. Rough numbers are fine.</p></div>
       </div>
     </section>

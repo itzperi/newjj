@@ -1,21 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import Enquiry from '../components/Enquiry.astro';
-import { contractors, site } from '../config/site';
-const c = contractors.hosur!;
+import { site } from '../config/site';
+import { whatsappFor } from '../config/pages';
 ---
 <Base path="/how-it-works/" name="How it works" title="How Hosur Shed Works Handles Your Shed Project"
-  description="Send your size, a contractor from our network quotes and builds, and we stay your point of contact until handover. See who does what and how we are paid.">
+  description="Call or WhatsApp us with your size. We visit the site, give a written quote, build the shed and hand it over. See who does what at each step.">
   <div class="wrap">
     <div class="intro"><h1>How Hosur Shed Works handles your project</h1>
-      <p>We take on factory shed projects across Tamil Nadu. A selected contractor from our network builds each shed. We stay your point of contact until handover. The contractor's name is in your written quote, so you know who will be on your site before you sign.</p></div>
+      <p>We build factory sheds across Tamil Nadu and handle each project from the first call to handover. Your written quote shows the scope, price and terms, so you know what you get before you sign.</p></div>
     <section class="body"><h2>What happens after you contact us?</h2>
       <ol>
         <li><strong>We check the job.</strong> We ask about size, use, town, land, crane and start date.</li>
-        <li><strong>You hear who would build it.</strong> We name the contractor before we share your details with them. If we have nobody for your town or size, we say so.</li>
+        <li><strong>We confirm we can take it.</strong> If your town or size is outside what we do, we say so early.</li>
         <li><strong>The site is visited.</strong> Soil, levels, access, power and lifting space are checked.</li>
-        <li><strong>You get a written quote.</strong> It names the contractor and the party you sign the contract with. It also lists what is included and what isn't.</li>
-        <li><strong>The shed is built.</strong> The contractor runs the site. You can call us about progress, changes or a problem.</li>
+        <li><strong>You get a written quote.</strong> It names the party you sign the contract with. It also lists what is included and what isn't.</li>
+        <li><strong>The shed is built.</strong> We run the site. You can call us about progress, changes or a problem.</li>
         <li><strong>Handover.</strong> You walk the shed, list what needs fixing, and collect the drawings and warranty papers.</li>
       </ol></section>
     <section class="body"><h2>Who does what?</h2>
@@ -23,27 +23,14 @@ const c = contractors.hosur!;
         <thead><tr><th scope="col">Who</th><th scope="col">Their part</th></tr></thead>
         <tbody>
           <tr><th scope="row">You</th><td>Give the size, use and machine details, arrange land papers and approvals, approve drawings, pay by stage</td></tr>
-          <tr><th scope="row">Hosur Shed Works</th><td>Check the enquiry, choose the contractor, arrange the visit and quote, stay your contact until handover</td></tr>
-          <tr><th scope="row">The contractor</th><td>Quote, build, keep the site safe, fix defects and give the warranty stated in the quote</td></tr>
+          <tr><th scope="row">Hosur Shed Works</th><td>Check the job, visit the site, quote, build, keep the site safe, fix defects and give the warranty stated in the quote</td></tr>
           <tr><th scope="row">The design engineer</th><td>Design the frame and footings and sign the drawings</td></tr>
         </tbody>
       </table></div></section>
-    <section class="body"><h2>How do we choose contractors?</h2>
-      <p>Before a contractor joins the network, we ask for:</p>
-      <ul>
-        <li>Finished sheds of a similar size, with owners we can call</li>
-        <li>The name of the engineer who designs and signs their work</li>
-        <li>Their GST registration and business address</li>
-        <li>The towns, sizes and services they take on</li>
-        <li>A written quote that shows what is and isn't included</li>
-      </ul>
-      <p>These checks lower your risk, but they don't guarantee the work. Visit a finished shed and speak to its owner yourself before you sign.</p></section>
-    <section class="body"><h2>Do we have a link with any contractor?</h2>
-      <p>Yes, one. {c.name}, our contractor for Hosur, has the same owner as {site.name}. So when you get its quote, compare it with others.</p></section>
-    <section class="body"><h2>How are we paid?</h2>
-      <p>Enquiries, calls and quotes are free for you. We earn only from projects that go ahead, so we are not a neutral adviser on price. Use our <a href="/shed-quote-checklist/">contractor and quote checklist</a> on our quote too.</p></section>
+    <section class="body"><h2>What does it cost to ask?</h2>
+      <p>Enquiries, calls and quotes are free for you. You pay for building work only under a signed contract. Use our <a href="/shed-quote-checklist/">quote checklist</a> on our quote too.</p></section>
     <section class="body"><h2>What if something goes wrong?</h2>
-      <p>Call or <a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a> with the date and what happened. We will take it up with the contractor. Also write to the party named in your contract, because the contract decides who has to fix it.</p></section>
+      <p>Call or <a href={whatsappFor('/how-it-works/')} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp us</a> with the date and what happened. We will take it up. Also write to the party named in your contract, because the contract decides who has to fix it.</p></section>
   </div>
   <Enquiry />
 </Base>

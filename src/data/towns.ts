@@ -1,6 +1,6 @@
 import type { SourceKey } from './sources.ts';
 
-// One entry per town page. A page goes live only when src/config/site.ts lists a contractor for it.
+// One entry per town page. A page goes live only when src/config/site.ts lists someone for it.
 // Before you release a town, add a finished shed in src/data/projects.ts if there is one, and check every fact again.
 export type Section = { h: string; p?: string[]; ul?: [string, string][]; table?: { head: string[]; rows: string[][]; note: string }; link?: [string, string] };
 export type Town = {
@@ -14,9 +14,9 @@ const book = "From SIPCOT's information handbook, updated August 2023. Ask SIPCO
 export const towns: Record<string, Town> = {
   hosur: {
     place: 'Hosur', towns: 'Hosur, including the SIPCOT Phase I and II area. For Shoolagiri, Bargur and Krishnagiri, ask and we will tell you early if we can take the job',
-    title: 'Factory Shed Construction in Hosur: Cost and Contractor',
-    description: 'Factory shed construction in Hosur for auto, EV and electronics units. See guide costs by size, crane planning, plot checks and who builds the shed.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Hosur, mostly from 5,000 to 50,000 sq ft. A 10,000 sq ft steel shed costs about ₹90 lakh to ₹1.2 crore at published Chennai rates, before foundation and floor. Tell us your machines, crane and plot, and we arrange a site visit and written quote.',
+    title: 'Factory Shed Construction in Hosur: Cost and Quote',
+    description: 'Factory shed construction in Hosur for auto, EV and electronics units. See guide costs by size, crane planning, plot checks and a written quote.',
+    answer: 'Hosur Shed Works builds factory sheds in Hosur, mostly from 5,000 to 50,000 sq ft. A 10,000 sq ft steel shed costs about ₹90 lakh to ₹1.2 crore at published Chennai rates, before foundation and floor. Tell us your machines, crane and plot, and we arrange a site visit and written quote.',
     sizes: [5000, 10000, 20000],
     sections: [
       { h: 'Which factories build in Hosur?', p: [
@@ -42,9 +42,9 @@ export const towns: Record<string, Town> = {
     visit: 'Soil, slope, trailer route, power line and lifting space are checked on your Hosur plot.',
     warehouse: 'Supplier stores and warehouses in Hosur need the same plot checks, plus truck turning space and a floor designed for your racks.',
     peb: 'Many "PEB manufacturers" listed for Hosur are fabricators, dealers or contractors. We are not a manufacturer. Ask any supplier who designs the frame, where the steel is made and who puts it up.',
-    roofing: 'Our Hosur contractor also takes on roof work.', fabrication: 'Our Hosur contractor also takes on steel fabrication.',
+    roofing: 'We also take on roof work in Hosur.', fabrication: 'We also take on steel fabrication in Hosur.',
     questions: [
-      ['Who builds factory sheds in Hosur for you?', 'JVP Builders, a contractor in our network. It has the same owner as this site, so compare its quote with others before you decide.'],
+      ['Who builds factory sheds in Hosur for you?', 'We do. We visit your plot, give a written quote, build the shed and hand it over.'],
       ['When will I get a price?', 'After a call and a site visit. We need your size, height, crane, plot and start date. The ranges on this page are only for planning your budget.'],
       ['Can I build on farm land near Hosur?', 'Not until its approved use allows a factory. Ask DTCP about the land use before you pay for the plot.'],
       ['Does a Bengaluru contractor need to know Tamil Nadu rules?', 'Someone on the team must. Hosur is close to Bengaluru, but approvals come from Tamil Nadu offices.'],
@@ -57,7 +57,7 @@ export const towns: Record<string, Town> = {
     place: 'Krishnagiri', towns: 'Krishnagiri, Bargur and Pochampalli',
     title: 'Factory Shed Construction in Krishnagiri: Plan and Cost',
     description: 'Factory shed construction in Krishnagiri, Bargur and Pochampalli for granite, food processing and storage units, with guide costs and plot checks.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Krishnagiri, Bargur and Pochampalli, mostly from 5,000 to 50,000 sq ft. Granite, food and storage units need very different floors, drains and doors, so start with what you will process. We arrange the site visit, the contractor and a written quote.',
+    answer: 'Hosur Shed Works builds factory sheds in Krishnagiri, Bargur and Pochampalli, mostly from 5,000 to 50,000 sq ft. Granite, food and storage units need very different floors, drains and doors, so start with what you will process. We visit the site, give a written quote and build it.',
     sizes: [5000, 10000, 15000],
     sections: [
       { h: 'What do Krishnagiri factories need from a shed?', p: ['The district export plan lists food processing, granite processing and general engineering among the main sectors here. It also reports about 265 granite quarries. Each kind of work asks for a different building.'], table: { head: ['Your work', 'Plan the shed around'], rows: [['Granite cutting and polishing', 'Slab weight and lifting, water and slurry drains, a floor that stands constant wetting'], ['Mango pulp and other food', 'Washable walls and floors, falls to drains, steam and heat outlets, separate raw and packed areas'], ['Storage', 'Clear height for stacks, truck turning, a dry floor and few inside columns'], ['General engineering', 'Machine footings, crane allowance and a straight material path']], note: 'Our planning notes. Your process engineer should confirm them for your machines.' } },
@@ -68,8 +68,8 @@ export const towns: Record<string, Town> = {
     visit: 'Rock, levels, water supply, drain outlets and the trailer route are checked on your plot.',
     warehouse: 'Storage units near the highway need clear height, truck turning space and a dry floor above the outside ground level.',
     peb: 'A PEB frame suits wide granite and storage bays. Compare suppliers on design, steel weight and paint system, not only the rate.',
-    roofing: 'Our contractor here also takes on roof work.', fabrication: 'Our contractor here also takes on steel fabrication.',
-    questions: [['Do you build in Bargur and Pochampalli?', 'You can send an enquiry for both. We confirm the contractor before we share your details.'], ['Can a granite unit use an open-sided shed?', 'Sometimes, if noise, dust and rain allow it. Ask your pollution consultant first, because an open side makes both harder to control.'], ['Can I start with one bay?', 'Yes. Have the end frame designed for the next bay, and keep that side free of tanks and transformers.']],
+    roofing: 'We also take on roof work.', fabrication: 'We also take on steel fabrication.',
+    questions: [['Do you build in Bargur and Pochampalli?', 'You can send an enquiry for both. We tell you early if we can take the job.'], ['Can a granite unit use an open-sided shed?', 'Sometimes, if noise, dust and rain allow it. Ask your pollution consultant first, because an open side makes both harder to control.'], ['Can I start with one bay?', 'Yes. Have the end frame designed for the next bay, and keep that side free of tanks and transformers.']],
     from: ['krishnagiriPlan', 'sipcotBook', 'sipcotSoon', 'deepika'],
     related: ['/factory-shed-construction-hosur/', '/factory-shed-construction-shoolagiri/', '/warehouse-construction/', '/factory-shed-cost-tamil-nadu/'],
   },
@@ -78,7 +78,7 @@ export const towns: Record<string, Town> = {
     place: 'Shoolagiri', towns: 'Shoolagiri, including the SIPCOT industrial park',
     title: 'Factory Shed Construction in Shoolagiri: First Factory',
     description: 'Building your first factory shed on a Shoolagiri plot? Plan levels, access, power and phased bays, and see guide costs before you ask for a quote.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Shoolagiri, mostly for owners building a first factory on a new plot. Sort out levels, road access, drainage and power before the steel is ordered. You can build the first bays now and add more later, if the design allows for it from the start.',
+    answer: 'Hosur Shed Works builds factory sheds in Shoolagiri, mostly for owners building a first factory on a new plot. Sort out levels, road access, drainage and power before the steel is ordered. You can build the first bays now and add more later, if the design allows for it from the start.',
     sizes: [5000, 10000, 20000],
     sections: [
       { h: 'What is different about a new plot?', p: ['An old estate already has roads, drains, power and neighbours to learn from. On newly opened land you may be the first to dig. That makes the first month of checks worth more than a quick price.'], ul: [['Levels', 'Survey the whole plot, not just the shed area. Set the floor level against the road and the storm drain.'], ['Cut and fill', 'Ask for the cost as its own line. Footings on fill need the engineer\'s decision after a soil test.'], ['Access', 'Check that a long trailer can reach the gate during construction, not only after the park road is finished.'], ['Construction power and water', 'Agree who arranges both. A generator and tankers cost money every day.'], ['Permanent power', 'Apply early with your real load. The building can be ready before the supply is.']] },
@@ -89,8 +89,8 @@ export const towns: Record<string, Town> = {
     visit: 'Levels, fill, drain outlets, the trailer route and the nearest power line are checked on your plot.',
     warehouse: 'A warehouse on a new plot needs its yard and gate levels fixed together with the dock height.',
     peb: 'PEB suits phased building because bays repeat. Ask each supplier to show the later bays on the first drawing.',
-    roofing: 'Our contractor here also takes on roof work.', fabrication: 'Our contractor here also takes on steel fabrication.',
-    questions: [['Who can build a shed on a new Shoolagiri SIPCOT plot?', 'Any contractor you choose, once your approvals are in place. We suggest one from our network and name them before you share details with them.'], ['Can I order steel before the soil test?', 'It is a risk. The soil decides the footings, and the footings fix the bolt positions and floor level.'], ['How far ahead should I ask for a price?', 'As soon as you have the plot drawing. A guide price helps your loan and layout, and the firm quote follows the site visit.']],
+    roofing: 'We also take on roof work.', fabrication: 'We also take on steel fabrication.',
+    questions: [['Who can build a shed on a new Shoolagiri SIPCOT plot?', 'We can, once your approvals are in place. We check the plot first and quote in writing.'], ['Can I order steel before the soil test?', 'It is a risk. The soil decides the footings, and the footings fix the bolt positions and floor level.'], ['How far ahead should I ask for a price?', 'As soon as you have the plot drawing. A guide price helps your loan and layout, and the firm quote follows the site visit.']],
     from: ['sipcotBook', 'sipcotSoon', 'sipcotOrder', 'deepika'],
     related: ['/shed-on-new-sipcot-plot/', '/factory-shed-construction-hosur/', '/factory-shed-cost-tamil-nadu/', '/factory-shed-construction-krishnagiri/'],
   },
@@ -99,7 +99,7 @@ export const towns: Record<string, Town> = {
     place: 'Ranipet', towns: 'Ranipet and Vellore',
     title: 'Factory Shed Construction in Ranipet and Vellore',
     description: 'Factory shed construction in Ranipet and Vellore for leather and engineering units: rust protection, ventilation, drains and effluent layout, with costs.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Ranipet and Vellore for leather, chemical and engineering units. Wet and chemical work attacks steel, so plan paint, airflow, drains and effluent tanks together with the frame. Engineering units should fix the crane and machine footings first. We arrange the contractor, visit and written quote.',
+    answer: 'Hosur Shed Works builds factory sheds in Ranipet and Vellore for leather, chemical and engineering units. Wet and chemical work attacks steel, so plan paint, airflow, drains and effluent tanks together with the frame. Engineering units should fix the crane and machine footings first. We visit, quote in writing and build.',
     sizes: [5000, 10000, 20000],
     sections: [
       { h: 'What is made in Ranipet?', p: ["The district website describes a strong industrial base in leather, chemicals, engineering and automobile components. The district export plan names SIPCOT Ranipet as an engineering cluster and says engineering units in the area mainly serve BHEL.", 'These two groups, leather and engineering, need almost opposite sheds.'] },
@@ -112,8 +112,8 @@ export const towns: Record<string, Town> = {
     visit: 'Soil, old drains, chemical residue on reused land, the effluent outlet and access are checked on your plot.',
     warehouse: 'Finished leather needs a dry store away from the wet end. Raw hide and chemical stores need their own floors and airflow.',
     peb: 'PEB frames use thinner steel sections than heavy conventional frames, so the paint system matters more in a wet shed. Ask every supplier for it in writing.',
-    roofing: 'Our contractor here also takes on roof work, including rusted sheets.', fabrication: 'Our contractor here also takes on steel fabrication.',
-    questions: [['Which contractor builds leather-unit sheds in Ranipet?', 'Ask to see a wet-process shed that is at least three years old, because rust shows with time. We name our contractor in your quote.'], ['Is concrete better than steel for a tannery?', 'It can be for the wet end. Some units use concrete columns there and a steel roof above. Ask the engineer to price both.'], ['Do you cover Vellore?', 'You can send an enquiry for Vellore. We confirm the contractor before we share your details.']],
+    roofing: 'We also take on roof work, including rusted sheets.', fabrication: 'We also take on steel fabrication.',
+    questions: [['Which contractor builds leather-unit sheds in Ranipet?', 'Ask to see a wet-process shed that is at least three years old, because rust shows with time. We also quote in writing.'], ['Is concrete better than steel for a tannery?', 'It can be for the wet end. Some units use concrete columns there and a steel roof above. Ask the engineer to price both.'], ['Do you cover Vellore?', 'You can send an enquiry for Vellore. We tell you early if we can take the job.']],
     from: ['ranipetSite', 'ranipetPlan', 'sipcotBook', 'tnpcb', 'deepika'],
     related: ['/factory-shed-cost-tamil-nadu/', '/peb-shed-construction/', '/shed-quote-checklist/', '/industrial-roofing/'],
   },
@@ -122,7 +122,7 @@ export const towns: Record<string, Town> = {
     place: 'Perundurai', towns: 'Perundurai and Erode',
     title: 'Factory Shed Construction in Perundurai and Erode',
     description: 'Factory shed construction in Perundurai and Erode for textile and processing units: heat, humidity, wide bays and drains, with guide costs by size.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Perundurai and Erode, mainly for textile and processing units. Looms and stitching lines need wide bays and even light. Dyeing and finishing need steam outlets, drains and rust protection. We arrange the site visit, the contractor and a written quote for your process.',
+    answer: 'Hosur Shed Works builds factory sheds in Perundurai and Erode, mainly for textile and processing units. Looms and stitching lines need wide bays and even light. Dyeing and finishing need steam outlets, drains and rust protection. We visit the site, quote in writing and build for your process.',
     sizes: [10000, 20000, 30000],
     sections: [
       { h: 'What is made around Perundurai?', p: ['Textiles lead. The Erode district export plan lists textiles as the main activity at SIPCOT Perundurai, which it says has 299 plots, all allotted. It also shows SIPCOT Ingur with 27 plots, again for textiles, and lists food processing and engineering at Perundurai.', 'Because the plan shows the Perundurai plots as allotted, much of the work here is likely to be extension, rebuilding or a plot bought from another holder. Ask SIPCOT what is free today.'] },
@@ -134,8 +134,8 @@ export const towns: Record<string, Town> = {
     visit: 'Soil, drain outlets, boiler position, power supply and trailer access are checked on your plot.',
     warehouse: 'Yarn and fabric stores need a dry floor, clear stacking height and distance from boilers and dyeing.',
     peb: 'PEB suits wide loom halls. Ask each supplier to show duct, light and cable loads on the design, because they hang from the roof steel.',
-    roofing: 'Our contractor here also takes on roof work.', fabrication: 'Our contractor here also takes on steel fabrication.',
-    questions: [['Who builds textile sheds in Perundurai or Erode?', 'Ask any contractor for a textile shed you can visit during a working shift. We name ours in your quote.'], ['Can you extend a mill without stopping it?', 'Often most of it can keep running. New bays go up outside the old end wall, which is opened last. Dust and lint control must be planned.'], ['Do you cover Erode town?', 'You can send an enquiry for Erode. We confirm the contractor before we share your details.']],
+    roofing: 'We also take on roof work.', fabrication: 'We also take on steel fabrication.',
+    questions: [['Who builds textile sheds in Perundurai or Erode?', 'We do. Before you choose anyone, ask to visit a textile shed during a working shift.'], ['Can you extend a mill without stopping it?', 'Often most of it can keep running. New bays go up outside the old end wall, which is opened last. Dust and lint control must be planned.'], ['Do you cover Erode town?', 'You can send an enquiry for Erode. We tell you early if we can take the job.']],
     from: ['erodePlan', 'sipcotBook', 'deepika'],
     related: ['/textile-garment-factory-shed/', '/factory-shed-extension/', '/factory-shed-cost-tamil-nadu/', '/warehouse-construction/'],
   },
@@ -144,7 +144,7 @@ export const towns: Record<string, Town> = {
     place: 'Coimbatore', towns: 'Coimbatore',
     title: 'Factory Shed Construction in Coimbatore for Workshops',
     description: 'Factory shed construction in Coimbatore for foundries, pump makers and engineering workshops: heat, dust, crane loads and guide costs by shed size.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Coimbatore for foundries, pump makers and engineering workshops. Fix the furnace, crane and dust collection before the frame, because they decide the height, roof vents and footings. We arrange the contractor and site visit, and you get a written quote with each item shown.',
+    answer: 'Hosur Shed Works builds factory sheds in Coimbatore for foundries, pump makers and engineering workshops. Fix the furnace, crane and dust collection before the frame, because they decide the height, roof vents and footings. We visit the site, give a written quote with each item shown, and build it.',
     sizes: [5000, 10000, 20000],
     sections: [
       { h: 'Why are Coimbatore sheds different?', p: ['Metal work comes first here. A Bureau of Energy Efficiency study of the Coimbatore foundry cluster counted about 410 small units, and the district export plan says the city makes a large share of India\'s motors and pumps. Those trades bring heat, sand, vibration and heavy lifting into fairly small buildings.'] },
@@ -155,8 +155,8 @@ export const towns: Record<string, Town> = {
     visit: 'Soil, neighbours, power load, crane standing area and truck hours are checked on your plot.',
     warehouse: 'Pump and motor stores need strong floors, because castings are heavy even in low stacks.',
     peb: 'Coimbatore has many PEB makers and dealers, so you will get several prices. Send all of them the same crane, vent and duct loads. If not, the prices cannot be compared.',
-    roofing: 'Our contractor here also takes on roof work.', fabrication: 'Our contractor here also takes on steel fabrication.',
-    questions: [['Which contractors build foundry sheds in Coimbatore?', 'Ask for a foundry shed they finished, and speak to its owner about heat and dust in summer. We name our contractor in your quote.'], ['Can one shed hold melting and machining?', 'It can, but keep them in separate bays with a wall between. Dust and heat shorten the life of machine tools.'], ['Do you have a Coimbatore office?', 'No. Our only office is in Hosur. The contractor we name for your job works in your area.']],
+    roofing: 'We also take on roof work.', fabrication: 'We also take on steel fabrication.',
+    questions: [['Which contractors build foundry sheds in Coimbatore?', 'Ask for a foundry shed they finished, and speak to its owner about heat and dust in summer. We also quote in writing.'], ['Can one shed hold melting and machining?', 'It can, but keep them in separate bays with a wall between. Dust and heat shorten the life of machine tools.'], ['Do you have a Coimbatore office?', 'No. Our only office is in Hosur. We come to your site for the visit.']],
     from: ['bee', 'coimbatorePlan', 'tnpcb', 'deepika'],
     related: ['/foundry-workshop-shed/', '/factory-shed-with-crane/', '/factory-shed-cost-tamil-nadu/', '/shed-quote-checklist/'],
   },
@@ -165,7 +165,7 @@ export const towns: Record<string, Town> = {
     place: 'Sriperumbudur', towns: 'Sriperumbudur, Oragadam and Kanchipuram',
     title: 'Factory Shed Construction in Sriperumbudur, Oragadam',
     description: 'Factory shed construction in Sriperumbudur, Oragadam and Kanchipuram for auto and electronics suppliers: crane sheds and extensions during production.',
-    answer: 'Hosur Shed Works takes on factory shed construction in Sriperumbudur, Oragadam and Kanchipuram, mainly for auto and electronics suppliers. Many jobs here are extensions beside a running line, so the plan for dust, lifting and shutdown hours matters as much as the steel. We arrange the contractor, site visit and written quote.',
+    answer: 'Hosur Shed Works builds factory sheds in Sriperumbudur, Oragadam and Kanchipuram, mainly for auto and electronics suppliers. Many jobs here are extensions beside a running line, so the plan for dust, lifting and shutdown hours matters as much as the steel. We visit the site, quote in writing and build.',
     sizes: [10000, 20000, 50000],
     sections: [
       { h: 'Which industrial parks are here?', table: { head: ['SIPCOT park', 'Extent'], rows: [['Sriperumbudur Phase I, II and III, including the SEZ', '2,185 acres'], ['Oragadam Phase I, including the SEZ', '3,074 acres'], ['Irungattukottai', '1,844 acres'], ['Vallam-Vadagal Phase I and II', '1,456 acres'], ['Pillaipakkam', '1,131 acres']], note: book }, p: ['The Kanchipuram district export plan names Hyundai at Sriperumbudur. Large plants like this need suppliers nearby, and supplier sheds usually have to grow in steps as orders arrive.'] },
@@ -177,8 +177,8 @@ export const towns: Record<string, Town> = {
     visit: 'The old frame, gutters, floor levels, lifting space and your shift timings are checked on site.',
     warehouse: 'Supplier warehouses here depend on dock count and truck waiting space. Work both out for your busiest hour.',
     peb: 'For an extension, a PEB supplier needs the old drawings or a site measurement first. Be careful with any price given without either.',
-    roofing: 'Our contractor here also takes on roof work.', fabrication: 'Our contractor here also takes on steel fabrication.',
-    questions: [['Who extends factory sheds in Sriperumbudur?', 'Ask any contractor for an extension they finished beside a running line. We name ours in your quote.'], ['How long will my line stop?', 'It depends on the joint, the crane and your services. Ask for the exact shutdown hours in the written plan.'], ['Do you have a Chennai office?', 'No. Our only office is in Hosur.']],
+    roofing: 'We also take on roof work.', fabrication: 'We also take on steel fabrication.',
+    questions: [['Who extends factory sheds in Sriperumbudur?', 'We do. Before you choose anyone, ask to see an extension finished beside a running line.'], ['How long will my line stop?', 'It depends on the joint, the crane and your services. Ask for the exact shutdown hours in the written plan.'], ['Do you have a Chennai office?', 'No. Our only office is in Hosur.']],
     from: ['sipcotBook', 'kanchiPlan', 'deepika'],
     related: ['/factory-shed-extension/', '/factory-shed-with-crane/', '/factory-shed-cost-tamil-nadu/', '/warehouse-construction/'],
   },

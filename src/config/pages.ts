@@ -47,3 +47,26 @@ export const allPages: Page[] = rows.map(({ needs: _, ...r }, i) => ({ ...r, upd
 export const pages = allPages.filter((p) => previewing || p.holds.length === 0);
 export const livePages = allPages.filter((p) => p.holds.length === 0);
 export const has = (url: string) => pages.some((p) => p.url === url);
+
+const DETAILS = 'Size:\nUse:\nTown:\nStart date:';
+const SHED = 'Size:\nUse:\nTown:\nLand (own / buying / not yet):\nCrane needed:\nStart date:';
+/** [what they want, details to fill in] */
+const ASKS: Record<string, [string, string]> = {
+  '/factory-shed-cost-tamil-nadu/': ['a factory shed price', SHED],
+  '/shed-cost-calculator/': ['a factory shed price', SHED],
+  '/peb-shed-construction/': ['a PEB shed', SHED],
+  '/warehouse-construction/': ['a warehouse', 'Size:\nGoods stored:\nTown:\nClear height:\nDock doors:\nStart date:'],
+  '/textile-garment-factory-shed/': ['a textile or garment factory shed', 'Size:\nProcess (weaving / dyeing / stitching):\nTown:\nStart date:'],
+  '/factory-shed-with-crane/': ['a factory shed with a crane', 'Size:\nCrane capacity:\nHook height:\nTown:\nStart date:'],
+  '/factory-shed-extension/': ['a factory shed extension', 'Present shed size:\nExtra area needed:\nTown:\nStart date:'],
+  '/foundry-workshop-shed/': ['a foundry or workshop shed', SHED],
+  '/industrial-roofing/': ['industrial roofing work', 'Roof area:\nNew roof or repair:\nTown:\nStart date:'],
+  '/shed-on-new-sipcot-plot/': ['a shed on a new SIPCOT plot', SHED],
+  '/build-warehouse-from-abroad/': ['a warehouse, and I live abroad', DETAILS],
+};
+/** The wa.me link for a page, with a message that matches its service or town. */
+export function whatsappFor(path: string): string {
+  const town = allPages.find((p) => p.url === path && p.town)?.name;
+  const [want, details] = ASKS[path] ?? [town ? `a factory shed in ${town}` : 'a factory or warehouse shed', town ? SHED.replace('Town:\n', '') : SHED];
+  return `${site.whatsappBase}?text=${encodeURIComponent(`Hi ${site.name}, I need a quote for ${want}.\n${details}`)}`;
+}

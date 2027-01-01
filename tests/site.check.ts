@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { sitemap } from '../src/lib/sitemap.ts';
-import { allPages, livePages } from '../src/config/pages.ts';
-import { contractors, site } from '../src/config/site.ts';
+import { allPages, livePages, whatsappFor } from '../src/config/pages.ts';
+import { site } from '../src/config/site.ts';
 import { projects } from '../src/data/projects.ts';
 
 const DIST = process.env.DIST ?? 'dist';
@@ -100,19 +100,26 @@ test('brand, address and who builds are clear on every page', () => each((h, u) 
   // The website name never stands in for the business: every page links the two in its header and footer.
   assert.equal(t.match(/Factory Shed Quote by Hosur Shed Works/g)?.length, 2, u);
   assert.doesNotMatch(h, /Knice Tower|575\/A5/, u);
-  assert.doesNotMatch(t, /our own company|we build (it|in|sheds)|we manufacture|we are a (leading|PEB)/i, u);
-  assert.doesNotMatch(t, /independent (contractor|network|advis)/i, u);
+  assert.doesNotMatch(t, /we manufacture|we are a (leading|PEB)/i, u);
+  assert.doesNotMatch(t, /(our|a|selected) contractor from|in our network|our network|our contractor|JVP Builders/i, u);
 }));
-test('the shared owner is stated wherever JVP Builders is named', () => each((h, u) => {
-  const t = text(h);
-  if (/JVP Builders/.test(t)) assert.match(t, /same owner|also owns/, u);
+test('every page offers Call and WhatsApp, and no calendar booking', () => each((h, u) => {
+  assert.doesNotMatch(h, /cal\.com|booking_click|15-minute/i, u);
+  const bar = h.match(/<nav class="bar"[\s\S]*?<\/nav>/)![0];
+  assert.ok(bar.includes(site.phoneHref) && bar.includes(site.whatsappBase), u);
+  assert.ok(h.split('<main')[1].split('</main>')[0].includes(site.phoneHref) || u === '/404/', u);
 }));
-test('town pages: contractor named, local text not copied between towns', () => {
+test('the WhatsApp message matches the page', () => {
+  const msg = (u: string) => decodeURIComponent(whatsappFor(u).split('?text=')[1]);
+  assert.match(msg('/warehouse-construction/'), /quote for a warehouse\./);
+  assert.match(msg('/peb-shed-construction/'), /quote for a PEB shed\./);
+  assert.match(msg('/factory-shed-construction-hosur/'), /in Hosur\./);
+  each((h, u) => assert.ok(h.includes(whatsappFor(u).replace(/'/g, '&#39;')) || h.includes(whatsappFor(u)), u));
+});
+test('town pages: local text not copied between towns', () => {
   const seen = new Map<string, string>();
   for (const p of expected.filter((x) => x.town)) {
     const h = pages.get(p.url)!;
-    const c = contractors[p.town!];
-    if (c) assert.ok(text(h).includes(c.name), p.url);
     // The enquiry form is the same on every page by design, so it is left out of the comparison.
     const main = h.match(/<main[\s\S]*?<\/main>/)![0].split('id="enquiry"')[0];
     const paras = [...main.matchAll(/<(p|li|td|dd)[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2]).trim()).filter((x) => x.split(' ').length > 14);

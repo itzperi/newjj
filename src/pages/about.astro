@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Enquiry from '../components/Enquiry.astro';
 import Facts from '../components/Facts.astro';
-import { contractors, site } from '../config/site';
-const c = contractors.hosur!;
+import { site } from '../config/site';
 ---
 <Base path="/about/" name="About us" title="About Hosur Shed Works: Factory Sheds in Tamil Nadu"
   description="Who runs Hosur Shed Works, where we are in Hosur, which factory shed projects we take on in Tamil Nadu, and how we check prices and facts on this site.">
@@ -13,16 +12,16 @@ const c = contractors.hosur!;
       <p>We work with owners of small and medium factories who have land, or are about to get it, and want to start building soon.</p></div>
     <Facts service="Factory sheds, PEB sheds and warehouses" />
     <section class="body"><h2>Who runs it?</h2>
-      <p>{site.brand} is the website of {site.name}, and {site.legalOwner} runs it. {site.legalOwner} also owns {c.name}, the contractor in our network for Hosur. We tell you this so you can weigh its quote fairly.</p>
-      <p>We are not a PEB manufacturer, and our own staff do not build the sheds. <a href="/how-it-works/">See how a project runs</a>.</p></section>
+      <p>{site.brand} is the website of {site.name}, and {site.legalOwner} runs it.</p>
+      <p>We handle the whole job, from site visit to handover. <a href="/how-it-works/">See how a project runs</a>.</p></section>
     <section class="body"><h2>Where are we?</h2>
-      <p>Our only office is at {site.address}. Please call before you visit. We have no branch offices, so a contractor's address is never shown as ours.</p></section>
+      <p>Our only office is at {site.address}. Please call before you visit. We have no branch offices.</p></section>
     <section class="body"><h2>How do we check what we publish?</h2>
       <ul>
         <li>Prices come from published rates, and each one names its source and the date we checked it.</li>
         <li>We don't show a project until its owner agrees and we have real photos.</li>
         <li>Pages on structure and approvals stay off this site until a licensed engineer has read them.</li>
-        <li>A town page goes up only when we have a contractor for that town.</li>
+        <li>A town page goes up only when we are ready to take on work there.</li>
       </ul>
       <p>Found a mistake? <a href="/contact/">Tell us</a> and we will correct it.</p></section>
   </div>

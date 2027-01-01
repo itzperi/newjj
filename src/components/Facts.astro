@@ -1,15 +1,14 @@
 ---
-import { contractors, site } from '../config/site';
-const { service, towns, town, included } = Astro.props as { service: string; towns?: string; town?: string; included?: string };
-const c = town ? contractors[town] : undefined;
+import { site } from '../config/site';
+const { service, towns, included } = Astro.props as { service: string; towns?: string; town?: string; included?: string };
 ---
 <section class="facts" aria-labelledby="facts-h">
   <h2 id="facts-h">Key facts</h2>
   <dl>
     <div><dt>Service</dt><dd>{service}</dd></div>
-    <div><dt>Where</dt><dd>{towns ?? 'Enquiries from across Tamil Nadu. Our contractor for Hosur is confirmed. For other towns, we tell you early if we have one'}</dd></div>
+    <div><dt>Where</dt><dd>{towns ?? 'Across Tamil Nadu, from our office in Hosur'}</dd></div>
     <div><dt>Size range</dt><dd>Best suited to 5,000 to 50,000 sq ft</dd></div>
     <div><dt>In our guide prices</dt><dd>{included ?? 'Steel frame, roof and wall sheets, put up on site. Foundation, floor and the crane are extra'}</dd></div>
-    <div><dt>Who builds</dt><dd>{c ? `${c.name}, a contractor in our network. ` : 'A selected contractor from our network. '}{site.name} stays your point of contact until handover</dd></div>
+    <div><dt>Who builds</dt><dd>{site.name}, from site visit to handover</dd></div>
   </dl>
 </section>

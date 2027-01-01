@@ -1,6 +1,6 @@
 # Hosur Shed Works
 
-Website for factoryshedquote.com. Hosur Shed Works takes on the project, a contractor from its network builds the shed, and Hosur Shed Works stays the contact until handover. Built with Astro, hosted on Vercel.
+Website for factoryshedquote.com. Hosur Shed Works builds factory and warehouse sheds and handles each project to handover. Visitors reach it by Call or WhatsApp only. Built with Astro, hosted on Vercel.
 
 **12 pages are live. 14 more are written but held back** until an engineer or a contractor is confirmed. The plans are in `docs`, which stays on the owner's computer.
 
@@ -38,13 +38,13 @@ In **Settings**, then **Domains**, make `factoryshedquote.com` the main domain a
 
 ## 3. Enquiries (WhatsApp)
 
-The form checks the answers, then opens WhatsApp with them written out. **The buyer must press Send in WhatsApp.** Nothing is stored on the website, and no key or account is needed. The number is `whatsappBase` and `whatsappHref` in `src/config/site.ts`.
+The form checks the answers, then opens WhatsApp with them written out. **The buyer must press Send in WhatsApp.** Nothing is stored on the website, and no key or account is needed. The number is `whatsappBase` in `src/config/site.ts`; each page's WhatsApp message is in `src/config/pages.ts`.
 
 `functions/api/lead.ts` is the earlier Cloudflare version that saved and emailed enquiries. The site does not use it now.
 
 ## 4. Test after each change
 
-- On a phone, tap Call, WhatsApp, Calendar and Get quote.
+- On a phone, tap Call, WhatsApp and Get quote.
 - Fill the form and check the message that WhatsApp opens.
 
 ## 5. Google Search Console

@@ -37,9 +37,7 @@ const pebUrl = '/peb-shed-construction/', whUrl = '/warehouse-construction/', ro
   ))}
   <section class="body">
     <h2>Who builds the shed?</h2>
-    {c ? <p>{c.name} builds our {t.place} projects as a contractor in our network. {site.name} stays your point of contact until handover, and your written quote names {c.name}.</p> : <p>We name the contractor before we share your details, and again in your written quote.</p>}
-    {c?.ownCount && <p>By its own count, {c.name} has {c.ownCount}. Ask to visit a finished one and speak to its owner.</p>}
-    {c?.sameOwner && <p>{c.name} and {site.name} have the same owner. So compare the quote with others, using our <a href="/shed-quote-checklist/">contractor and quote checklist</a>.</p>}
+    <p>{site.name} builds your {t.place} shed and stays with you from the first call to handover. Your written quote shows what is included before you sign.</p>
   </section>
   <section class="body">
     <h2>Other shed work in {t.place}</h2>

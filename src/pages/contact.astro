@@ -2,16 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Enquiry from '../components/Enquiry.astro';
 import { site } from '../config/site';
+import { whatsappFor } from '../config/pages';
 ---
-<Base path="/contact/" name="Contact" title="Contact Hosur Shed Works: Call, WhatsApp or Book a Call"
-  description="Call, WhatsApp or book a 15-minute call about a factory shed or warehouse in Tamil Nadu. Or send the form with your size, use, town, land and start date.">
+<Base path="/contact/" name="Contact" title="Contact Hosur Shed Works: Call or WhatsApp Us Today"
+  description="Call or WhatsApp Hosur Shed Works about a factory shed or warehouse in Tamil Nadu. Or send the form with your size, use, town, land and start date.">
   <div class="wrap">
     <div class="intro"><h1>Talk to us about your shed</h1>
-      <p>Calling is quickest. Have your rough size, what you will make, your town and your start date ready. If you don't know them yet, a 15-minute call can help you work them out.</p></div>
+      <p>Calling is quickest. Have your rough size, what you will make, your town and your start date ready. If you don't know them yet, call us and we will work them out with you.</p></div>
     <div class="actions">
       <a class="btn btn-main" href={site.phoneHref} data-event="call_click">Call {site.phoneDisplay}</a>
-      <a class="btn" href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
-      <a class="btn" href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">Book a 15-minute call</a>
+      <a class="btn" href={whatsappFor('/contact/')} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a>
     </div>
     <p style="margin-top:1.25rem">{site.name}, {site.address}. Please call before you visit.</p>
   </div>

@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import Enquiry from '../components/Enquiry.astro';
+import Reach from '../components/Reach.astro';
 import Facts from '../components/Facts.astro';
 import Process from '../components/Process.astro';
 import Projects from '../components/Projects.astro';
@@ -33,10 +34,10 @@ const updated = new Date(`${self.updated}T00:00:00Z`).toLocaleDateString('en-IN'
     <div class="intro">
       <h1>{p.h1}</h1>
       <p class="answer" set:text={p.answer} />
-      <p>{p.proof ?? 'A selected contractor from our network builds your shed. Your written quote names that contractor, and we stay your point of contact until handover.'}</p>
+      <p>{p.proof ?? 'We build your shed and stay with you from the first call to handover. Your written quote shows what is included before you sign.'}</p>
       <div class="actions">
-        <a class="btn btn-main" href="#enquiry">Get a quote</a>
-        <a class="btn" href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp your size</a>
+        <Reach />
+        <a class="btn" href="#enquiry">Get a quote</a>
       </div>
     </div>
     {p.service && <Facts service={p.service} towns={p.towns} town={self.town} />}

@@ -4,7 +4,7 @@ export const WORK = ['New factory shed', 'New warehouse', 'Shed extension', 'She
 export const START = ['Within 3 months', '3 to 6 months', '6 to 12 months', 'After 12 months'];
 export const CRANE = ['No crane', 'Not sure yet', 'Up to 5 tonne', '5 to 10 tonne', '10 to 20 tonne', 'Above 20 tonne'];
 export const LAND = ['yes', 'buying', 'no'];
-export const CONSENT = 'Contact me about this project. A contractor from the Hosur Shed Works network would build the shed. You may share my details with that contractor, but only after telling me who it is.';
+export const CONSENT = 'Contact me about this project. You may share my details with the people who work on it, such as engineers, builders and partner firms.';
 
 const LIMITS = { city: 80, use: 160, size: 160, name: 80, note: 1000 } as const;
 const MAX_PER_HOUR = 5;
@@ -60,7 +60,7 @@ export function whatsappText(l: Lead): string {
     `Name: ${l.name}`, `Mobile: ${l.mobile}`, `Town: ${l.city}`, `Work: ${l.work}`, `Use: ${l.use}`, `Size: ${l.size}`,
     `Crane: ${l.crane}`, `Start: ${l.start}`, `Land: ${LAND_TEXT[l.land]}`,
     ...(l.note ? [`Note: ${l.note}`] : []), '',
-    'You may contact me about this project. Tell me who the contractor is before you share my details.',
+    'You may contact me about this project.',
     `Sent from: ${l.page || '/'}${l.source ? ` (${l.source})` : ''}`,
   ].join('\n');
 }
@@ -109,7 +109,7 @@ async function email(env: Env, id: string, l: Lead, send: typeof fetch) {
       from: env.LEAD_FROM,
       to: [env.LEAD_TO],
       subject: `${label}: ${l.work}, ${l.city}`,
-      text: `Name: ${l.name}\nMobile: ${l.mobile}\nCity: ${l.city}\nWork: ${l.work}\nUse: ${l.use}\nSize: ${l.size}\nCrane: ${l.crane}\nStart: ${l.start}\nLand: ${l.land}\nNote: ${l.note || 'none'}\n\nGuide price: ${guide}\nCame from: ${l.source || 'unknown'}\nSent from page: ${l.page || 'unknown'}\n\nThe buyer agreed: "${CONSENT}"\nTell them who the contractor is before you share these details.\nReference: ${id}`,
+      text: `Name: ${l.name}\nMobile: ${l.mobile}\nCity: ${l.city}\nWork: ${l.work}\nUse: ${l.use}\nSize: ${l.size}\nCrane: ${l.crane}\nStart: ${l.start}\nLand: ${l.land}\nNote: ${l.note || 'none'}\n\nGuide price: ${guide}\nCame from: ${l.source || 'unknown'}\nSent from page: ${l.page || 'unknown'}\n\nThe buyer agreed: "${CONSENT}"\nReference: ${id}`,
     }),
   });
   if (!r.ok) throw new Error(`Resend answered ${r.status}`);

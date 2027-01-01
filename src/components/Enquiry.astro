@@ -1,5 +1,6 @@
 ---
 import { site } from '../config/site';
+import Reach from './Reach.astro';
 import { CONSENT, CRANE, START, WORK } from '../lib/lead';
 const { work = '', city = '' } = Astro.props as { work?: string; city?: string };
 ---
@@ -7,8 +8,9 @@ const { work = '', city = '' } = Astro.props as { work?: string; city?: string }
   <div class="wrap split">
     <div class="flow">
       <h2>Get a quote for your shed</h2>
-      <p>Prefer to talk? <a href={site.phoneHref} data-event="call_click">Call</a>, <a href={site.whatsappHref} target="_blank" rel="noopener" data-event="whatsapp_click">WhatsApp</a> or <a href={site.bookingHref} target="_blank" rel="noopener" data-event="booking_click">book a 15-minute call</a>.</p>
-      <p>A contractor from our network builds the shed. We tell you who it is before we share your details, and we stay your point of contact until handover.</p>
+      <p>Prefer to talk? Call or WhatsApp us.</p>
+      <div class="actions"><Reach /></div>
+      <p>We build the shed and stay with you from the first call to handover.</p>
       <p>Best for factory and warehouse sheds of 5,000 to 50,000 sq ft. For another size, send it anyway and we'll say if we can take it on.</p>
       <p>We can't help with house roofs, car or terrace sheds, poultry sheds, plots for sale, jobs or student projects.</p>
     </div>

@@ -126,6 +126,16 @@ test('every service has its own page with 15 locations, each with Call and Whats
     assert.ok(h.split(site.phoneHref).length > 16, s.slug);
   }
 });
+test('every service answers its own questions, and llms.txt lists every service', () => {
+  const llms = readFileSync(`${DIST}/llms.txt`, 'utf8');
+  const seen = new Set<string>();
+  for (const s of services) {
+    const t = text(pages.get(`/services/${s.slug}/`)!);
+    assert.equal(s.questions.length, 4, s.slug);
+    for (const [q, a] of s.questions) { assert.ok(t.includes(q), `${s.slug} ${q}`); assert.ok(!seen.has(a), `${s.slug} repeats an answer`); seen.add(a); }
+    assert.ok(llms.includes(`${site.url}/services/${s.slug}/`), s.slug);
+  }
+});
 test('town pages: local text not copied between towns', () => {
   const seen = new Map<string, string>();
   for (const p of expected.filter((x) => x.town)) {

@@ -27,6 +27,10 @@ const near = services.filter((x) => x.group === s.group && x.slug !== s.slug).sl
       </div>
     </section>
     <section class="split">
+      <h2>Common questions</h2>
+      <div class="qa">{s.questions.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
+    </section>
+    <section class="split">
       <h2>Locations we take enquiries from</h2>
       <ul class="guides">
         {s.locations.map((l) => (
